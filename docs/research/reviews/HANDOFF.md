@@ -17,14 +17,14 @@ They sit in `95-intake/`. The job is to:
 
 | Intake note | Topic | Review | State |
 |---|---|---|---|
-| `GenAI Policy in Universities_Baysac.md` | Policy, law, cases | `baysac-genai-policy.md` | **Done** (small items open, see its Section 5) |
+| `GenAI Policy in Universities_Baysac.md` | Policy, law, cases | `baysac-genai-policy.md` | **Done; note corrected in place** (open items labelled as assumptions, see its Section 5) |
 | `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | - | To do |
 | `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | - | To do |
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | - | To do |
 
 `95-intake/` also holds `GenAI in Higher Education - Ateneo de Manila.pdf` (team copy of source P4).
-Nothing is committed yet: `95-intake/` and `docs/research/` are untracked on `main`. Commit on a branch
-when the user asks.
+Work is committed directly on `main` (no branches or PRs). The raw intake notes are committed unedited (`d52a46f`);
+corrections are made in place so `git diff d52a46f -- 95-intake/` shows every change.
 
 ## Team rules decided so far
 
