@@ -21,6 +21,7 @@ They sit in `95-intake/`. The job is to:
 | `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | `nierras-ai-detection.md` | **Done; note corrected in place** (open items in its Section 5) |
 | `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | `ramos-privacy-vendors.md` | **Done; note corrected in place** (open items in its Section 5) |
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | `susada-sustainability.md` | **Done; note corrected in place** (open items in its Section 5) |
+| (no intake note; gap search) | Learning outcomes | `learning-outcomes.md` | **Done** (open items in its Section 5) |
 
 `95-intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
 and P2 (`UP PRINCIPLES FOR RESPONSIBLE ARTIFICIAL INTELLIGENCE_1383.md`). **PDFs are not committed** (every `*.pdf` in the repo
@@ -101,6 +102,10 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
 - **Search summaries can mix up institutions:** `unw.atlassian.net` is the University of Northwestern–St. Paul,
   not Northwestern University. Confirm whose site a page is before citing it.
 
+- **Learning outcomes** (gap search): Bastani 2025 PNAS (+48%/+127% in practice, -17% unassisted exam for GPT
+  Base; GPT Tutor no harm), Kestin 2025 *Sci. Rep.* (0.63; 0.73-1.3 SD), De Simone 2025 World Bank (0.31/0.23 SD),
+  Lehmann, Fan, Xiao, Puppart: details in `learning-outcomes.md`. **Wang & Fan 2025 (HSSC) is retracted; do not cite.**
+
 ## Model implications found so far
 
 See `baysac-genai-policy.md` Section 4. In short:
@@ -125,13 +130,11 @@ See `baysac-genai-policy.md` Section 4. In short:
    Self-hosting trade-offs: check during the Susada review.
 1. ~~Review Susada~~ **Done** (all four intake notes reviewed), one file each in this folder, using the same format as
    `baysac-genai-policy.md` (verdict table, corrections, model implications, open items).
-1a. **Learning-outcomes evidence (in progress, agreed 2026-12-04):** the "Learning and skill development"
-   indicator and interaction #4 (AI literacy x assessment design) have no verified source. Find 1-3 empirical
-   studies (GenAI use vs learning/over-reliance; whether training, guardrails or redesign moderate it), verify
-   each against the primary text, and log them in a new review. Plan: cheap subagents search, main agent
-   verifies and synthesises. Weak spots to label, not research: faculty workload (Tier 3), false-accusation
-   harms (assumption), formal governance seats (assumption step).
-   Then do step 3 (model design) before step 2 (`references.json` depends on which sources the model uses).
+1a. ~~Learning-outcomes evidence~~ **Done** (2026-12-04): see `learning-outcomes.md`. Bastani (PNAS 2025) and
+   Kestin (Sci. Rep. 2025) are Tier 1; draft interaction #4 is not supported and should be replaced (Section 4
+   there). Weak spots to label, not research: faculty workload (Tier 3), false-accusation harms (assumption),
+   formal governance seats (assumption step). Next: step 3 (model design) before step 2 (`references.json`
+   depends on which sources the model uses).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
    URL, pinpoint (section/page) per claim, verified-by, verified-on.
 3. Model-design pass: settle variables, indicators and interactions (each interaction on a distinct pair),
