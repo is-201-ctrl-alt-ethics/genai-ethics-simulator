@@ -92,6 +92,15 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
 - Sources likely to recur in the other notes: Liang (Nierras), Vanderbilt (Nierras), NPC 2024-04 (Ramos),
   Luccioni FAccT '24 and Li et al. CACM 68(7) 2025 (Susada). Verify each source **once** and cross-reference.
 
+- **Detector switch-offs** (Nierras follow-up): Vanderbilt, Oregon State (13 Sept 2023), UBC (never enabled),
+  Pitt, Waterloo (Sept 2025), Curtin (1 Jan 2026); DePaul reversed. Yale/MSU/UT Austin/Northwestern are not
+  cited, for the reasons given in `nierras-ai-detection.md` Section 5.
+- **Wayback CDX search** finds moved pages when the exact URL is unknown:
+  `web.archive.org/cdx/search/cdx?url=<host>*&filter=original:.*<word>.*&filter=statuscode:200&collapse=urlkey`.
+  Fetch with `/web/<timestamp>id_/<url>` to get the raw page without the archive toolbar.
+- **Search summaries can mix up institutions:** `unw.atlassian.net` is the University of Northwestern–St. Paul,
+  not Northwestern University. Confirm whose site a page is before citing it.
+
 ## Model implications found so far
 
 See `baysac-genai-policy.md` Section 4. In short:

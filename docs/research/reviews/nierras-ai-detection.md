@@ -44,8 +44,8 @@ No source PDFs are committed.
 - ~~Philippine students write academic English as a second or third language.~~ Sourced (see Section 5).
 - Students who draft in Filipino and machine-translate face more risk (extrapolated from Weber-Wulff).
 - Harms of false accusations (penalties, records, stress, trust).
-- Turnitin's standard repository is the default. (Narrowed in the open-items pass: admins set which repository
-  options instructors get, but no Turnitin page states the preselected value for a new assignment.)
+- ~~Turnitin's standard repository is the default.~~ Sourced (see Section 5): Turnitin's own 2021 Blackboard
+  guide, archived copy.
 - Table row 2: a stricter threshold flags more non-native writers (Liang did not vary thresholds).
 
 ## 3. Corrections applied to the note
@@ -69,8 +69,9 @@ All of Section 1's FIX/DROP items, plus:
 3. **Equity penalty for detection** rests on Liang (Tier 1, but a pilot study, n = 91) and Common Sense (US
    self-report). State on the site that no Philippine measurement exists (the note's Section 9 gap).
 4. **Data handling:** detector vendor storage → Privacy ↓ is Tier 1 regulatory (RA 10173 / IRR Secs. 34, 36;
-   NPC Advisory 2024-04). The specific Turnitin default is unconfirmed, so model "vendor retains papers" as an
-   option, not as Turnitin's behaviour. Turnitin's admin guide does confirm that the institution controls the
+   NPC Advisory 2024-04). Turnitin documented the standard repository as the default (2021, one integration),
+   but the institution's admin settings decide what instructors can pick, so still model "vendor retains papers"
+   as an institutional option rather than fixed Turnitin behaviour. Turnitin's admin guide does confirm that the institution controls the
    repository options and that **AI writing detection is on by default**, so "no detector" requires an active
    switch-off (Tier 1 vendor documentation).
 5. **Assessment redesign → workload ↓ Sustainability**: TEQSA 2025 says the workload effect depends on the pathway
@@ -84,19 +85,40 @@ All of Section 1's FIX/DROP items, plus:
   more than Vanderbilt.~~ **Done** (2026-12-04, opencode/DeepSeek search, quotes checked by hand):
   **Pitt** Teaching Center "has disabled the AI-detection tool in Turnitin" (reason: "not yet reliable enough to be deployed without a
   substantial risk of false positives"; page last reviewed 15 Sept 2026). **DePaul** turned it off 28 Sept 2023
-  and back on in January 2024, so it is cited as a reversal. Oregon State's Turnitin page says nothing on AI
-  detection; UBC's page is behind a bot wall. Northwestern, UT Austin, MSU, Yale, Curtin and Waterloo are
-  unconfirmed: do not name them without a fresh check.
+  and back on in January 2024, so it is cited as a reversal.
+  **Follow-up pass (same day, own checks):** added to the note, each from its own notice:
+  - **Oregon State** disabled it on 13 Sept 2023 (UIT notice posted 14 Sept 2023; false positives, impact on
+    non-native speakers, opaque methodology). The live URL now redirects; cited from the Wayback copy of 14 Nov 2024.
+  - **UBC** never enabled it (April 2023), affirmed 28 Aug 2023: will "not centrally install any AI-detection tool
+    at this time". Live page is behind a bot check, so this was not bypassed; cited from the Wayback copy of 12 Nov 2023.
+  - **Waterloo** discontinued it as of Sept 2025: cost in US dollars, unreliability and bias "outweigh the
+    benefits" (AVPA page, live, undated; cited as 2025).
+  - **Curtin** disabled it from 1 Jan 2026 (news item of 4 Sept 2025, live).
+  Checked but not added to the note:
+  - **Yale:** Canvas help says "The AI detection feature of Turnitin is currently disabled", but the Poorvu
+    Center page says it "is exploring agreements to enable AI detectors in Canvas". The status may change, so
+    use it only with a fresh check.
+  - **Michigan State:** the D2L help page said "Turnitin AI Detection is not currently available at MSU" (Wayback
+    copy of 12 Jul 2026; live page now 404). It gives no date or reason, so it is weak support.
+  - **UT Austin:** the Provost's "AI Detection Software Guidance" bars any detector without a university contract
+    but does not say Turnitin's feature is off. The only source for that is Axios (Oct 2026), which is secondary.
+    Not cited.
+  - **Northwestern:** not confirmed. The `unw.atlassian.net` wiki that search summaries attribute to Northwestern
+    belongs to the University of Northwestern–St. Paul (its spaces include KTIS / Faith Radio), and its body
+    needs a login. Do not cite it as Northwestern University.
 - ~~TEQSA 2025 pinpoint for "security at meaningful points" if the program-level claim is restored.~~ **Done**:
   "security at meaningful points across a program to inform decisions about progression and completion" (p. 3,
   fifth proposition); the 2023 principles "remain central" (p. 2). Printed page numbers. Restored in the note;
   it restates the 2023 proposition and is not prescriptive.
-- ~~Turnitin default repository setting (needs an admin-facing Turnitin page).~~ **Partly done**: the admin page
+- ~~Turnitin default repository setting (needs an admin-facing Turnitin page).~~ **Done**: the admin page
   "Account settings for Turnitin Feedback Studio and Originality Check" (updated 16 Nov 2026) shows admins choose
   the instructor options (standard or none; standard or institutional; or all papers to standard) and that AI
-  writing detection "is enabled by default". No Turnitin page states the preselected repository for a new
-  assignment; a University of Leeds guide says standard is its default (snippet only, not cited). The note keeps
-  that point labelled as unconfirmed.
+  writing detection "is enabled by default". The default itself is in Turnitin's own Blackboard Direct
+  instructor guide, "Choosing a paper repository" (Wayback copy of 19 Apr 2021; the live URL now redirects):
+  "Standard Repository is the default option and will include submitted papers into the Turnitin database."
+  Turnitin's archived admin page "Changing the repository options" (Oct 2022) also says account settings
+  "change the default options set at account creation". The current guides do not restate a default, so the note
+  cites it as Turnitin's 2021 statement for one integration and the assumption label is removed.
 - ~~A Philippine source on English as a second language.~~ **Done** (Baysac open-items pass): Constitution Art. XIV
   Sec. 7, Gustilo 2016 (*Philippine ESL Journal*), and Bendo 2026. Bendo is read here: two detectors each flagged
   5 of 10 authentic Filipino essays. It is exploratory, Tier 2 at most. The note and its references have been updated.
