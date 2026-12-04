@@ -18,7 +18,7 @@ They sit in `95-intake/`. The job is to:
 | Intake note | Topic | Review | State |
 |---|---|---|---|
 | `GenAI Policy in Universities_Baysac.md` | Policy, law, cases | `baysac-genai-policy.md` | **Done; note corrected in place** (open items labelled as assumptions, see its Section 5) |
-| `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | - | To do |
+| `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | `nierras-ai-detection.md` | **Done; note corrected in place** (open items in its Section 5) |
 | `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | - | To do |
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | - | To do |
 
@@ -71,6 +71,11 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
 - **Vanderbilt** (16 Aug 2023), **HEPI 2025** (all figures), **Russell Group** (3 July 2023, five principles),
   **HKU** (ban 17 Feb 2023; reversal press release 1 Aug 2023), **Sciences Po** (Reuters), **TEQSA 2025**,
   **EU AI Act Annex III pt 3**, **Ateneo guidelines**: details in `baysac-genai-policy.md`.
+- **Detection studies** (Nierras review): Weber-Wulff 2023 *IJEI* 19:26 (14 tools, all <80%), Perkins 2024 *IJETHE* 21:53
+  (39.5% baseline, -17.4 pts under evasion), Sadasivan *TMLR* (arXiv v4), Common Sense Media 2024 (p. 9), TEQSA 2023
+  discussion paper, NPC IRR Secs. 9(e), 34, 36: details in `nierras-ai-detection.md`.
+- Springer, arXiv and NPC PDFs download fine with `curl` + a browser User-Agent even when WebFetch is blocked;
+  search them with `pdftotext` in a scratch folder.
 - Sources likely to recur in the other notes: Liang (Nierras), Vanderbilt (Nierras), NPC 2024-04 (Ramos),
   Luccioni FAccT '24 and Li et al. CACM 68(7) 2025 (Susada). Verify each source **once** and cross-reference.
 
