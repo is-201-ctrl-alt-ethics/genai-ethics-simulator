@@ -88,7 +88,7 @@ The researchers found that 56% of the universities gave faculty guidance on syll
 
 Similarly, the scoping review by Dai, Lai, Lim, and Liu (2024), *University Policies on Generative AI in Asia: Promising Practices, Gaps, and Future Directions*, examined the GenAI policies of 30 universities from the QS top 60 Asian universities (none from the Philippines). The policies prioritized text generation applications, student management, and academic integrity, and most included assessment policies. In their guidance for instructors, "a common concern was data privacy and cyber security": universities warned that commercial platforms could store user inputs for training, and "some policies explicitly forbade instructors from entering any personal or private student information into the GenAI platforms" (Sec. 4.5.2.1). The review also found that none of the 30 policies specifically targeted non-academic staff such as administrative and IT personnel (Sec. 5.1.2.1).
 
-In the United States, McDonald, Johri, Ali, and Collier (2025) analysed the guidance of 116 R1 research universities: about three in five (60%) raised privacy, and almost all of these advised instructors to be cautious about sharing personal or sensitive data with GenAI (Sec. 4.4).
+In the United States, McDonald, Johri, Ali, and Collier (2025) analysed the guidance of 116 R1 research universities: about three in five (60%) raised privacy, and almost all of these advised instructors to be cautious about sharing personal or sensitive data with GenAI, yet only 18% mentioned the legal implications of entering student data (Sec. 4.4, p. 7).
 
 These studies suggest that university AI policies should not be limited to whether students are allowed to use ChatGPT or similar tools. They should also establish requirements for faculty members and administrative personnel who may process institutional or student information through AI platforms.
 
@@ -140,7 +140,7 @@ Dai, Y., Lai, S., Lim, C. P., & Liu, A. (2024). University policies on generativ
 
 **3\. McDonald, Johri, Ali, and Collier (2025)**
 
-McDonald, N., Johri, A., Ali, A., & Collier, A. H. (2025). Generative artificial intelligence in higher education: Evidence from an analysis of institutional policies and guidelines. *Computers in Human Behavior: Artificial Humans, 3*, Article 100121. [https\://doi.org/10.1016/j.chbah.2025.100121](https://doi.org/10.1016/j.chbah.2025.100121) (read via the preprint, arXiv:2402.01659)
+McDonald, N., Johri, A., Ali, A., & Collier, A. H. (2025). Generative artificial intelligence in higher education: Evidence from an analysis of institutional policies and guidelines. *Computers in Human Behavior: Artificial Humans, 3*, Article 100121. [https\://doi.org/10.1016/j.chbah.2025.100121](https://doi.org/10.1016/j.chbah.2025.100121) (published version read; preprint: arXiv:2402.01659)
 
 **4\. Cacho (2024)**
 

@@ -94,4 +94,6 @@ All of Section 1's FIX items, plus:
   June 2026) and UST (Gemini for Education, InsiderPH, Sept 2026) rest on news only. No CHED-wide licence; the
   DepEd deals with Google and Microsoft are K-12. Added to the note. Model use: Tier 2 local precedent for the
   "institutional enterprise account" option.
-- McDonald et al.: the published version was not compared with the preprint.
+- ~~McDonald et al.: published version not compared with the preprint.~~ **Resolved:** the user supplied the
+  published PDF (CHB: Artificial Humans 3, 100121). Same figures (116 R1; 60% privacy; Sec. 4.4, p. 7); added
+  "only 18%" mention the legal implications of entering student data.
