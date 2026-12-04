@@ -1,4 +1,4 @@
-# Source review: GenAI and learning outcomes (gap search)
+# Source review: GenAI and learning outcomes (gap search by Pastoril)
 
 No intake note: this review fills the gap found on 2026-12-04, when no member's note supported the
 **Learning and skill development** indicator or draft interaction #4 (AI literacy × assessment design).
