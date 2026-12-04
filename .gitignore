@@ -8,5 +8,6 @@
 docs/plan/build.out
 docs/plan/plan.pdf
 
-# Source PDFs stay local; commit a Markdown transcription instead
-95-intake/*.pdf
+# Raw PDFs stay local anywhere in the repo (sources, build output);
+# commit a Markdown transcription with source_url instead
+*.[pP][dD][fF]
