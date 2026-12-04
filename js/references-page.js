@@ -17,6 +17,12 @@ function buildReferences() {
     el('ul', { class: 'divide-y divide-ink/10' }, list.map((r) => el('li', { id: `ref-${r.id}`, class: 'scroll-mt-20 py-3 text-[14px] target:bg-maroon-tint' },
       el('p', {}, r.citation),
       r.url ? el('a', { href: r.url, rel: 'noopener', class: 'mt-0.5 block break-all text-[13px] text-maroon underline decoration-maroon/30 underline-offset-2' }, r.url) : '',
+      // A source that is really a set of documents (e.g. several vendors' legal pages) lists each one.
+      r.links ? el('details', { class: 'mt-1 text-[13px]' },
+        el('summary', { class: 'cursor-pointer text-maroon' }, `Documents read (${r.links.length})`),
+        el('ul', { class: 'mt-1 space-y-1' }, r.links.map((l) => el('li', {},
+          el('span', { class: 'text-ink-3' }, `${l.label}: `),
+          el('a', { href: l.url, rel: 'noopener', class: 'break-all text-maroon underline decoration-maroon/30 underline-offset-2' }, l.url))))) : '',
       el('p', { class: 'mt-1 text-[12px] text-ink-3' }, `Backs: ${r.backs}`)))))));
   // Arrived by a source link from another page: scroll once the list exists.
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

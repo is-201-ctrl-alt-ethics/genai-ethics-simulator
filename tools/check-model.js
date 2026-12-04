@@ -18,6 +18,15 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'data/site.json'), 'utf8
 const conceptIds = new Set(['equity', 'governance', 'sustainability', 'ethics', 'privacy', 'ai']);
 const text = (s) => typeof s === 'string' && s.trim().length > 0;
 
+// A reference with a "links" list (a set of documents) must give each one a label and an https URL.
+for (const r of refs) {
+  if (r.links === undefined) continue;
+  if (!Array.isArray(r.links) || r.links.length === 0) fail(`Reference "${r.id}": "links" must be a non-empty list`);
+  else r.links.forEach((l, i) => {
+    if (!text(l.label) || !/^https:\/\/\S+$/.test(l.url || '')) fail(`Reference "${r.id}" link ${i + 1}: needs a label and an https URL`);
+  });
+}
+
 // Brief minimums (docs/requirements/final-req.md)
 if (model.variables.length < 5) fail(`Need 5+ variables, found ${model.variables.length}`);
 if (model.indicators.length < 5) fail(`Need 5+ indicators, found ${model.indicators.length}`);
