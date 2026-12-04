@@ -138,7 +138,7 @@ See `baysac-genai-policy.md` Section 4. In short:
    depends on which sources the model uses).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
    URL, pinpoint (section/page) per claim, verified-by, verified-on.
-3. Model-design pass: settle variables, indicators and interactions (each interaction on a distinct pair),
+3. **Drafted 2026-12-04** in `docs/model/model-design-draft.md`, awaiting group feedback (its Section 7). Model-design pass: settle variables, indicators and interactions (each interaction on a distinct pair),
    then draft the `model.json` schema with `justification`, `sources`, `tier`, and `assumption` fields per rule.
 
 ## Session conventions
