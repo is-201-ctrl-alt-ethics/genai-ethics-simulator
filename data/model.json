@@ -308,7 +308,7 @@
       "options": [
         {
           "id": "byo",
-          "label": "Students bring their own (free tiers)",
+          "label": "Students bring their own (free or personal paid accounts)",
           "effects": [
             {
               "indicator": "EQ",
@@ -1140,8 +1140,8 @@
         "npc-advisory-2024-04",
         "vendor-terms-2026"
       ],
-      "justification": "Negotiated terms bind only the tools the university provides. Students on their own free accounts stay on consumer terms.",
-      "assumption": "Students who bring their own tools stay on consumer terms even when the university has negotiated better ones for its own.",
+      "justification": "Negotiated terms bind only the tools the university provides. Students on their own accounts, free or paid, stay on personal-account terms.",
+      "assumption": "Students who bring their own tools stay on personal-account terms even when the university has negotiated better ones for its own. Signing up with a university email can instead link the account to the institution's workspace, where an administrator may be able to access the content.",
       "concepts": [
         "privacy",
         "governance"

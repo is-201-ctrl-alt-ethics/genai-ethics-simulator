@@ -77,6 +77,7 @@
       "Time. The model is a single snapshot. It does not show how habits, tools or rules change over a semester or a degree",
       "Differences between courses. A programming class, a nursing practicum and a philosophy seminar share one set of rules",
       "Vendors' own choices. Prices, terms and detector accuracy change; the model treats them as fixed at the cited values",
+      "Minimum ages. Vendors set their own age limits (Anthropic's consumer plans: 18 and over; several others: 13 and over, with parental permission under 18), so which tools a senior high student may use differs; the model treats all students alike",
       "Cybersecurity. Breaches and prompt-level leaks are not modelled apart from the privacy rules on data governance"
     ],
     "simplifications": [
