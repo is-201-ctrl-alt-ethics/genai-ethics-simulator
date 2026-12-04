@@ -22,9 +22,11 @@ They sit in `95-intake/`. The job is to:
 | `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | - | To do |
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | - | To do |
 
-`95-intake/` also holds `GenAI in Higher Education - Ateneo de Manila.pdf` (team copy of source P4).
-Work is committed directly on `main` (no branches or PRs). The raw intake notes are committed unedited (`d52a46f`);
-corrections are made in place so `git diff d52a46f -- 95-intake/` shows every change.
+`95-intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
+and P2 (`UP PRINCIPLES FOR RESPONSIBLE ARTIFICIAL INTELLIGENCE_1383.md`). **PDFs are not committed** (`95-intake/*.pdf`
+is git-ignored); keep source PDFs locally and commit a transcription with `source_url` in its front block.
+Work is committed directly on `main` (no branches or PRs). The raw intake notes are committed unedited (`cf0555c`);
+corrections are made in place so `git diff cf0555c -- 95-intake/` shows every change.
 
 ## Team rules decided so far
 

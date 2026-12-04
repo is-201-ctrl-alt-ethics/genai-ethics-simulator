@@ -7,3 +7,6 @@
 *.synctex.gz
 docs/plan/build.out
 docs/plan/plan.pdf
+
+# Source PDFs stay local; commit a Markdown transcription instead
+95-intake/*.pdf
