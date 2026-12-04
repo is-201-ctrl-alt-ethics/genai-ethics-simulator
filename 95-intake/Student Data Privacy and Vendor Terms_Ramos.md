@@ -60,7 +60,7 @@ However, the use of external providers requires universities to consider how inf
 
 In comparison, self-hosted AI systems allow universities to deploy models within infrastructure they manage or control. This approach may provide greater control over data storage, access permissions, network restrictions, and system configuration. For institutions handling sensitive student information or confidential academic records, self-hosting may offer opportunities to implement security controls that align with internal requirements. ***(Assumption)***
 
-Nevertheless, self-hosting does not automatically guarantee data privacy or security. Universities must maintain the infrastructure, manage cybersecurity risks, monitor system performance, apply security updates, and provide the technical expertise required to operate the models. Hardware requirements, electricity consumption, maintenance expenses, and model performance must also be considered. ***(Assumption)*** (No source in this note addresses self-hosting; see the Susada note for energy figures.)
+Nevertheless, self-hosting does not automatically guarantee data privacy or security. Universities must maintain the infrastructure, manage cybersecurity risks, monitor system performance, apply security updates, and provide the technical expertise required to operate the models. Hardware requirements, electricity consumption, maintenance expenses, and model performance must also be considered. A study of Dutch higher-education institutions lists "higher upfront cost, staffing, operations, procurement, security, and lifecycle burden" as the costs of self-hosting (Ahmed et al., 2026, Table 2; preprint). Purdue's account of its on-premises inference service makes the converse point: commercial services charge usage- or seat-based fees that cover infrastructure a university computing centre may already have (Rodenbeck et al., 2025).
 
 From an institutional governance perspective, the choice between self-hosted and cloud-based AI should be based on the sensitivity of the information being processed, institutional resources, technical capabilities, and acceptable levels of external dependence. Neither deployment approach is universally superior. Instead, each presents different trade-offs that universities must evaluate before implementing Generative AI at an institutional level.
 
@@ -203,6 +203,12 @@ Google Workspace Help
 **12b\. Mapúa Education Group – ChatGPT Edu (2026)**
 
 Mapúa Malayan Colleges Laguna. (2026, February 11). *Mapúa Education Group introduces ChatGPT Edu, a first for Philippine education*. [https\://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/](https://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/)
+
+**12c\. Self-hosting studies**
+
+Ahmed, A., Deb, S., Stone, T., Warris, S., Ding, A., Bengsch, J., Cox, M., de Oliveira Filho, J. A., et al. (2026). *Towards democratized academic LLM hosting: Practical insights from needs, implementations, and governance across Dutch institutions* (arXiv:2611.34383) \[Preprint\]. [https\://arxiv.org/abs/2611.34383](https://arxiv.org/abs/2611.34383)
+
+Rodenbeck, S., Gough, E., et al. (2025). Providing on-prem GenAI inference services to a campus community. In *Practice and Experience in Advanced Research Computing 2025* (pp. 1–4). ACM. [https\://doi.org/10.1145/3708035.3736039](https://doi.org/10.1145/3708035.3736039)
 
 **13\. Microsoft – Enterprise data protection**
 

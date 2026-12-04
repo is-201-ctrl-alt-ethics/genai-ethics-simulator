@@ -84,7 +84,10 @@ All of Section 1's FIX items, plus:
   Regulation (EU) 2026/1744 (8 July 2026, OJ 24 July 2026) moves Annex III to **2 December 2027** and Annex I
   to 2 August 2028 (Art. 113(c) as amended). It also softened **Art. 4**: deployers must "take measures to
   support" AI literacy, with no guaranteed level. Both read on EUR-Lex; the note was updated.
-- A primary source for the self-hosting trade-offs (cost, staffing, energy), possibly shared with Susada.
+- ~~A primary source for the self-hosting trade-offs.~~ **Resolved in the Susada pass:** Ahmed et al. 2026 (arXiv
+  preprint, Dutch institutions, Table 2) and Rodenbeck et al. 2025 (PEARC '25, Purdue) now back the burdens
+  paragraph; the cloud-scalability and self-host-control paragraphs stay labelled as assumptions. Tier 2 at best
+  (one preprint, one short practice paper).
 - ~~Whether a Philippine university has an enterprise AI deal.~~ **Resolved:** the Mapúa Education Group's
   ChatGPT Edu rollout (own announcement, 11 Feb 2026, phased; read here). Its privacy wording is generic, with no
   DPA or training terms, so the case shows adoption, not contract quality. FEU Tech (ChatGPT Edu, Inquirer,

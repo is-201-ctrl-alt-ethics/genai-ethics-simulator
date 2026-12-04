@@ -20,7 +20,7 @@ They sit in `95-intake/`. The job is to:
 | `GenAI Policy in Universities_Baysac.md` | Policy, law, cases | `baysac-genai-policy.md` | **Done; note corrected in place** (open items labelled as assumptions, see its Section 5) |
 | `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | `nierras-ai-detection.md` | **Done; note corrected in place** (open items in its Section 5) |
 | `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | `ramos-privacy-vendors.md` | **Done; note corrected in place** (open items in its Section 5) |
-| `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | - | To do |
+| `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | `susada-sustainability.md` | **Done; note corrected in place** (open items in its Section 5) |
 
 `95-intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
 and P2 (`UP PRINCIPLES FOR RESPONSIBLE ARTIFICIAL INTELLIGENCE_1383.md`). **PDFs are not committed** (every `*.pdf` in the repo
@@ -82,6 +82,13 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
   details in `ramos-privacy-vendors.md`.
 - Taylor & Francis shows a bot check to Chrome and curl; the open-access full text loads in the user's own Edge
   (windows-mcp), and select-all + copy to a scratch file gets the text without a download.
+- **Sustainability** (Susada review): Luccioni 2024 FAccT pp. 85-99, de Vries 2023 (85.4-134.0 TWh; 29.3 TWh worst
+  case), Elsworth 2025 (Google preprint), IEA 2025 exec summary and 16 Apr 2026 release, Li et al. CACM 68(7)
+  (scope-1 vs scope-2), Pax Silica via state.gov; self-hosting: Ahmed 2026 (arXiv) and Rodenbeck 2025 (PEARC):
+  details in `susada-sustainability.md`.
+- Cloudflare sites (IEA, cell.com, tandfonline): open in the user's Edge with `Start-Process msedge <url>`, then
+  `App switch` + ctrl+a/ctrl+c + `Get-Clipboard` into a scratch file. Never click a challenge; cell.com cleared on
+  its own after a few seconds.
 - Sources likely to recur in the other notes: Liang (Nierras), Vanderbilt (Nierras), NPC 2024-04 (Ramos),
   Luccioni FAccT '24 and Li et al. CACM 68(7) 2025 (Susada). Verify each source **once** and cross-reference.
 
@@ -107,7 +114,7 @@ See `baysac-genai-policy.md` Section 4. In short:
    (b) does any Philippine university have an institutional/enterprise GenAI deal (ChatGPT Edu, Gemini for
    Education, Microsoft Copilot)? Official university or vendor announcements first; the user knows of none.
    Self-hosting trade-offs: check during the Susada review.
-1. Review Susada (Nierras and Ramos done), one file each in this folder, using the same format as
+1. ~~Review Susada~~ **Done** (all four intake notes reviewed), one file each in this folder, using the same format as
    `baysac-genai-policy.md` (verdict table, corrections, model implications, open items).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
    URL, pinpoint (section/page) per claim, verified-by, verified-on.
