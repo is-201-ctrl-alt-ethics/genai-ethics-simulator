@@ -38,6 +38,8 @@ with. Ethical reasoning is 30% of the grade.
 - [ ] **How weights were set** (sidebar on Page 3): says the tier caps the size and the group chose the size within the cap. Confirm that matches what happened, or reword
 - [ ] **Model-wide assumptions and limitations** (`data/site.json` → `limitations`): left-out items, simplifications, missing perspectives, hypothetical values. Add or cut so it reflects the group's view
 
+- [ ] Read `docs/model/model-design-draft.pdf` Sections 7-9, which list every drafted text above in one place, plus four limitations from the review notes that are not yet on the site (suggest adding)
+
 ## 4. Video (Home page)
 
 - [ ] Script follows the brief's order: scenario and why it matters; model walkthrough (variables, indicators, key rules, one interaction); demo (how to use, then contrasting decisions); ethical insights and limitations
