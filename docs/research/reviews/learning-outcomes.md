@@ -39,7 +39,7 @@ No source PDFs are committed.
 | M3 | De Simone et al. (2025). *From chalkboards to chatbots: Evaluating the impact of generative AI on learning outcomes in Nigeria* (PRWP 11125). World Bank. doi:10.1596/1813-9450-11125 | P (working paper) | OK, **Tier 2** | RCT, nine public schools, Benin City; six weeks of teacher-guided after-school sessions with Copilot (GPT-4) prompted as a tutor. +0.31 SD overall, +0.23 SD English. Authors: LLMs "can improve learning when used specifically as tutors adapted to specific use cases and contexts via prompting". Largest effects for female and higher-baseline students. Not peer reviewed; heavy attrition (Lee bounds reported). A low-resource setting, closer to Philippine public HEIs than the US/EU studies. |
 | M4 | Xiao et al. (2026). Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting in an introductory programming course. arXiv:2602.16033v2 | P (preprint) | OK, **Tier 2** | RCT, Univ. of Toronto Mississauga, 1,024 randomised, 431 analysed; four levels of AI-use instruction. Instruction raised learning-oriented prompting by 8 to 51 percentage points, lasting six weeks, but "final examination performance did not differ between conditions". No fully untrained arm. |
 | M5 | Puppart & Aru (2025). A brief AI literacy intervention does not significantly reduce over-reliance and increases under-reliance on ChatGPT. arXiv:2503.10556v2 | P (preprint) | OK, **Tier 2** | Randomised, Estonian 12th graders, n = 36. "The intervention did not significantly reduce over-reliance" (48.68% vs 55.88%, p = .471); under-reliance rose (36.84% vs 19.12%, p = .025, d = 0.78). Tiny sample; outcome is reliance, not learning. |
-| M6 | Deng et al. (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. *Computers & Education* 227, 105224. doi:10.1016/j.compedu.2024.105224 | P | **UNVERIFIED** (abstract only) | 69 experimental studies; positive effects on performance, but the abstract itself warns that "the lack of power analysis and concerns regarding post-intervention assessments, warrant cautious interpretation". ScienceDirect showed a CAPTCHA (not bypassed). Read the full text (UPOU library or Chrome) before citing numbers. |
+| M6 | Deng, Jiang, Yu, Lu & Liu (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. *Computers & Education* 227, 105224. doi:10.1016/j.compedu.2024.105224 | P | OK, **Tier 1 (with its own caveat)** | Full text read here (user-supplied PDF, 2026-12-04). 69 experimental studies, 62 meta-analysed. Academic performance g+ = 0.712 [0.497, 0.926], 51 effect sizes, I² = 91.8% (p. 12); higher-order thinking g+ = 0.703; mental effort g+ = -0.675; self-efficacy n.s. Moderators (Table 8, p. 13-14): no effect under 1 week (g+ = -0.048) or in lab settings (g+ = -0.213); subject and duration matter; application mode does not. **Key caveat (p. 18):** of the meta-analysed studies, "nine permit participants to use ChatGPT during post-intervention assessments" and 33 do not say, so gains "could be attributed to the inherent quality of ChatGPT-generated content rather than the intervention itself". Authors recommend "In-class, proctored assessments", project-based tasks and oral components. Power analysis in only 5 of 62 studies (p. 15); English-language publications only (p. 22). Includes one Philippine senior-high study (Maghamil & Sieras, 2024, *JELTAL* 6(2)), not read here. |
 | X1 | Wang & Fan (2025). *Humanities and Social Sciences Communications* 12, 621. doi:10.1057/s41599-025-04787-y | P | **DROP (retracted)** | Retracted 22 April 2026 (Crossref retraction note doi:10.1057/s41599-026-07310-z). Widely cited (g = 0.867); do not cite, even if a member brings it in. |
 
 Leads not opened (do not cite): Nie et al., "The GPT Surprise" (arXiv:2407.09975); an OpenAI-hosted summary of a
@@ -56,9 +56,12 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
    student uses the tool (substituting vs complementing).
 3. **Brief AI literacy training changes behaviour, not (yet) learning.** Xiao: better prompting, same exam
    scores. Puppart: no drop in over-reliance, more under-reliance. Training alone is a weak lever.
-4. **No controlled study tests assessment design as a moderator.** The case for redesign rests on Bastani's
-   mechanism (performance with the tool hides lost learning, so unassisted checkpoints reveal it) plus TEQSA
-   2025's guidance (Baysac review). That is Tier 2 reasoning, not a measured effect.
+4. **No controlled study tests assessment design as a moderator,** but the strongest pooled evidence points to it.
+   Deng's large average gain (g+ = 0.712) is hard to read as learning because most of its studies either let
+   students use ChatGPT in the post-test (9) or do not say (33). Deng and Bastani together show the same thing:
+   measured with the tool, students look better; measured without it, they may not be. Deng's own advice is
+   proctored, project-based and oral assessment. With TEQSA 2025, this makes the redesign rule Tier 1 for the
+   mechanism and Tier 2 for the remedy.
 5. **Equity angle:** LLMs widened the gap between low and high prior-knowledge students (Lehmann), and the
    Nigeria gains were largest for higher-baseline students (De Simone). GenAI may not close gaps by default.
 6. **Philippine evidence is thin:** one uncontrolled study (Ravelo). Say so on the site.
@@ -83,7 +86,8 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
 4. **Replace interaction #4.** Best-supported candidates, each on an unused pair:
    - **Usage policy × Assessment design** → Assessment validity and Learning: full integration with
      unchanged (take-home, product-only) assessment inflates grades while learning drops; redesign with
-     unassisted checkpoints exposes and limits this. Tier 1 mechanism (Bastani) + Tier 2 guidance (TEQSA 2025).
+     unassisted checkpoints exposes and limits this. Tier 1 mechanism (Bastani; Deng p. 18 on tool-assisted
+     post-tests) + Tier 2 remedy (TEQSA 2025; Deng's proctored, project-based, oral recommendation).
    - If the team keeps AI literacy in the model, give **AI literacy → Learning** only a small main effect
      (Tier 2: Xiao, Puppart show behaviour change but no exam gain), with no interaction.
 5. **Equity explanation text:** cite Lehmann and De Simone for "AI can widen prior-knowledge gaps"; scoring it
@@ -93,7 +97,7 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
 
 ## 5. Open items
 
-- Deng et al. 2025 meta-analysis: read the full text (UPOU library or Chrome) before citing any effect size;
-  optional, since the model does not need it.
+- ~~Deng et al. 2025 meta-analysis: full text not read.~~ **Done** (2026-12-04, user-supplied PDF; kept local,
+  `*.pdf` is git-ignored). See M6. Cite g+ = 0.712 only with the p. 18 caveat.
 - Fan et al.: page numbers are from the arXiv preprint; check the Wiley version before quoting with pages.
 - Bastani: the PNAS correction (122(34), e2518204122) was not read; check that it does not touch the figures used.
