@@ -66,7 +66,7 @@ No source PDFs are committed.
 | Jiji via Adnkronos 2026 | S | ~~OK, tighten~~ Done | ~~Shiroi suit and May guidelines confirmed. Primary added: JDCC announcement of 1 May 2026. Nagareyama is not in this article (it comes from Japan Today).~~ |
 | Cybernews 2026 | S | ~~FIX (minor)~~ Done | ~~"Fire risk" is "battery storage and backup fuel" safety risks. Names no wire source; low weight.~~ |
 | Shiroi City handout | P | ~~OK, tighten~~ Done | ~~Read from the page image: 290 opinions, 273 opposed; "clearly lacks harmony" quote. The plan is a residents'-association plan made with the city, not an "agreement". Undated (file metadata 30 May 2025).~~ |
-| BHRRC / Japan Times; Japan Today | S | Not re-checked | Both return 403 to fetches. Claims kept as written (52 m, >100 complaints; Inzai limits, Nagareyama, Hino/Akishima/Koto). See Section 5. |
+| BHRRC / Japan Times; Japan Today | S | ~~Not re-checked~~ Done | ~~BHRRC resolved from a user-saved copy. Japan Today was a reprint of a Kyodo feature (Kawasumi, **16 June 2025**, not 2026); both live pages have expired, so the archived Kyodo original is cited instead. **Akishima is not in it** (dropped); Koto is a notice rule, not a dispute (reworded).~~ See Section 5. |
 
 ### Pax Silica
 
@@ -141,8 +141,18 @@ All of Section 1's FIX items, plus:
     inspection company. That claim is restored, and its assumption label was removed. The page has no figure for
     the >100 complaints (labelled now) and does not name Chuo Station (reworded).
   - **PwC:** confirms "long been among the highest in the region".
-- Japan Today: access denied; the user will retry via VPN. Its claims (Inzai limits, Nagareyama, Hino/Akishima/Koto)
-  stay unverified.
+- ~~Japan Today: access denied; the user will retry via VPN.~~ **Resolved (2026-12-04):** the user found the page
+  expired (404), and so is Kyodo's original (`english.kyodonews.net/articles/-/55544`). The Wayback copy of the
+  Kyodo original (19 July 2025) is read here: Kawasumi, H., "Tokyoites push back against IT giants' encroaching
+  data behemoths", Kyodo News, 16 June 2025. Japan Today reprinted it, so the note now cites Kyodo, the original.
+  - Confirmed: Inzai "has begun considering whether to set restrictions" near homes; Nagareyama's plan (surfaced
+    2022, south of city hall) "had to be withdrawn"; Hino's 72 m data centre (Mitsui Fudosan) against a 25 m
+    apartment height limit.
+  - Corrected: **Koto Ward** is a rule, not a dispute (since April 2025, earlier construction signs and marked
+    heat-emitting outdoor units). **Akishima** does not appear in the article and was dropped.
+  - Added: in April 2025 Inzai "was flooded with calls of concern" over the >50 m station-front plan, and the
+    mayor's quote. ">100 complaints" is still not in any source and stays labelled.
+  - Japan Today's own archived copy hit the archive's rate limit and was not read; it is not needed.
 - ~~Muldoon and the Philippines.~~ **Resolved:** the full text names India and the Philippines as BPO locations
   (citing Graham 2015). Assumption label removed.
 - Balaoing-Pelkmans: the discussion paper asks for approval before quotation; paraphrase only.
