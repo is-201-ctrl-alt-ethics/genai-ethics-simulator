@@ -11,3 +11,7 @@ docs/plan/plan.pdf
 # Raw PDFs stay local anywhere in the repo (sources, build output);
 # commit a Markdown transcription with source_url instead
 *.[pP][dD][fF]
+
+# Saved web pages used as local source copies (third-party content; keep local)
+95-intake/*.html
+95-intake/*_files/

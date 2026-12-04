@@ -88,11 +88,11 @@ No source PDFs are committed.
 
 - "Independent researchers, Ren among them, say company figures leave out important parts of the footprint" (no
   citation; Li et al. make the argument for water only).
-- The Philippines in the list of data-labelling outsourcing countries (not in Muldoon's abstract).
+- ~~The Philippines in the outsourcing list.~~ Resolved: named in Muldoon's full text.
 - Benefits of data centres mostly reach richer users and firms (distributional point).
 - Japan's grid forecasts reversed in 2024.
 - Few staff work at a running data centre (employment point).
-- Ten residents sued in March 2026 (not in the cited reports).
+- ~~Ten residents sued in March 2026.~~ Resolved: BHRRC summary. Newly labelled: ">100 complaints" (not in BHRRC).
 
 ## 3. Corrections applied to the note
 
@@ -130,11 +130,19 @@ All of Section 1's FIX items, plus:
 
 ## 5. Open items
 
-- IEA: check the full *Energy and AI* report for "just under 3%" and Japan's "more than half" if the site wants
-  them.
-- Li et al.: confirm the 700,000 L / 5.4 million L figures in the CACM version (blocked).
-- de Vries-Gao 2025 *Joule*: read the paper for the training-only reporting claim (ScienceDirect blocked; DOI may
-  need Edge).
-- BHRRC (Japan Times summary), Japan Today, PwC: blocked (403). Re-check in Edge if the site uses those claims.
-- Muldoon: check whether the full text names the Philippines.
+- ~~IEA full report.~~ **Resolved (user-supplied PDF):** "just under 3%" is on p. 63 and was restored. Japan's
+  "more than half" is **not in the report**, so the correction stands.
+- ~~Li et al. CACM figures.~~ **Resolved:** the CACM version gives the same 5.4 million L (incl. 700,000 L scope-1)
+  and 4.2-6.6 bn m³.
+- ~~de Vries-Gao.~~ **Resolved:** the paper says the Act requires disclosure of "energy consumption for model
+  training" and that inference dominated Google's AI electricity costs (2019-2021). The note now cites the paper.
+- ~~BHRRC, PwC.~~ **Resolved (user-saved pages):**
+  - **BHRRC:** confirms 52 m and Colt, and that in March ten residents of three condominiums sued the private
+    inspection company. That claim is restored, and its assumption label was removed. The page has no figure for
+    the >100 complaints (labelled now) and does not name Chuo Station (reworded).
+  - **PwC:** confirms "long been among the highest in the region".
+- Japan Today: access denied; the user will retry via VPN. Its claims (Inzai limits, Nagareyama, Hino/Akishima/Koto)
+  stay unverified.
+- ~~Muldoon and the Philippines.~~ **Resolved:** the full text names India and the Philippines as BPO locations
+  (citing Graham 2015). Assumption label removed.
 - Balaoing-Pelkmans: the discussion paper asks for approval before quotation; paraphrase only.
