@@ -21,8 +21,9 @@
     {
       "id": "npc-advisory-2024-04",
       "short": "NPC Advisory 2024-04",
-      "citation": "National Privacy Commission. (2024, December 19). NPC Advisory No. 2024-04: Guidelines on AI systems processing personal data. (Shared with Ramos.)",
+      "citation": "National Privacy Commission. (2024, December 19). NPC Advisory No. 2024-04: Guidelines on AI systems processing personal data.",
       "url": "https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf",
+      "alsoSourcedBy": ["Ramos"],
       "contributor": "Baysac",
       "backs": "V3, V5 (controller accountability, Sec. 2(B); PIA, Sec. 2(B)(2)); V7 and I5 (right to contest, Sec. 2(B)(2)(a)); V8 (AI ethics board)",
       "verified": "2026-12-04"
@@ -48,8 +49,9 @@
     {
       "id": "teqsa-2025",
       "short": "TEQSA (2025)",
-      "citation": "Tertiary Education Quality and Standards Agency. (2025, September). Enacting assessment reform in a time of artificial intelligence. (Shared with Nierras.)",
+      "citation": "Tertiary Education Quality and Standards Agency. (2025, September). Enacting assessment reform in a time of artificial intelligence.",
       "url": "https://www.teqsa.gov.au/sites/default/files/2025-09/enacting-assessment-reform-in-a-time-of-artificial-intelligence.pdf",
+      "alsoSourcedBy": ["Nierras"],
       "contributor": "Baysac",
       "backs": "V4 assessment redesign and its workload; I4 remedy",
       "verified": "2026-12-04"
@@ -57,8 +59,9 @@
     {
       "id": "eu-ai-act-2024",
       "short": "EU AI Act (2024)",
-      "citation": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Annex III point 3. (Shared with Ramos.)",
+      "citation": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Annex III point 3.",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "alsoSourcedBy": ["Ramos"],
       "contributor": "Baysac",
       "backs": "V7 high-impact uses (comparison only, not Philippine law)",
       "verified": "2026-12-04"
@@ -84,8 +87,9 @@
     {
       "id": "liang-2023",
       "short": "Liang et al. (2023)",
-      "citation": "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779. (Shared with Nierras.)",
+      "citation": "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779.",
       "url": "https://doi.org/10.1016/j.patter.2023.100779",
+      "alsoSourcedBy": ["Nierras"],
       "contributor": "Baysac",
       "backs": "V2 fairness penalties (61.22% false-positive rate on TOEFL essays); I1",
       "verified": "2026-12-04"
@@ -111,8 +115,9 @@
     {
       "id": "vanderbilt-2023",
       "short": "Vanderbilt (2023)",
-      "citation": "Coley, M. (2023, August 16). Guidance on AI detection and why we're disabling Turnitin's AI detector. Vanderbilt University. (Shared with Baysac.)",
+      "citation": "Coley, M. (2023, August 16). Guidance on AI detection and why we're disabling Turnitin's AI detector. Vanderbilt University.",
       "url": "https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/",
+      "alsoSourcedBy": ["Baysac"],
       "contributor": "Nierras",
       "backs": "V2 None (switch-off precedent)",
       "verified": "2026-12-04"
@@ -219,7 +224,7 @@
     {
       "id": "vendor-terms-2026",
       "short": "Vendor terms (Dec 2026)",
-      "citation": "Consumer and enterprise terms of service and privacy policies of nine AI vendors (Anthropic, OpenAI, Google, Microsoft, Mistral, SpaceXSI, Meta, DeepSeek, OpenCode), read on 4 December 2026; vendor statements change often. OpenAI, Google and Microsoft were first collected by Ramos; the set was extended and re-checked against the vendors' own pages (docs/research/vendor-terms-review.md).",
+      "citation": "Consumer and enterprise terms of service and privacy policies of nine AI vendors (Anthropic, OpenAI, Google, Microsoft, Mistral, SpaceXSI, Meta, DeepSeek, OpenCode), read on 4 December 2026; vendor statements change often. Each document was read on the vendor's own page (details in docs/research/vendor-terms-review.md).",
       "url": null,
       "links": [
         { "label": "Anthropic, Consumer Terms (8 Oct 2025)", "url": "https://www.anthropic.com/legal/consumer-terms" },
@@ -271,8 +276,9 @@
     {
       "id": "luccioni-2024",
       "short": "Luccioni et al. (2024)",
-      "citation": "Luccioni, A. S., Jernite, Y., & Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? In Proceedings of FAccT '24 (pp. 85-99). ACM. (Shared with Baysac.)",
+      "citation": "Luccioni, A. S., Jernite, Y., & Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? In Proceedings of FAccT '24 (pp. 85-99). ACM.",
       "url": "https://doi.org/10.1145/3630106.3658542",
+      "alsoSourcedBy": ["Baysac"],
       "contributor": "Susada",
       "backs": "V9 right-sizing; V1 and I6 energy scales with use and model size",
       "verified": "2026-12-04"
@@ -289,8 +295,9 @@
     {
       "id": "li-2025",
       "short": "Li et al. (2025)",
-      "citation": "Li, P., Yang, J., Islam, M. A., & Ren, S. (2025). Making AI less ``thirsty''. Communications of the ACM, 68(7), 54-61. (Shared with Baysac.)",
+      "citation": "Li, P., Yang, J., Islam, M. A., & Ren, S. (2025). Making AI less ``thirsty''. Communications of the ACM, 68(7), 54-61.",
       "url": "https://doi.org/10.1145/3724499",
+      "alsoSourcedBy": ["Baysac"],
       "contributor": "Susada",
       "backs": "Water: explanation text only",
       "verified": "2026-12-04"
@@ -298,8 +305,9 @@
     {
       "id": "self-hosting-2025-2026",
       "short": "Rodenbeck (2025); Ahmed (2026)",
-      "citation": "Rodenbeck et al. (2025), PEARC '25; Ahmed et al. (2026), arXiv preprint. Found in the Susada review pass for Baysac's self-hosting item.",
+      "citation": "Rodenbeck et al. (2025), PEARC '25; Ahmed et al. (2026), arXiv preprint.",
       "url": "https://doi.org/10.1145/3708035.3736039",
+      "alsoSourcedBy": ["Baysac"],
       "contributor": "Susada",
       "backs": "V3 self-hosted (cost, staffing, operations)",
       "verified": "2026-12-04"
