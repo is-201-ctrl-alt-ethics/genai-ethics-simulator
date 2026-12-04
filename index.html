@@ -18,12 +18,14 @@
         <span class="font-serif text-[18px] leading-none">GenAI Ethics Simulator</span>
         <span class="hidden text-[12px] text-ink-3 sm:inline">Ctrl+Alt+Ethics · IS 201</span>
       </a>
-      <nav class="ml-auto hidden items-center gap-6 text-[14px] text-ink-2 md:flex" aria-label="Sections">
-        <a class="transition-colors hover:text-ink" href="#overview">Overview</a>
-        <a class="transition-colors hover:text-ink" href="#simulator">Simulator</a>
-        <a class="transition-colors hover:text-ink" href="#tradeoffs">Trade-offs</a>
-        <a class="transition-colors hover:text-ink" href="#model">How it works</a>
-        <a class="transition-colors hover:text-ink" href="#references">References</a>
+      <nav id="section-nav" class="relative ml-auto hidden h-full items-center gap-6 text-[14px] text-ink-2 md:flex" aria-label="Sections">
+        <a class="transition-colors hover:text-ink aria-[current=true]:text-ink" href="#overview">Overview</a>
+        <a class="transition-colors hover:text-ink aria-[current=true]:text-ink" href="#simulator">Simulator</a>
+        <a class="transition-colors hover:text-ink aria-[current=true]:text-ink" href="#tradeoffs">Trade-offs</a>
+        <a class="transition-colors hover:text-ink aria-[current=true]:text-ink" href="#model">How it works</a>
+        <a class="transition-colors hover:text-ink aria-[current=true]:text-ink" href="#references">References</a>
+        <!-- Slides under the link for the section in view; moved with transform only -->
+        <span id="nav-indicator" class="pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left rounded-[1px] bg-maroon opacity-0 transition-[transform,opacity] duration-300 ease-out-soft" aria-hidden="true"></span>
       </nav>
       <span class="ml-auto text-[12px] text-ink-3 md:ml-0">Draft model, 4 Dec 2026</span>
     </div>

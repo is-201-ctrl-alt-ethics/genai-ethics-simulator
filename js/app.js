@@ -259,8 +259,55 @@ function buildReferences() {
       el('p', { class: 'mt-1 text-[12px] text-ink-3' }, `Backs: ${r.backs}`)))))));
 }
 
+// ---------- top-nav position indicator ----------
+function setupNavIndicator() {
+  const nav = document.getElementById('section-nav');
+  const bar = document.getElementById('nav-indicator');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const headerH = () => document.querySelector('header').offsetHeight;
+  let active = null;
+  let ticking = false;
+
+  function place(link) {
+    if (!link) { bar.style.opacity = '0'; return; }
+    // Measure the link against the nav; translate and scale a 1px bar so only transform animates.
+    const x = link.offsetLeft;
+    const w = link.offsetWidth;
+    bar.style.transform = `translateX(${x}px) scaleX(${w})`;
+    bar.style.opacity = '1';
+  }
+
+  function update() {
+    ticking = false;
+    const line = headerH() + window.innerHeight * 0.25; // a section counts once it reaches the upper quarter
+    let idx = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) idx = i; });
+    // At the very bottom, the last section is the one in view even if it is short.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    const link = links[idx];
+    if (link !== active) {
+      links.forEach((l) => l.setAttribute('aria-current', String(l === link)));
+      active = link;
+    }
+    place(active);
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  // First placement without a slide in from the left edge.
+  bar.style.transition = 'none';
+  update();
+  requestAnimationFrame(() => { bar.style.transition = ''; });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (document.fonts) document.fonts.ready.then(onScroll);
+  return onScroll;
+}
+
 // ---------- boot ----------
 async function main() {
+  const refreshNav = setupNavIndicator();
   try {
     [model, { references: refs }] = await Promise.all(['data/model.json', 'data/references.json']
       .map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); })));
@@ -279,6 +326,7 @@ async function main() {
   buildModelSection();
   buildReferences();
   render();
+  refreshNav(); // sections grew once the data rendered
 }
 
 main();
