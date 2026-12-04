@@ -130,7 +130,7 @@ function buildDashboard() {
   },
     el('div', { class: 'min-w-0' },
       el('p', { class: 'truncate text-[14px]' }, i.name),
-      el('p', { class: 'text-[12px] text-ink-3' }, i.dimension === 'other' ? dimLabel(i) : cap(i.dimension))),
+      el('p', { class: 'text-[12px] text-ink-3' }, el('span', { class: 'font-medium text-ink-2' }, i.id), ` · ${i.dimension === 'other' ? dimLabel(i) : cap(i.dimension)}`)),
     el('div', { class: 'relative order-3 col-span-2 h-5 sm:order-none sm:col-span-1', 'aria-hidden': 'true' },
       el('span', { class: 'absolute inset-x-0 top-[9px] h-0.5 rounded-[1px] bg-sheet-2' }),
       el('span', { class: 'absolute left-1/2 top-[-4px] bottom-[-4px] w-px bg-ink-3/50' }),
@@ -194,6 +194,24 @@ function render() {
     el('div', {},
       el('p', { class: 'text-[14px] text-ink-2' }, f.justification),
       f.sources.length ? el('p', { class: 'mt-1 text-[12px] text-ink-3' }, 'Sources: ', sourceLinks(f.sources)) : ''))));
+}
+
+// ---------- key for reading an effect ----------
+function buildEffectKeys() {
+  const example = { indicator: 'FA', points: -5, tier: 2 };
+  for (const box of document.querySelectorAll('[data-effect-key]')) {
+    box.replaceChildren(el('div', { class: 'grid gap-2 text-[12px] text-ink-3' },
+      el('p', { class: 'flex flex-wrap items-center gap-x-2 gap-y-1' },
+        el('span', {}, 'How to read an effect:'),
+        el('span', { class: 'text-[13px]' }, effectText([example])),
+        el('span', {}, `means ${ind.FA.name} moves 5 points down, backed by Tier 2 evidence`)),
+      el('p', { class: 'flex flex-wrap gap-x-4 gap-y-1' },
+        Object.entries(model.meta.tiers).map(([t, d]) => el('span', { class: 'whitespace-nowrap' },
+          el('span', { class: 'mr-1 tracking-[1px] text-ink-2' }, tierDots(Number(t))), `Tier ${t}: ${d.label.toLowerCase()}`))),
+      el('p', { class: 'flex flex-wrap gap-x-4 gap-y-1' },
+        model.indicators.map((i) => el('span', { class: 'whitespace-nowrap' },
+          el('span', { class: 'mr-1 font-medium text-ink-2' }, i.id), i.name)))));
+  }
 }
 
 // ---------- trade-offs ----------
@@ -322,6 +340,7 @@ async function main() {
   buildStakeholders();
   buildControls();
   buildDashboard();
+  buildEffectKeys();
   buildTradeoffs();
   buildModelSection();
   buildReferences();
