@@ -104,7 +104,8 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
 
 - **Learning outcomes** (gap search): Bastani 2025 PNAS (+48%/+127% in practice, -17% unassisted exam for GPT
   Base; GPT Tutor no harm), Kestin 2025 *Sci. Rep.* (0.63; 0.73-1.3 SD), De Simone 2025 World Bank (0.31/0.23 SD),
-  Lehmann, Fan, Xiao, Puppart: details in `learning-outcomes.md`. **Wang & Fan 2025 (HSSC) is retracted; do not cite.**
+  Lehmann, Fan, Xiao, Puppart: details in `learning-outcomes.md`. **DepEd Order 003, s. 2026** (20 Feb 2026; official PDF on
+  deped.gov.ph, pp. 1-26 scanned, OCR-read): SHS-level disclosure, detectors not sole evidence, AI literacy. **Wang & Fan 2025 (HSSC) is retracted; do not cite.**
 
 ## Model implications found so far
 

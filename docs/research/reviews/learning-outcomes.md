@@ -43,6 +43,12 @@ No source PDFs are committed.
 | M6 | Deng, Jiang, Yu, Lu & Liu (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. *Computers & Education* 227, 105224. doi:10.1016/j.compedu.2024.105224 | P | OK, **Tier 1 (with its own caveat)** | Full text read here (user-supplied PDF, 2026-12-04). 69 experimental studies, 62 meta-analysed. Academic performance g+ = 0.712 [0.497, 0.926], 51 effect sizes, I² = 91.8% (p. 12); higher-order thinking g+ = 0.703; mental effort g+ = -0.675; self-efficacy n.s. Moderators (Table 8, p. 13-14): no effect under 1 week (g+ = -0.048) or in lab settings (g+ = -0.213); subject and duration matter; application mode does not. **Key caveat (p. 18):** of the meta-analysed studies, "nine permit participants to use ChatGPT during post-intervention assessments" and 33 do not say, so gains "could be attributed to the inherent quality of ChatGPT-generated content rather than the intervention itself". Authors recommend "In-class, proctored assessments", project-based tasks and oral components. Power analysis in only 5 of 62 studies (p. 15); English-language publications only (p. 22). Includes one Philippine senior-high study (Maghamil & Sieras, 2024, *JELTAL* 6(2)), not read here. |
 | X1 | Wang & Fan (2025). *Humanities and Social Sciences Communications* 12, 621. doi:10.1057/s41599-025-04787-y | P | **DROP (retracted)** | Retracted 22 April 2026 (Crossref retraction note doi:10.1057/s41599-026-07310-z). Widely cited (g = 0.867); do not cite, even if a member brings it in. |
 
+### Senior high school policy (context for the Overview)
+
+| ID | Source | Type | Verdict | Notes |
+|---|---|---|---|---|
+| D1 | Department of Education. (2026, February 20). *Foundational guidelines on artificial intelligence in basic education* (DepEd Order No. 003, s. 2026). https://www.deped.gov.ph/wp-content/uploads/DO_s2026_003r-1.pdf | P | OK, **Tier 1 (regulatory, basic education only)** | Official PDF from deped.gov.ph, 49 pp.; pp. 1-26 are scans, read here with OCR (Tesseract), so check wording against the PDF before quoting. Signed by Sec. Sonny Angara. Printed page = PDF page - 2. Relevant points: guidelines aim to keep learners from "becoming dependent on AI" (p. 6); direct learner use only from Grades 4 to 12, supervised with parental notice for ages 13 and below (p. 7); "AI detectors shall not be used as sole evidence of academic dishonesty", with in-person performance tasks to verify authenticity (Sec. VI.1.2(v), p. 8); learners declare AI use, and non-disclosure "may constitute academic dishonesty" (pp. 10-11); AI literacy and critical thinking embedded across learning areas (Sec. VI.2, p. 12); PIA and a DepEd AI Registry before any deployment. |
+
 Leads not opened (do not cite): Nie et al., "The GPT Surprise" (arXiv:2407.09975); an OpenAI-hosted summary of a
 Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in search snippets.
 
@@ -101,7 +107,9 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
    literacy and redesigned assessment at **first-year** courses, and it belongs in the Overview's stakeholder text
    (incoming students arrive with uneven, unguided GenAI habits). Bastani and Maghamil & Sieras support it; the
    "habits carry over" link itself is an assumption (Tier 3), since no study found follows students from SHS into
-   university.
+   university. DepEd Order 003, s. 2026 (D1) shows the basic-education side now has its own rules (disclosure,
+   no detector-only findings, AI literacy), which mirror CHED CMO 21 Sec. 9(2); cite it for continuity between
+   SHS and university policy, not as a university lever.
 6. **Equity explanation text:** cite Lehmann and De Simone for "AI can widen prior-knowledge gaps"; scoring it
    would be Tier 2 at most.
 7. **Limitations to state on the site:** most studies are short-term, single-site and outside the Philippines;
@@ -113,6 +121,9 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
   `*.pdf` is git-ignored). See M6. Cite g+ = 0.712 only with the p. 18 caveat.
 - ~~Fan et al.: page numbers are from the arXiv preprint.~~ **Done** (2026-12-04): the Wiley abstract matches the
   preprint's wording; the body is paywalled. Quote only the abstract (p. 489); take statistics from the arXiv version and say so.
-- DepEd guidance on GenAI in K-12 (if any) was not searched; check it if the Overview cites SHS policy.
+- ~~DepEd guidance on GenAI in K-12 not searched.~~ **Done** (2026-12-04): DepEd Order No. 003, s. 2026 (D1). Senior high
+  students now arrive under a national rule that already requires disclosure, bars detector-only findings, and
+  embeds AI literacy. That is policy, not evidence of practice: it took effect in 2026, so most current first-years
+  finished SHS before it, and no study yet shows how it is implemented.
 - ~~Bastani: the PNAS correction was not read.~~ **Done** (2026-12-04, PMC12403119): it fixes only Osbert Bastani's
   affiliation (a production error). No figures change.
