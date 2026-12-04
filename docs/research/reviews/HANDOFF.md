@@ -63,6 +63,9 @@ corrections are made in place so `git diff d52a46f -- 95-intake/` shows every ch
   2(B)(2)(a) human intervention + right to contest, 2(C) bias monitoring.
 - **Liang et al. 2023**: 61.22% avg FPR; 19.78% all seven; 97.80% at least one; 91 TOEFL / 88 US essays;
   Turnitin not tested.
+- **UP Principles** (BOR 1383rd mtg, 24 Aug 2023): 15 principles; verbatim transcription in `95-intake/`. President-appointed
+  AIAC/AIAB, no faculty/student seats; P10 sustainability, P13 AI literacy, P14 admin use.
+- **UNESCO 2023** (Miao & Holmes): printed page = PDF page - 3; consult teachers/learners (4.2, p. 25).
 - **Vanderbilt** (16 Aug 2023), **HEPI 2025** (all figures), **Russell Group** (3 July 2023, five principles),
   **HKU** (ban 17 Feb 2023; reversal press release 1 Aug 2023), **Sciences Po** (Reuters), **TEQSA 2025**,
   **EU AI Act Annex III pt 3**, **Ateneo guidelines**: details in `baysac-genai-policy.md`.
