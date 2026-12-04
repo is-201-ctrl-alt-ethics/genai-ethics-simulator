@@ -175,15 +175,22 @@ function sourceLinks(ids) {
 }
 
 // One line that explains how to read an effect; shown where effects appear.
+// data-effect-key="reading" gives only the reading line, for a page that already lists the tiers (How the model works).
 function buildEffectKeys() {
   const example = { indicator: 'FA', points: -5, tier: 2 };
   for (const box of document.querySelectorAll('[data-effect-key]')) {
-    box.replaceChildren(el('p', { class: 'flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink-3' },
-      el('span', { class: 'text-[13px]' }, effectText([example])),
-      el('span', {}, `means ${S.ind.FA.name} down 5 points`),
-      el('span', { class: 'ml-2 text-ink-3' }, 'Evidence'),
-      [1, 2, 3].map((t) => el('span', { class: 'whitespace-nowrap' },
-        el('span', { class: 'mr-1 tracking-[1px] text-ink-2' }, tierDots(t)), ['study or law', 'guidance', 'assumption'][t - 1]))));
+    const readingOnly = box.dataset.effectKey === 'reading';
+    box.replaceChildren(...[
+      el('p', { class: 'text-[13px] text-ink-3' },
+        el('span', { class: 'mr-1 text-ink-2' }, effectText([example])),
+        readingOnly
+          ? `means ${S.ind.FA.name} down 5 points, backed by tier 2 evidence`
+          : `means ${S.ind.FA.name} down 5 points`),
+      readingOnly ? null : el('p', { class: 'mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-3' },
+        el('span', {}, 'Evidence'),
+        [1, 2, 3].map((t) => el('span', { class: 'whitespace-nowrap' },
+          el('span', { class: 'mr-1 tracking-[1px] text-ink-2' }, tierDots(t)), ['study or law', 'guidance', 'assumption'][t - 1]))),
+    ].filter(Boolean));
   }
 }
 
