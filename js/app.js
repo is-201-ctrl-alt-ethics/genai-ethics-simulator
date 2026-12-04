@@ -267,7 +267,11 @@ function buildReferences() {
   for (const r of refs) (groups[r.contributor] ||= []).push(r);
   const focus = { Baysac: 'Policy, law and cases', Nierras: 'AI detection and integrity', Ramos: 'Privacy and vendor terms',
     Susada: 'Sustainability', Pastoril: 'Learning outcomes and senior high policy' };
-  document.getElementById('refs').replaceChildren(...Object.entries(groups).map(([who, list]) => el('div', {},
+  // Contributors in alphabetical order of surname; within each, sources by first author's last name (APA style).
+  const byName = (x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' });
+  for (const list of Object.values(groups)) list.sort((x, y) => byName(x.citation, y.citation));
+  const ordered = Object.entries(groups).sort(([a], [b]) => byName(a, b));
+  document.getElementById('refs').replaceChildren(...ordered.map(([who, list]) => el('div', {},
     el('div', { class: 'flex items-baseline justify-between border-b border-ink/10 pb-2' },
       el('h3', { class: 'font-serif text-[22px]' }, who),
       el('p', { class: 'text-[12px] text-ink-3' }, `${focus[who] || ''} · ${list.length} sources`)),
