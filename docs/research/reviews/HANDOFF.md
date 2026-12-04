@@ -100,6 +100,12 @@ See `baysac-genai-policy.md` Section 4. In short:
 
 ## Next steps (recommended order)
 
+0. Ramos follow-ups the user asked for (paused 2026-12-04 at 7d usage 95%):
+   (a) has the EU "digital omnibus" postponed the AI Act Annex III high-risk obligations (Art. 113: 2 Aug 2026)?
+   Primary sources only (EUR-Lex, Official Journal, Council/Parliament press releases);
+   (b) does any Philippine university have an institutional/enterprise GenAI deal (ChatGPT Edu, Gemini for
+   Education, Microsoft Copilot)? Official university or vendor announcements first; the user knows of none.
+   Self-hosting trade-offs: check during the Susada review.
 1. Review Susada (Nierras and Ramos done), one file each in this folder, using the same format as
    `baysac-genai-policy.md` (verdict table, corrections, model implications, open items).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
