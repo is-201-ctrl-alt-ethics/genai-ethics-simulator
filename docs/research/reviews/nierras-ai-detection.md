@@ -44,7 +44,8 @@ No source PDFs are committed.
 - ~~Philippine students write academic English as a second or third language.~~ Sourced (see Section 5).
 - Students who draft in Filipino and machine-translate face more risk (extrapolated from Weber-Wulff).
 - Harms of false accusations (penalties, records, stress, trust).
-- Turnitin's standard repository is the default.
+- Turnitin's standard repository is the default. (Narrowed in the open-items pass: admins set which repository
+  options instructors get, but no Turnitin page states the preselected value for a new assignment.)
 - Table row 2: a stricter threshold flags more non-native writers (Liang did not vary thresholds).
 
 ## 3. Corrections applied to the note
@@ -69,7 +70,9 @@ All of Section 1's FIX/DROP items, plus:
    self-report). State on the site that no Philippine measurement exists (the note's Section 9 gap).
 4. **Data handling:** detector vendor storage → Privacy ↓ is Tier 1 regulatory (RA 10173 / IRR Secs. 34, 36;
    NPC Advisory 2024-04). The specific Turnitin default is unconfirmed, so model "vendor retains papers" as an
-   option, not as Turnitin's behaviour.
+   option, not as Turnitin's behaviour. Turnitin's admin guide does confirm that the institution controls the
+   repository options and that **AI writing detection is on by default**, so "no detector" requires an active
+   switch-off (Tier 1 vendor documentation).
 5. **Assessment redesign → workload ↓ Sustainability**: TEQSA 2025 says the workload effect depends on the pathway
    (see Baysac G3); keep it as an interaction, not a fixed penalty.
 6. **Vendor figures** (Turnitin <1%, OpenAI 26%) are vendor statements: OpenAI's is an admission against interest
@@ -77,10 +80,23 @@ All of Section 1's FIX/DROP items, plus:
 
 ## 5. Open items
 
-- Primary notices for other universities that disabled detectors (Oregon State, DePaul, UBC) if the site wants
-  more than Vanderbilt.
-- TEQSA 2025 pinpoint for "security at meaningful points" if the program-level claim is restored.
-- Turnitin default repository setting (needs an admin-facing Turnitin page).
+- ~~Primary notices for other universities that disabled detectors (Oregon State, DePaul, UBC) if the site wants
+  more than Vanderbilt.~~ **Done** (2026-12-04, opencode/DeepSeek search, quotes checked by hand):
+  **Pitt** Teaching Center "has disabled the AI-detection tool in Turnitin" (reason: "not yet reliable enough to be deployed without a
+  substantial risk of false positives"; page last reviewed 15 Sept 2026). **DePaul** turned it off 28 Sept 2023
+  and back on in January 2024, so it is cited as a reversal. Oregon State's Turnitin page says nothing on AI
+  detection; UBC's page is behind a bot wall. Northwestern, UT Austin, MSU, Yale, Curtin and Waterloo are
+  unconfirmed: do not name them without a fresh check.
+- ~~TEQSA 2025 pinpoint for "security at meaningful points" if the program-level claim is restored.~~ **Done**:
+  "security at meaningful points across a program to inform decisions about progression and completion" (p. 3,
+  fifth proposition); the 2023 principles "remain central" (p. 2). Printed page numbers. Restored in the note;
+  it restates the 2023 proposition and is not prescriptive.
+- ~~Turnitin default repository setting (needs an admin-facing Turnitin page).~~ **Partly done**: the admin page
+  "Account settings for Turnitin Feedback Studio and Originality Check" (updated 16 Nov 2026) shows admins choose
+  the instructor options (standard or none; standard or institutional; or all papers to standard) and that AI
+  writing detection "is enabled by default". No Turnitin page states the preselected repository for a new
+  assignment; a University of Leeds guide says standard is its default (snippet only, not cited). The note keeps
+  that point labelled as unconfirmed.
 - ~~A Philippine source on English as a second language.~~ **Done** (Baysac open-items pass): Constitution Art. XIV
   Sec. 7, Gustilo 2016 (*Philippine ESL Journal*), and Bendo 2026. Bendo is read here: two detectors each flagged
   5 of 10 authentic Filipino essays. It is exploratory, Tier 2 at most. The note and its references have been updated.
