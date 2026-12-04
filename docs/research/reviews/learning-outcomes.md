@@ -29,6 +29,7 @@ No source PDFs are committed.
 | L5 | Darvishi et al. (2024). Impact of AI assistance on student agency. *Computers & Education* 210, 104967. doi:10.1016/j.compedu.2023.104967 | P | OK with caveat, **Tier 2** | RCT, 1,625 Australian undergraduates: "students tended to rely on rather than learn from AI assistance". **Not generative AI** (rule-based feedback prompts), so it supports the dependence argument only by analogy. Subagent-read only. |
 | L6 | Gerlich (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. *Societies* 15(1), 6. doi:10.3390/soc15010006 | P | OK with caveat, **Tier 2** | Survey, 666 UK respondents (convenience sample, mostly not students): AI use correlates with lower critical thinking (r = -0.68), partly via cognitive offloading. Correlational and self-reported; no causal claim. Subagent-read only. |
 | L7 | Ravelo, Ancho, Mecha & Albakri (2026). Leveraging artificial intelligence as a Vygotskian tool... *The Palawan Scientist* 18(1), 192-206. doi:10.69721/TPS.J.2026.18.1.20 | P | OK with caveat, **Tier 2-3** | **Philippine**: 175 first-year Criminology students, five writing tasks with ChatGPT feedback; "statistically significant improvements in both English language proficiency and critical thinking skills over time". No control group, scaffold present at measurement, so gains are confounded with practice. Useful as local context only. |
+| L8 | Maghamil & Sieras (2024). Impact of ChatGPT on the academic writing quality of senior high school students. *Journal of English Language Teaching and Applied Linguistics* 6(2), 115-128. doi:10.32996/jeltal.2024.6.2.14 | P | OK with caveat, **Tier 2-3** | **Philippine** (MSU-LNAC Senior High School, Lanao del Norte; found via Deng). 54 Grade 12 TVL students randomly assigned; the treatment was one hour (20 min orientation, 40 min drills generating model compositions), then a 60-min position-paper posttest the same day (p. 119). Posttest mean 8.94 vs 7.49 (t = -2.43; p. 124). Weak: one session, immediate posttest, small sample, Kappa reported as exactly 1.00 across three raters, and p. 126 says students "were exposed to sample compositions drawn from ChatGPT during the posttest", so tool-shaped output may be what was scored. Shows short-term imitation gains, not durable skill. |
 
 ### Does it depend on how GenAI is deployed? (moderators)
 
@@ -64,7 +65,12 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
    mechanism and Tier 2 for the remedy.
 5. **Equity angle:** LLMs widened the gap between low and high prior-knowledge students (Lehmann), and the
    Nigeria gains were largest for higher-baseline students (De Simone). GenAI may not close gaps by default.
-6. **Philippine evidence is thin:** one uncontrolled study (Ravelo). Say so on the site.
+6. **Philippine evidence is thin:** one uncontrolled university study (Ravelo) and one small, one-session senior
+   high school trial (Maghamil & Sieras). Both report gains measured with or right after the tool. Say so on the site.
+7. **Senior high school is part of the story.** SHS is the stage just before university, and many Philippine HEIs
+   run their own SHS (MSU-LNAC does). The strongest harm evidence (Bastani) comes from grades 9-11, the same ages.
+   Habits formed there arrive at university: first-year students differ in how they use GenAI before any
+   university policy applies, and Lehmann shows that prior knowledge shapes who gains and who loses.
 
 ## 3. Corrections to the plan
 
@@ -90,9 +96,15 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
      post-tests) + Tier 2 remedy (TEQSA 2025; Deng's proctored, project-based, oral recommendation).
    - If the team keeps AI literacy in the model, give **AI literacy → Learning** only a small main effect
      (Tier 2: Xiao, Puppart show behaviour change but no exam gain), with no interaction.
-5. **Equity explanation text:** cite Lehmann and De Simone for "AI can widen prior-knowledge gaps"; scoring it
+5. **Incoming-student framing (team decision, 2026-12-04):** treat SHS habits as part of the context. A
+   university cannot set SHS policy (DepEd does), so this is not a variable. It does justify targeting AI
+   literacy and redesigned assessment at **first-year** courses, and it belongs in the Overview's stakeholder text
+   (incoming students arrive with uneven, unguided GenAI habits). Bastani and Maghamil & Sieras support it; the
+   "habits carry over" link itself is an assumption (Tier 3), since no study found follows students from SHS into
+   university.
+6. **Equity explanation text:** cite Lehmann and De Simone for "AI can widen prior-knowledge gaps"; scoring it
    would be Tier 2 at most.
-6. **Limitations to state on the site:** most studies are short-term, single-site and outside the Philippines;
+7. **Limitations to state on the site:** most studies are short-term, single-site and outside the Philippines;
    several are preprints; Philippine evidence is one uncontrolled study.
 
 ## 5. Open items
@@ -100,4 +112,5 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
 - ~~Deng et al. 2025 meta-analysis: full text not read.~~ **Done** (2026-12-04, user-supplied PDF; kept local,
   `*.pdf` is git-ignored). See M6. Cite g+ = 0.712 only with the p. 18 caveat.
 - Fan et al.: page numbers are from the arXiv preprint; check the Wiley version before quoting with pages.
+- DepEd guidance on GenAI in K-12 (if any) was not searched; check it if the Overview cites SHS policy.
 - Bastani: the PNAS correction (122(34), e2518204122) was not read; check that it does not touch the figures used.
