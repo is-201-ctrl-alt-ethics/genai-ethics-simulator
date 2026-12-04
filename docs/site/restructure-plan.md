@@ -43,4 +43,16 @@ demo (how to use, then contrasting decisions); ethical insights and limitations.
 
 ## Status
 
-- Paused at the start of step 1: account usage hit the 5-hour limit (98%).
+Built 2026-12-04, steps 1 to 6 (verified in Chrome on desktop; 390 px checked for horizontal overflow):
+
+- `final-req.md`, PLAN.md and `plan.tex` updated to the new brief (four pages, 20 Dec deadline).
+- `data/site.json` holds group, members, AI-use declaration, model-wide limitations. `youtubeId` is `null`, so Home shows
+  a "Video coming soon" card until the group sets it.
+- `data/model.json`: `gains`, `loses`, `assumption` on all 27 options; `story` per interaction case; `concepts` and
+  `assumption` per interaction; `value` per indicator. `tools/check-model.js` now requires all of them.
+- Pages: `index.html`, `simulator.html`, `model.html`, `references.html`; shared `js/common.js`; `js/app.js` removed.
+- The four "tension" cards on Page 2 now carry a drafted ethical lens and analysis (was a placeholder). The group should
+  review and rewrite them: ethical reasoning is 30% of the grade.
+
+Open for the group: confirm member full names and contributions (Nierras and Ramos first names missing), confirm the
+AI-use declaration, record the video and set `youtubeId`, and check the repo is public with Pages on before submitting.

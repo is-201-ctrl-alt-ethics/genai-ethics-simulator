@@ -1,0 +1,104 @@
+{
+  "group": "Ctrl+Alt+Ethics",
+  "course": "IS 201 Computer Ethics",
+  "scenario": "Scenario 4: Generative AI in universities",
+  "youtubeId": null,
+  "videoNote": "The 10 to 12 minute video will be embedded here once it is recorded and uploaded to YouTube (public or unlisted).",
+  "membersNote": "Draft from the repository's records. The group will confirm names and contributions before submission.",
+  "members": [
+    {
+      "surname": "Baysac",
+      "fullName": "Caitlin Baysac",
+      "confirmed": false,
+      "contributions": [
+        "Research note on GenAI policy in universities: policies, laws and documented cases",
+        "Source corrections applied on 4 Dec 2026 after each citation was checked against the original"
+      ]
+    },
+    {
+      "surname": "Nierras",
+      "fullName": null,
+      "confirmed": false,
+      "contributions": [
+        "Review of related literature on AI detection, academic integrity and fairness"
+      ]
+    },
+    {
+      "surname": "Pastoril",
+      "fullName": "Graeme Xyber Pastoril",
+      "confirmed": false,
+      "contributions": [
+        "Research on learning outcomes and senior high school policy",
+        "Model design draft, the data-driven model file, the simulator and the website",
+        "Source verification against primary texts"
+      ]
+    },
+    {
+      "surname": "Ramos",
+      "fullName": null,
+      "confirmed": false,
+      "contributions": [
+        "Review of related literature on student data privacy and vendor terms"
+      ]
+    },
+    {
+      "surname": "Susada",
+      "fullName": "Romel Susada",
+      "confirmed": false,
+      "contributions": [
+        "Review of related literature on the sustainability of generative AI use"
+      ]
+    }
+  ],
+  "aiUse": {
+    "status": "Draft declaration, written from the repository's history. Each member confirms or adds their own AI use before submission.",
+    "tools": [
+      {
+        "name": "Claude (Anthropic), through Claude Code",
+        "tasks": [
+          "Checking each cited source against its original text and flagging claims the source did not support",
+          "Drafting and revising the model data file, the site code and the page text",
+          "Writing the automated checks and tests for the model",
+          "Drafting the plan and the model design notes for the group to review"
+        ]
+      }
+    ],
+    "verification": [
+      "Every source was opened and compared with the claim it backs. Dead links were checked in the Internet Archive and omitted when no copy existed. Each review is kept in the repository's research notes.",
+      "A script checks the model against the brief's minimums and the evidence-tier caps on every commit, and unit tests cover the scoring engine.",
+      "The group owns the rule values and their reasons; an AI draft counts only once a member has checked it. No AI-generated ethical judgment stands in for the rule-based model: every score comes from a rule shown on the How the Model Works page.",
+      "Values without a source are labelled as assumptions (Tier 3) and the rules page says so."
+    ],
+    "toConfirm": "Whether any member used another AI tool for their own research notes. Add it here."
+  },
+  "buildNote": "The site is plain HTML, CSS and JavaScript and runs from GitHub Pages. Its styles are written with Tailwind, a tool that compiles a stylesheet before publishing; the compiled css/site.css is committed to the repository, so loading the site needs no build step and no framework.",
+  "limitations": {
+    "leftOut": [
+      "Money. No rule counts licence fees, hardware or staffing, so a costly option is not marked down for its price",
+      "Time. The model is a single snapshot. It does not show how habits, tools or rules change over a semester or a degree",
+      "Differences between courses. A programming class, a nursing practicum and a philosophy seminar share one set of rules",
+      "Vendors' own choices. Prices, terms and detector accuracy change; the model treats them as fixed at the cited values",
+      "Cybersecurity. Breaches and prompt-level leaks are not modelled apart from the privacy rules on data governance"
+    ],
+    "simplifications": [
+      "Effects add up. The model assumes two rules never cancel or multiply except where one of the six listed interactions says so",
+      "Each option has one fixed effect. Real effects vary with class size, discipline, student background and how well a policy is carried out",
+      "Scores are capped at 0 and 100 and start at 50. A score says which way and how far a policy moves a value, not what the value is worth",
+      "Indicators are weighted equally. The model never says that fairness matters more than energy; the user decides that when reading the bars"
+    ],
+    "missingPerspectives": [
+      "Students with disabilities, who may rely on AI as assistive technology",
+      "Speakers of Filipino and regional languages, since the detector evidence is about English",
+      "Contract and part-time faculty, who often carry assessment redesign without extra pay",
+      "Non-teaching staff beyond the administrative tasks named in the model",
+      "Students with no device or connection at home, whose use is not captured by phone-and-free-tier access",
+      "The data workers who label and moderate content for AI vendors"
+    ],
+    "hypothetical": [
+      "Every point value is hypothetical. The tier caps and the sizes within them are the group's judgement, set so that stronger evidence can carry a larger effect",
+      "Every effect marked Tier 3 is an assumption with no direct evidence. It is there so a trade-off is visible, not because it was measured",
+      "Most evidence comes from studies in other countries and settings, and some from preprints or vendor statements. It is applied to Philippine universities by analogy",
+      "Scores rank trade-offs. They do not predict what would happen at any real university"
+    ]
+  }
+}

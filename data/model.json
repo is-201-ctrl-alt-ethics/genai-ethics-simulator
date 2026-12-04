@@ -27,49 +27,57 @@
       "id": "EQ",
       "name": "Equity of access",
       "dimension": "equity",
-      "highMeans": "Every student, whatever their device, money or English, can use AI on equal terms."
+      "highMeans": "Every student, whatever their device, money or English, can use AI on equal terms.",
+      "value": "Justice in access"
     },
     {
       "id": "FA",
       "name": "Fairness of integrity enforcement",
       "dimension": "equity",
-      "highMeans": "Misconduct findings are accurate and do not fall hardest on non-native English writers."
+      "highMeans": "Misconduct findings are accurate and do not fall hardest on non-native English writers.",
+      "value": "Fair treatment and due process"
     },
     {
       "id": "AC",
       "name": "Accountability and transparency",
       "dimension": "governance",
-      "highMeans": "Decisions are explainable, contestable and overseen."
+      "highMeans": "Decisions are explainable, contestable and overseen.",
+      "value": "Accountability and transparency"
     },
     {
       "id": "SU",
       "name": "Environmental sustainability",
       "dimension": "sustainability",
-      "highMeans": "Lower energy and resource use from the institution's AI."
+      "highMeans": "Lower energy and resource use from the institution's AI.",
+      "value": "Stewardship of the environment"
     },
     {
       "id": "PR",
       "name": "Student data privacy",
       "dimension": "privacy",
-      "highMeans": "Student data stays protected and within the Data Privacy Act (RA 10173)."
+      "highMeans": "Student data stays protected and within the Data Privacy Act (RA 10173).",
+      "value": "Privacy and data rights"
     },
     {
       "id": "LE",
       "name": "Learning and skill development",
       "dimension": "other",
-      "highMeans": "Students learn the skills, not just produce the output."
+      "highMeans": "Students learn the skills, not just produce the output.",
+      "value": "Learning and intellectual growth"
     },
     {
       "id": "AV",
       "name": "Assessment validity",
       "dimension": "other",
-      "highMeans": "Grades reflect what students can do on their own."
+      "highMeans": "Grades reflect what students can do on their own.",
+      "value": "Honest, trustworthy grades"
     },
     {
       "id": "FW",
       "name": "Faculty workload capacity",
       "dimension": "other",
-      "highMeans": "Faculty can carry the policy without overload."
+      "highMeans": "Faculty can carry the policy without overload.",
+      "value": "Fair workloads for staff"
     }
   ],
   "variables": [
@@ -104,6 +112,9 @@
             "hepi-2025"
           ],
           "justification": "Bans proved hard to sustain: HKU reversed its 2023 ban within months, and 92% of UK students already use AI (HEPI 2025), so banned use goes unseen and grades become less trustworthy. Less official use may save some energy, and policing a ban costs faculty time (both assumptions).",
+          "gains": "Campuses that want a clear line, and the environment if official use really falls",
+          "loses": "Honest students, because use goes underground and grades say less; faculty, who must police the ban",
+          "assumption": "A ban cuts official AI use enough to save energy, and policing it takes real faculty time. Both are design assumptions. The evidence shows only that bans were hard to sustain.",
           "concepts": [
             "governance",
             "ai"
@@ -125,6 +136,9 @@
             "deped-do003-2026"
           ],
           "justification": "CHED CMO 21 Sec. 8, Ateneo's guidelines and DepEd DO 003 all ask users to declare AI use, which makes its role visible and reviewable.",
+          "gains": "Faculty and administrators, who can see where AI shaped the work; students who use it openly",
+          "loses": "Little in the model. Students carry a duty to declare, and declarations are not checked",
+          "assumption": "Students declare honestly and someone reads the declaration. The model does not check either.",
           "concepts": [
             "governance",
             "ai"
@@ -150,6 +164,9 @@
             "iea-2025"
           ],
           "justification": "Open access to a general chatbot raised practice scores but cut unassisted exam scores by 17% (Bastani 2025), without students noticing. More use also means more data-centre electricity (IEA 2025).",
+          "gains": "Students who use AI well, and anyone who values the speed and practice it gives",
+          "loses": "Unassisted learning, because students over-rely on the tool; the environment, because more queries use more energy",
+          "assumption": "Bastani's result (high-school maths, a general chatbot) carries over to Philippine university courses, and energy rises roughly with use.",
           "concepts": [
             "ai",
             "sustainability"
@@ -193,6 +210,9 @@
             "turnitin-repository"
           ],
           "justification": "Several universities switched detectors off over false positives and bias. No student work is uploaded to a detector or repository. Integrity then relies on other checks (validity cost is an assumption).",
+          "gains": "Non-native English writers, who are flagged most often; students whose work is never uploaded to a vendor",
+          "loses": "Academic integrity, which loses one check and must rely on others",
+          "assumption": "Checks other than a detector can catch enough misuse. How much validity is lost is a design guess.",
           "concepts": [
             "equity",
             "privacy"
@@ -229,6 +249,9 @@
             "turnitin-repository"
           ],
           "justification": "Allowed by CMO 21 Sec. 9(2) as one input, but detector bias against non-native English writers (Liang 2023) still decides who gets flagged. Reviews take faculty time (assumption).",
+          "gains": "Faculty, who get a prompt to look closer; honest students, if the human review is fair",
+          "loses": "Non-native English writers, who are flagged more often; students whose work goes to the detector's vendor; faculty, who review each flag",
+          "assumption": "Reviewers treat a flag as a reason to look and not as proof, and each review takes real faculty time.",
           "concepts": [
             "equity",
             "privacy",
@@ -266,6 +289,9 @@
             "deped-do003-2026"
           ],
           "justification": "Detectors misclassified 61.22% of TOEFL essays as AI-written (Liang 2023). CMO 21 Sec. 9(2) and DepEd DO 003 bar detectors as the sole basis for a finding.",
+          "gains": "Overloaded faculty, who skip the review step",
+          "loses": "Students accused on a detector's word alone, above all non-native English writers; the university's accountability",
+          "assumption": "Liang's TOEFL result holds for the university's own student essays. The faculty time saved is a design guess.",
           "concepts": [
             "equity",
             "governance",
@@ -303,6 +329,9 @@
             "vendor-terms-2026"
           ],
           "justification": "Paid tiers and devices are unequal, and most Filipinos go online mainly by phone (PIDS DP 2021-13). The university stays accountable for student data (DPA; NPC Advisory Sec. 2(B)) but has no contract over consumer accounts.",
+          "gains": "The university, which spends nothing; students who can already pay for good tools",
+          "loses": "Students on phones and free tiers; students' data, which sits on consumer terms the university never negotiated",
+          "assumption": "Free tiers are a real step down from paid access, and consumer terms protect data less than enterprise terms.",
           "concepts": [
             "equity",
             "privacy"
@@ -334,6 +363,9 @@
             "vendor-terms-2026"
           ],
           "justification": "Institution-wide licences give everyone the same tool (Mapúa ChatGPT Edu, CSU). Enterprise terms protect data better than consumer ones, though not completely. More use adds energy (assumption).",
+          "gains": "Every student, who gets the same tool; students' data, now under enterprise terms",
+          "loses": "The university's budget; the environment, because more use means more energy",
+          "assumption": "The licence is affordable for the institution (cost is not modelled), and a provided tool raises energy use.",
           "concepts": [
             "equity",
             "privacy"
@@ -376,6 +408,9 @@
             "mapua-2026"
           ],
           "justification": "A tutor built on teaching best practice beat in-class active learning (Kestin 2025), and a tutor-prompted deployment raised learning in Nigeria (De Simone 2025). Setting it up takes teacher effort: Bastani's tutor used teacher-written hints.",
+          "gains": "Students, who get hints and not answers; equal access; students' data, under enterprise terms",
+          "loses": "Faculty, who must set up and tune the tutor; the budget; the environment",
+          "assumption": "The tutor results (a Harvard physics course, a Nigerian after-school programme) carry over to Philippine courses, and teachers can configure the tool.",
           "concepts": [
             "equity",
             "ai",
@@ -411,6 +446,9 @@
             "self-hosting-2025-2026"
           ],
           "justification": "Self-hosting avoids seat fees but brings upfront, staffing and operations costs (Rodenbeck 2025; Ahmed 2026). That it keeps data safer and how much energy it uses are assumptions.",
+          "gains": "Universities with IT capacity, which keep data in-house and avoid seat fees; students, who get equal access",
+          "loses": "The IT and faculty staff who run it; the environment, if the hardware is inefficient",
+          "assumption": "Self-hosting keeps data safer and its energy use is acceptable (both are assumptions), and the campus has the staff to run it.",
           "concepts": [
             "sustainability",
             "privacy"
@@ -438,6 +476,9 @@
             "teqsa-2025"
           ],
           "justification": "TEQSA 2025: take-home products alone can no longer show what a student can do.",
+          "gains": "Faculty, who do no redesign work",
+          "loses": "Honest students, and anyone who relies on a grade as a sign of skill",
+          "assumption": "Take-home work is where AI is mostly used, so the validity loss applies across courses.",
           "concepts": [
             "ai"
           ]
@@ -474,6 +515,9 @@
             "deped-do003-2026"
           ],
           "justification": "Secure checkpoints show what students can do unaided and lessen reliance on detectors (TEQSA 2025; CMO 21 Sec. 9(2); DepEd DO 003). Deng 2025 recommends proctored, project-based and oral tasks. Redesign takes faculty time (TEQSA).",
+          "gains": "Students, who can show unaided skill; honest students, who are not judged by a detector",
+          "loses": "Faculty, who carry the redesign; students who find oral or timed tasks harder",
+          "assumption": "Secure checkpoints are feasible at this scale (class size, rooms, time), and faculty can redesign in time.",
           "concepts": [
             "ethics",
             "ai"
@@ -514,6 +558,9 @@
             "deng-2025"
           ],
           "justification": "As above, at full scale: larger validity and learning gains, larger workload. Oral and in-person tasks may be harder for students writing in a second language (assumption).",
+          "gains": "Students' learning and the meaning of grades; fairness in findings, since there is less to detect",
+          "loses": "Faculty, who carry the largest redesign; students writing in a second language or unable to attend in person",
+          "assumption": "Oral and in-person tasks are harder for second-language writers (the size of that effect is a guess), and class sizes allow in-person assessment.",
           "concepts": [
             "ethics",
             "ai",
@@ -548,6 +595,9 @@
             "npc-advisory-2024-04"
           ],
           "justification": "The university remains the personal information controller and stays accountable for what its vendors do (DPA; NPC Advisory 2024-04 Sec. 2(B)).",
+          "gains": "Vendors, whose terms apply unchanged; staff, who avoid contract work",
+          "loses": "Students' data; the university's accountability, because it answers for what its vendors do with that data",
+          "assumption": "Default terms allow training or retention that a student would not expect. Vendor terms differ and change.",
           "concepts": [
             "privacy",
             "governance"
@@ -573,6 +623,9 @@
             "vendor-terms-2026"
           ],
           "justification": "NPC Advisory Sec. 2(B)(2) expects a PIA before deployment. No-training terms are vendor product statements, so their privacy credit is Tier 2.",
+          "gains": "Students, whose data is better protected; the university, which can show it checked",
+          "loses": "Procurement and legal staff, who take on the assessment and negotiation; vendors, who lose training data",
+          "assumption": "A vendor honours negotiated no-training terms, which are product statements and not audited facts.",
           "concepts": [
             "privacy",
             "governance"
@@ -606,6 +659,9 @@
             "deped-do003-2026"
           ],
           "justification": "Keeping personal data out of prompts is the most common university rule (Dai 2024; McDonald 2025; An 2025) and follows the DPA's minimization principle (Sec. 11). It adds compliance work (assumption).",
+          "gains": "Students, whose personal data never enters a prompt; the university, which follows data minimisation",
+          "loses": "Faculty and staff, who must follow and enforce the rule; users who would find personal data convenient to include",
+          "assumption": "People follow the no-personal-data rule in practice, and the compliance work stays modest.",
           "concepts": [
             "privacy",
             "governance"
@@ -625,6 +681,9 @@
           "effects": [],
           "sources": [],
           "justification": "No training: the baseline.",
+          "gains": "Nobody gives up time for training",
+          "loses": "Students with weaker AI habits, who get no help",
+          "assumption": "Baseline: with no training, things stay as they are today.",
           "concepts": [
             "ai"
           ]
@@ -648,6 +707,9 @@
             "lehmann-2025"
           ],
           "justification": "Students who opt in are likely those already ahead; LLMs widened the gap between low and high prior-knowledge students (Lehmann 2025). Small learning effect (assumption).",
+          "gains": "Students who opt in, who learn to use AI better",
+          "loses": "Students who do not opt in, usually those already behind, so the gap grows",
+          "assumption": "Students who opt in are the ones already ahead, and the learning effect is small. Both rest on thin evidence.",
           "concepts": [
             "equity",
             "ai"
@@ -685,6 +747,9 @@
             "up-principles-2023"
           ],
           "justification": "CMO 21 and UP Principle 13 call for AI literacy. Brief training improved prompting but not exam scores (Xiao 2026) and did not reduce over-reliance (Puppart 2025), so the learning effect is small. Equity, fairness and workload effects are assumptions.",
+          "gains": "First-year students, especially those with the least prior exposure",
+          "loses": "Faculty and staff who deliver the training; students' time",
+          "assumption": "Brief training does little for exam scores, so the model keeps the learning gain small. The equity, fairness and workload effects are assumptions.",
           "concepts": [
             "ai",
             "ethics",
@@ -711,6 +776,9 @@
           ],
           "sources": [],
           "justification": "Staff forgo AI help with routine work (assumption).",
+          "gains": "Students and staff whose records stay out of AI systems",
+          "loses": "Administrative staff, who do routine work by hand",
+          "assumption": "Staff would use AI to save time on routine tasks if they were allowed to.",
           "concepts": [
             "governance"
           ]
@@ -735,6 +803,9 @@
             "dai-2024"
           ],
           "justification": "CMO 21 treats drafting and support as minimal- or moderate-impact. Staff data handling is often outside policy: none of 30 Asian policies covered non-academic staff (Dai 2024).",
+          "gains": "Administrative staff, who save time on drafting and FAQs",
+          "loses": "Students and staff whose data is handled informally, because staff handling often falls outside policy",
+          "assumption": "Human review catches errors in drafts, and staff data handling is the main privacy risk.",
           "concepts": [
             "governance",
             "privacy"
@@ -771,6 +842,9 @@
             "eu-ai-act-2024"
           ],
           "justification": "CMO 21 Principle 3 requires human review of high-impact uses, and NPC Advisory Sec. 2(B)(2)(a) gives a right to contest automated decisions. The EU AI Act lists these uses as high-risk (comparison only).",
+          "gains": "Overloaded offices, which decide faster",
+          "loses": "Applicants and students whose grades, admission or scholarships are decided by a system they cannot easily contest; accountability",
+          "assumption": "The system is no more accurate or biased than staff. The model counts only what is lost in oversight and access, and the time saved is a design guess.",
           "concepts": [
             "governance",
             "privacy",
@@ -800,6 +874,9 @@
             "up-principles-2023"
           ],
           "justification": "Example: UP's AI bodies are appointed by the President. Less outside scrutiny is an assumption.",
+          "gains": "Administrators, who decide quickly",
+          "loses": "Faculty and students, who have no say in rules that apply to them",
+          "assumption": "Less outside scrutiny means less accountability.",
           "concepts": [
             "governance"
           ]
@@ -818,6 +895,9 @@
             "unesco-2023"
           ],
           "justification": "UNESCO asks institutions to consult researchers, teachers and learners before deploying GenAI (p. 25).",
+          "gains": "Faculty, students and researchers, who are heard before decisions",
+          "loses": "Administrators, who accept some delay",
+          "assumption": "Consultation changes decisions and is not a formality.",
           "concepts": [
             "governance"
           ]
@@ -847,6 +927,9 @@
             "ched-cmo21-2026"
           ],
           "justification": "NPC expects mechanisms such as an AI ethics board, and CMO 21 leaves the form to each university. That faculty and student seats improve oversight is an assumption.",
+          "gains": "Students and faculty, who share the decision; the public, who can see the oversight",
+          "loses": "Faculty who serve on the committee, with extra work",
+          "assumption": "Faculty and student seats improve oversight, and committee work takes faculty time.",
           "concepts": [
             "governance",
             "ethics"
@@ -874,6 +957,9 @@
             "luccioni-2024"
           ],
           "justification": "General-purpose large models use far more energy per task than smaller task-specific ones (Luccioni 2024).",
+          "gains": "Users who want the best possible answer on every task",
+          "loses": "The environment, through energy and water",
+          "assumption": "Large models use far more energy per task than small ones, as in Luccioni's measurements across task types.",
           "concepts": [
             "sustainability"
           ]
@@ -897,6 +983,9 @@
             "luccioni-2024"
           ],
           "justification": "Right-sizing is the best-supported sustainability lever (Luccioni 2024). Slightly weaker answers is an assumption.",
+          "gains": "The environment and the university's electricity budget",
+          "loses": "Users who get slightly weaker answers on some tasks",
+          "assumption": "Weaker answers cost a little learning. That cost is an assumption.",
           "concepts": [
             "sustainability"
           ]
@@ -928,7 +1017,8 @@
               "points": -7,
               "tier": 3
             }
-          ]
+          ],
+          "story": "Under a ban, a detector's word alone turns bias into accusations, and non-native English writers bear most of them."
         },
         {
           "when": {
@@ -945,13 +1035,20 @@
               "points": -5,
               "tier": 3
             }
-          ]
+          ],
+          "story": "Under a ban, more flags become misconduct cases, so the bias in who gets flagged reaches more students."
         }
       ],
       "sources": [
         "liang-2023"
       ],
-      "justification": "Under a ban every flag is a potential misconduct case, so detector bias against non-native English writers (Liang 2023, Tier 1) reaches more students. The amplification itself is an assumption."
+      "justification": "Under a ban every flag is a potential misconduct case, so detector bias against non-native English writers (Liang 2023, Tier 1) reaches more students. The amplification itself is an assumption.",
+      "assumption": "A ban raises the share of flags that become misconduct cases. The size of that amplification is a design assumption.",
+      "concepts": [
+        "equity",
+        "ai",
+        "ethics"
+      ]
     },
     {
       "id": "I2",
@@ -976,7 +1073,8 @@
               "points": -12,
               "tier": 2
             }
-          ]
+          ],
+          "story": "Students who cannot pay for better tools are expected to keep pace with those who can."
         },
         {
           "when": {
@@ -993,7 +1091,8 @@
               "points": 10,
               "tier": 1
             }
-          ]
+          ],
+          "story": "Open use now comes with guardrails, so students learn instead of outsourcing; faculty carry the setup."
         }
       ],
       "sources": [
@@ -1001,7 +1100,13 @@
         "pids-dp-2021-13",
         "bastani-2025"
       ],
-      "justification": "Requiring AI without providing it widens the gap between students who can pay and those who cannot (HEPI 2025; PIDS). With a tutor-mode tool, open access stops harming learning: Bastani's guardrailed tutor showed no exam loss."
+      "justification": "Requiring AI without providing it widens the gap between students who can pay and those who cannot (HEPI 2025; PIDS). With a tutor-mode tool, open access stops harming learning: Bastani's guardrailed tutor showed no exam loss.",
+      "assumption": "Students must use AI and have no other way to get the tool, and the tutor's hint-only design works as it did in the studies.",
+      "concepts": [
+        "equity",
+        "ai",
+        "ethics"
+      ]
     },
     {
       "id": "I3",
@@ -1027,14 +1132,20 @@
               "points": -8,
               "tier": 2
             }
-          ]
+          ],
+          "story": "The university negotiates terms that nobody uses, and students' own accounts stay uncovered."
         }
       ],
       "sources": [
         "npc-advisory-2024-04",
         "vendor-terms-2026"
       ],
-      "justification": "Negotiated terms bind only the tools the university provides. Students on their own free accounts stay on consumer terms."
+      "justification": "Negotiated terms bind only the tools the university provides. Students on their own free accounts stay on consumer terms.",
+      "assumption": "Students who bring their own tools stay on consumer terms even when the university has negotiated better ones for its own.",
+      "concepts": [
+        "privacy",
+        "governance"
+      ]
     },
     {
       "id": "I4",
@@ -1065,7 +1176,8 @@
               "points": -5,
               "tier": 1
             }
-          ]
+          ],
+          "story": "Grades now measure the tool, which hurts honest students and anyone who relies on the degree."
         },
         {
           "when": {
@@ -1082,7 +1194,8 @@
               "points": 5,
               "tier": 2
             }
-          ]
+          ],
+          "story": "Redesigned assessment restores the signal when AI is everywhere, which students and employers can trust."
         }
       ],
       "sources": [
@@ -1090,7 +1203,13 @@
         "deng-2025",
         "teqsa-2025"
       ],
-      "justification": "When AI is allowed and assessment does not change, grades measure the tool: scores rise with AI and fall without it, unnoticed (Bastani 2025), and many studies of AI gains let students use the tool in the post-test (Deng 2025, p. 18). Redesigned assessment restores the signal (TEQSA 2025; Deng)."
+      "justification": "When AI is allowed and assessment does not change, grades measure the tool: scores rise with AI and fall without it, unnoticed (Bastani 2025), and many studies of AI gains let students use the tool in the post-test (Deng 2025, p. 18). Redesigned assessment restores the signal (TEQSA 2025; Deng).",
+      "assumption": "The drop in scores without AI seen in Bastani's study appears in university courses. How far grades lose their meaning is a design guess.",
+      "concepts": [
+        "ai",
+        "ethics",
+        "governance"
+      ]
     },
     {
       "id": "I5",
@@ -1115,7 +1234,8 @@
               "points": -7,
               "tier": 3
             }
-          ]
+          ],
+          "story": "The office that runs the system also oversees it, so affected applicants have no independent check."
         },
         {
           "when": {
@@ -1132,14 +1252,21 @@
               "points": 5,
               "tier": 3
             }
-          ]
+          ],
+          "story": "Faculty and students sit on the body that reviews automated decisions."
         }
       ],
       "sources": [
         "ched-cmo21-2026",
         "npc-advisory-2024-04"
       ],
-      "justification": "Human oversight of high-impact decisions is required (CMO 21 Principle 3; NPC Sec. 2(B)(2)(a), Tier 1). That a representative body checks it better than administration alone is an assumption."
+      "justification": "Human oversight of high-impact decisions is required (CMO 21 Principle 3; NPC Sec. 2(B)(2)(a), Tier 1). That a representative body checks it better than administration alone is an assumption.",
+      "assumption": "A committee with faculty and student seats checks automated decisions better than the administration alone.",
+      "concepts": [
+        "governance",
+        "ethics",
+        "privacy"
+      ]
     },
     {
       "id": "I6",
@@ -1164,7 +1291,8 @@
               "points": -10,
               "tier": 1
             }
-          ]
+          ],
+          "story": "Campus-wide use of the largest model multiplies energy and water use."
         },
         {
           "when": {
@@ -1181,14 +1309,20 @@
               "points": 5,
               "tier": 2
             }
-          ]
+          ],
+          "story": "Right-sizing recovers part of the cost when everyone uses AI."
         }
       ],
       "sources": [
         "luccioni-2024",
         "iea-2025"
       ],
-      "justification": "Energy grows with how much AI is used times how big the model is (Luccioni 2024; IEA 2025), so model size matters most when use is campus-wide."
+      "justification": "Energy grows with how much AI is used times how big the model is (Luccioni 2024; IEA 2025), so model size matters most when use is campus-wide.",
+      "assumption": "Energy scales with use times model size, and campus-wide use is large compared with today's.",
+      "concepts": [
+        "sustainability",
+        "ai"
+      ]
     }
   ]
 }

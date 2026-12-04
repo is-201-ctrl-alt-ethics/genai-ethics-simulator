@@ -52,7 +52,7 @@ Working plan for a \textbf{Technology and Society Ethics Simulator} for
 \textbf{Scenario 4: Generative AI in Universities} (institutional policy on GenAI in teaching,
 assessment and administration).
 
-\textbf{Due: Saturday, December 19, 2026.} Submit a working website link and a 10--12 minute YouTube video.
+\textbf{Due: Sunday, December 20, 2026, 11:59:59 PM (GMT+8).} Submit a working GitHub Pages link. The 10--12 minute YouTube video is embedded on the Home page. The site has four pages and no build-step framework.
 
 \begin{tabular}{@{}ll@{}}
 Repository: & \url{\repo} \\
@@ -72,7 +72,7 @@ Indicators & 5+, distinct, clear interpretation; must cover \textbf{equity}, \te
 Interactions & 4+, each on a \textbf{different pair} of variables, each justified & \code{data/model.json} $\rightarrow$ \code{interactions} \\
 Course concepts & The 3 central areas \textbf{shape the model}, plus 2+ of: ethical frameworks and professional responsibility, privacy and data rights, cybersecurity, AI, software development & Tagged per rule in \code{model.json}; explained on the site \\
 Model behaviour & Auto-updates; several variables per indicator; real trade-offs (no ``right answer''); understandable rules & \code{js/engine.js} + the rendered rules table \\
-Site sections & Scenario overview + stakeholders; decision interface; dashboard; ethical explanations; model transparency (rules, assumptions, limitations, hypothetical labels); references & \code{index.html} sections \\
+Site sections & Scenario overview + stakeholders; decision interface; dashboard; ethical explanations; model transparency (rules, assumptions, limitations, hypothetical labels); references & the four pages (\code{index.html}, \code{simulator.html}, \code{model.html}, \code{references.html}) \\
 Evidence & Each key relationship: \textbf{why}, \textbf{what supports it}, \textbf{assumptions and limitations}; how weights were set & \code{justification} + \code{sources} per rule; \code{data/references.json} \\
 No separate report & Everything is inside the site & Nothing graded lives only in \code{docs/} \\
 Video & 10--12 min; scenario, model + justification, demo, insights, limitations; \textbf{every member speaks} & \code{docs/video/script.md} \\
@@ -107,14 +107,19 @@ up, and the result is clamped to 0--100. All values are labelled \textbf{hypothe
 
 \begin{verbatim}
 genai-ethics-simulator/
-|-- index.html              # the whole site, served by GitHub Pages
-|-- css/style.css
+|-- index.html              # Page 1 Home
+|-- simulator.html          # Page 2 Simulator
+|-- model.html              # Page 3 How the Model Works
+|-- references.html         # Page 4 References, AI use, contributions
+|-- css/input.css           # Tailwind source; css/site.css is compiled, committed
 |-- js/
 |   |-- engine.js           # pure: (model, decisions) -> scores + rules fired
-|   `-- app.js              # controls, dashboard, explanations, rules table
+|   |-- common.js           # shared header, footer, helpers
+|   `-- one script per page
 |-- data/
 |   |-- model.json          # single source of truth for the model
-|   `-- references.json     # citation list; rules cite these by id
+|   |-- references.json     # citation list; rules cite these by id
+|   `-- site.json           # group, members, AI use, limitations
 |-- tools/check-model.js    # requirement checks on model.json (run by CI)
 |-- docs/                   # team working files, NOT graded
 |   |-- requirements/final-req.md
@@ -125,10 +130,10 @@ genai-ethics-simulator/
 `-- README.md
 \end{verbatim}
 
-Site sections in \code{index.html}: \textbf{Overview} (context, stakeholders) $\rightarrow$
-\textbf{Simulator} (decisions, live dashboard, which rules fired) $\rightarrow$ \textbf{Trade-offs}
-(ethical explanations) $\rightarrow$ \textbf{How the model works} (rules table, assumptions,
-limitations, how weights were set) $\rightarrow$ \textbf{References}.
+The four pages follow the brief: \textbf{Home} (group, members, video, scenario, stakeholders)
+$\rightarrow$ \textbf{Simulator} (decisions, dashboard, who gains and loses) $\rightarrow$
+\textbf{How the model works} (every rule, assumptions, limitations) $\rightarrow$
+\textbf{References, AI use and contributions}.
 
 \section{Draft model (a starting point for the team, not a decision)}
 
@@ -223,7 +228,7 @@ limitations.
 \textbf{M2} Simulator build & Dec 2 -- Dec 8 & \code{model.json} filled in; engine, UI, dashboard and rules table working on Pages; CI check passing \\
 \textbf{M3} Site content & Dec 5 -- Dec 12 & Overview, trade-off explanations, assumptions, limitations and references written into the site \\
 \textbf{M4} Review and polish & Dec 12 -- Dec 15 & Full checklist audit, usability test with someone outside the group, mobile check, fixes \\
-\textbf{M5} Video and submission & Dec 15 -- Dec 19 & Script, recording (everyone speaks), YouTube upload, both links submitted \\
+\textbf{M5} Video and submission & Dec 15 -- Dec 20 & Script, recording (everyone speaks), YouTube upload, link submitted \\
 \bottomrule
 \end{tabularx}
 
@@ -246,7 +251,7 @@ Aim to submit by \textbf{December 18} to keep a day of buffer.
   \item Team members' GitHub handles and roles (research, model, front-end, content, video).
   \item Final variable and indicator set, and the weighting scheme (fixed points as in the sample,
         or something else).
-  \item One page or several? One page keeps the demo simple, so that is the default.
+  \item Settled: four pages, as the updated brief requires.
 \end{itemize}
 
 \end{document}

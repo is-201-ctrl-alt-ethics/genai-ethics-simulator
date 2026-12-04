@@ -54,3 +54,9 @@ test('scores are clamped to 0-100', () => {
 test('unknown option throws', () => {
   assert.throws(() => Engine.evaluate(model, { ...Engine.defaultDecisions(model), usage: 'nope' }));
 });
+
+test('fired interactions carry the story for their case', () => {
+  const { fired } = Engine.evaluate(model, { ...Engine.defaultDecisions(model), usage: 'full', tools: 'byo' });
+  const i2 = fired.find((f) => f.interaction === 'I2');
+  assert.ok(i2 && typeof i2.story === 'string' && i2.story.length > 0);
+});

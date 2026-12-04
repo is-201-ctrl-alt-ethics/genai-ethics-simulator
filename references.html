@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>References, AI use and contributions · GenAI Ethics Simulator · Ctrl+Alt+Ethics</title>
+  <meta name="description" content="Sources behind the GenAI policy model, a declaration of how AI tools were used, and who did what in the Ctrl+Alt+Ethics group.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="references">
+  <header id="site-header"></header>
+
+  <main id="top">
+    <!-- References -->
+    <section id="references" class="mx-auto max-w-[1440px] px-4 py-12 sm:px-8">
+      <h1 class="font-serif text-[32px] leading-tight">References, AI use and contributions</h1>
+      <nav class="mt-4 flex flex-wrap gap-2 text-[13px]" aria-label="On this page">
+        <a href="#references-list" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">References</a>
+        <a href="#ai-use" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">Declaration of AI use</a>
+        <a href="#contributions" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">Who did what</a>
+      </nav>
+      <h2 id="references-list" class="mt-10 font-serif text-[26px] leading-tight">References</h2>
+      <p class="mt-2 max-w-2xl text-[15px] text-ink-2">Grouped by the team member whose research brought each source in. Every source was checked against the original</p>
+      <div id="refs" class="mt-8 grid gap-10 lg:grid-cols-2"></div>
+    </section>
+
+    <!-- Declaration of AI use -->
+    <section id="ai-use" class="border-t border-ink/10 bg-sheet-2/60">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+        <h2 class="font-serif text-[26px] leading-tight">Declaration of AI use</h2>
+        <p id="ai-status" class="mt-2 max-w-2xl text-[15px] text-ink-2"></p>
+        <div class="mt-8 grid gap-5 lg:grid-cols-2">
+          <div class="rounded-2xl border border-ink/10 bg-sheet p-6">
+            <h3 class="font-serif text-[20px]">Tools and tasks</h3>
+            <div id="ai-tools" class="mt-3 space-y-4 text-[14px]"></div>
+          </div>
+          <div class="rounded-2xl border border-ink/10 bg-sheet p-6">
+            <h3 class="font-serif text-[20px]">How outputs were verified</h3>
+            <ul id="ai-verify" class="mt-3 space-y-2.5 text-[14px] text-ink-2"></ul>
+          </div>
+        </div>
+        <p id="ai-confirm" class="mt-4 text-[13px] text-ink-3"></p>
+      </div>
+    </section>
+
+    <!-- Who did what -->
+    <section id="contributions" class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+      <h2 class="font-serif text-[26px] leading-tight">Who did what</h2>
+      <p id="contrib-note" class="mt-2 max-w-2xl text-[15px] text-ink-2"></p>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-ink/10 bg-sheet">
+        <table id="contrib-table" class="w-full text-[14px]"></table>
+      </div>
+      <h3 class="mt-12 font-serif text-[20px]">How this site is built</h3>
+      <p id="build-note" class="mt-2 max-w-2xl text-[14px] text-ink-2"></p>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/references-page.js"></script>
+</body>
+</html>

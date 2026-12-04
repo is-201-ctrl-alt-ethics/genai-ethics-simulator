@@ -4,7 +4,7 @@ Working plan for the IS 201 final project: a **Technology and Society Ethics Sim
 **Scenario 4: Generative AI in Universities** (institutional policy on GenAI in teaching, assessment
 and administration). The full brief is in [docs/requirements/final-req.md](docs/requirements/final-req.md).
 
-**Due: Saturday, December 19, 2026.** Submit a working website link and a 10–12 min YouTube video.
+**Due: Sunday, December 20, 2026, 11:59:59 PM (GMT+8).** Submit a working GitHub Pages link. The 10–12 min YouTube video is embedded on the Home page. The site has four pages and no build-step framework (updated brief, read 4 Dec 2026).
 
 A LaTeX version for sharing as a PDF is in [docs/plan/plan.tex](docs/plan/plan.tex); build it with
 `latexmk -pdf plan.tex`. This file is the source of truth, so update both when the plan changes.
@@ -18,7 +18,7 @@ A LaTeX version for sharing as a PDF is in [docs/plan/plan.tex](docs/plan/plan.t
 | Interactions | 4+, each on a **different pair** of variables, each justified | `data/model.json` → `interactions` |
 | Course concepts | The 3 central areas **shape the model**, plus 2+ of: ethical frameworks/professional responsibility, privacy/data rights, cybersecurity, AI, software development | Tagged per rule in `model.json`; explained on the site |
 | Model behaviour | Auto-updates; several variables per indicator; real trade-offs (no "right answer"); understandable rules | `js/engine.js` + the rendered rules table |
-| Site sections | Scenario overview + stakeholders · decision interface · dashboard · ethical explanations · model transparency (rules, assumptions, limitations, hypothetical labels) · references | `index.html` sections |
+| Site sections | Scenario overview + stakeholders · decision interface · dashboard · ethical explanations · model transparency (rules, assumptions, limitations, hypothetical labels) · references | the four pages (`index.html`, `simulator.html`, `model.html`, `references.html`) |
 | Evidence | Each key relationship: **why**, **what supports it**, **assumptions/limitations**; how weights were set | `justification` + `sources` fields per rule; `data/references.json` |
 | No separate report | Everything is inside the site | Nothing graded lives only in `docs/` |
 | Video | 10–12 min; scenario, model + justification, demo, insights, limitations; **every member speaks** | `docs/video/script.md` |
@@ -48,14 +48,19 @@ and the result is clamped to 0–100. All values are labelled **hypothetical**.
 
 ```
 genai-ethics-simulator/
-├── index.html              # the whole site (sections below), served by GitHub Pages
-├── css/style.css
+├── index.html              # Page 1 Home: group, members, video, scenario, stakeholders
+├── simulator.html          # Page 2 Simulator: decisions, dashboard, who gains and loses
+├── model.html              # Page 3 How the Model Works: every rule, assumptions, limitations
+├── references.html         # Page 4 References, AI use, who did what
+├── css/input.css           # Tailwind source; css/site.css is the compiled file, committed
 ├── js/
 │   ├── engine.js           # pure: (model, decisions) → indicator scores + which rules fired
-│   └── app.js              # renders controls, dashboard, explanations, rules table
+│   ├── common.js           # shared header, footer, helpers, data loading
+│   └── home.js, simulator.js, model-page.js, references-page.js   # one per page
 ├── data/
 │   ├── model.json          # single source of truth for the model
-│   └── references.json     # citation list; rules cite these by id
+│   ├── references.json     # citation list; rules cite these by id
+│   └── site.json           # group, members, AI-use declaration, model-wide limitations
 ├── tools/check-model.js    # requirement checks on model.json (run by CI)
 ├── docs/                   # team working files, NOT graded (the site must be self-contained)
 │   ├── requirements/final-req.md
@@ -66,9 +71,10 @@ genai-ethics-simulator/
 └── README.md
 ```
 
-Site sections in `index.html`: **Overview** (context, stakeholders) → **Simulator** (decisions, live
-dashboard, which rules fired) → **Trade-offs** (ethical explanations) → **How the model works**
-(rules table, assumptions, limitations, how weights were set) → **References**.
+The four pages follow the brief: **Home** (group, members, embedded video, scenario, stakeholders) →
+**Simulator** (decisions, dashboard, who gains and loses, rules fired, four tensions to try) →
+**How the model works** (every rule: what it does, evidence, weight, course concepts, assumption; model-wide
+assumptions and limitations) → **References, AI use and contributions**.
 
 ## 4. Draft model (a starting point for the team, not a decision)
 
@@ -149,9 +155,9 @@ Log each source in `docs/research/` with the claim it supports, the rule(s) it b
 | **M2 Simulator build** | Dec 2 – Dec 8 | `model.json` filled in; engine, UI, dashboard and rules table working on Pages; CI check passing |
 | **M3 Site content** | Dec 5 – Dec 12 | Overview, trade-off explanations, assumptions, limitations and references written into the site |
 | **M4 Review and polish** | Dec 12 – Dec 15 | Full checklist audit, usability test with someone outside the group, mobile check, fixes |
-| **M5 Video and submission** | Dec 15 – Dec 19 | Script, recording (everyone speaks), YouTube upload, both links submitted |
+| **M5 Video and submission** | Dec 15 – Dec 20 | Script, recording (everyone speaks), YouTube upload and `youtubeId` set in `data/site.json`, link submitted |
 
-Aim to submit by **Dec 18** to keep a day of buffer.
+Aim to submit by **Dec 19** to keep a day of buffer.
 
 ## 7. How we work
 
@@ -166,4 +172,4 @@ Aim to submit by **Dec 18** to keep a day of buffer.
 
 - Team members' GitHub handles and roles (research, model, front-end, content, video).
 - Final variable/indicator set and the weighting scheme (fixed points as in the sample, or something else).
-- One page or several? One page keeps the demo simple, so that is the default.
+- ~~One page or several?~~ Settled: four pages, as the updated brief requires.

@@ -2,8 +2,8 @@
    The compiled css/site.css is committed so GitHub Pages needs no build step. */
 @import "tailwindcss";
 
-@source "../index.html";
-@source "../js/app.js";
+@source "../*.html";
+@source "../js/*.js";
 
 @theme {
   /* Council memo: paper neutrals, ink text, one UP maroon accent */

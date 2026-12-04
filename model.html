@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the model works · GenAI Ethics Simulator · Ctrl+Alt+Ethics</title>
+  <meta name="description" content="Every rule in the GenAI policy model: what it does, its evidence, how its weight was set, the course concepts it applies and its assumption. Plus the model's limits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="model">
+  <header id="site-header"></header>
+
+  <main id="top">
+    <section id="model" class="mx-auto max-w-[1440px] px-4 py-12 sm:px-8">
+      <div class="grid gap-10 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <!-- Method: how scores work and how weights were set -->
+        <div class="lg:sticky lg:top-[72px] lg:self-start">
+          <h1 class="font-serif text-[32px] leading-tight">How the model works</h1>
+          <p class="mt-3 text-[15px] text-ink-2">Every indicator starts at <span id="base">50</span>. Each decision adds or subtracts points, and interactions add more when two decisions combine. Totals stay between 0 and 100. These rules are generated from the same data file that runs the simulator</p>
+          <nav class="mt-5 flex flex-wrap gap-2 text-[13px]" aria-label="On this page">
+            <a href="#rules" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">Decision rules</a>
+            <a href="#interactions" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">Interactions</a>
+            <a href="#limits" class="rounded-lg border border-ink/15 px-2.5 py-1 transition-colors hover:bg-sheet-2">Assumptions and limits</a>
+          </nav>
+          <h2 class="mt-8 text-[15px] font-medium">How weights were set</h2>
+          <p class="mt-1 text-[14px] text-ink-2">The strength of the evidence caps the size of an effect. Within the cap, the group chose the size to match how large and how direct the cited finding is</p>
+          <ul id="tiers" class="mt-3 space-y-2 text-[14px]"></ul>
+          <div data-effect-key class="mt-4"></div>
+          <p class="mt-6 text-[13px] text-ink-3">All values are hypothetical. Scores rank trade-offs; they do not predict real outcomes</p>
+        </div>
+
+        <div class="min-w-0 space-y-14">
+          <div id="rules">
+            <h2 class="font-serif text-[26px] leading-tight">Rules for each decision</h2>
+            <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Each option is a rule: if the user picks it, these indicators change, because of this evidence or reasoning</p>
+            <div id="rule-list" class="mt-6 space-y-10"></div>
+          </div>
+          <div id="interactions">
+            <h2 class="font-serif text-[26px] leading-tight">Interactions</h2>
+            <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Each one changes an effect only when two decisions combine, and each uses a different pair</p>
+            <div id="inter-list" class="mt-6 space-y-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model-wide assumptions and limitations -->
+    <section id="limits" class="border-t border-ink/10 bg-sheet-2/60">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+        <h2 class="font-serif text-[32px] leading-tight">Assumptions and limitations of the whole model</h2>
+        <p class="mt-2 max-w-2xl text-[15px] text-ink-2">What the model leaves out or simplifies, whose view it may miss, and which values are hypothetical. Rule-specific assumptions are above, with each rule</p>
+        <div id="limit-list" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/model-page.js"></script>
+</body>
+</html>

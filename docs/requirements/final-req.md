@@ -1,4 +1,4 @@
-<!-- Extracted from the course-site page is201/final-project.html (reinald-dp-course-pages fork), accessed 2026-11-24. Interactive widgets are described as text; their values are the same as in the page script. -->
+<!-- Re-extracted 2026-12-04 from https://reinald-dp.github.io/is201/final-proj (the earlier copy, from final-project.html of 2026-11-24, was stale: one-page site, Dec 19 deadline). Interactive widgets are described as text; their values are the same as in the page script. -->
 
 # Final Group Project: Technology and Society Ethics Simulator
 
@@ -9,7 +9,7 @@ Build an interactive website where users change technological decisions and a ru
 *Faculty-in-Charge: **Dr. Reinald Adrian Pugoy** — First Semester, AY 2026–2027*
 
 > [!IMPORTANT]
-> **Submit by:** December 19, 2026
+> **Due:** December 20, 2026, 11:59:59 PM (GMT+8)
 > Group size: 4–5 students · Output: one interactive website · Video: 10–12 min, on YouTube
 
 ## Step 1: Pick one scenario
@@ -55,13 +55,14 @@ These three areas must shape the model itself. Also apply at least two of: ethic
 - Show real trade-offs, not decisions that are simply right or wrong
 - Make its rules and calculations understandable to users
 
-### The simulator must include
+### The website has four pages
 
-- **Scenario overview** with context and stakeholders
-- **Decision interface** and **consequence dashboard**
-- **Ethical explanations** of the trade-offs
-- **Model transparency**: rules, assumptions, limitations
-- **References**
+1. **Home**: introduces the case
+2. **Simulator**: where users make decisions and see results
+3. **How the Model Works**: makes the model transparent
+4. **References, AI Use, and Contributions**: sources and transparency
+
+The checklist below says what goes on each page.
 
 ## A sample simulator: the Moon Cheese Allocator
 
@@ -121,12 +122,18 @@ Generative AI can help with research, coding, and debugging, but your group veri
 
 ## Step 4: Submit and get graded
 
-### Submit by December 19, 2026
+### Build and host
 
-- A working **website link**
-- All explanations, rules, and references **inside the simulator**. No separate report.
-- A **10–12 minute recorded video** on YouTube, presenting and demonstrating the website: scenario, variables and indicators, model and its justification, how different decisions change outcomes, insights and limitations
-- **Every member** contributes to the work and appears in the video
+- Build with HTML, CSS and JavaScript
+- Host on **GitHub Pages** from a **public repository** and submit the link
+- Libraries (e.g., Chart.js) are allowed via CDN or your repository; **frameworks that need a build step (e.g., React, Vue) are not**
+- The link must load and run as submitted. It will not be fixed or set up during grading
+
+### What to submit (by December 20, 2026, 11:59:59 PM GMT+8)
+
+- All explanations, rules and references **inside the website**. No separate report
+- A **10–12 minute YouTube video embedded on your Home page** (see the checklist for what to cover)
+- **Every member** contributes and appears on camera as a talking head
 - The **best project** will have the opportunity to publish its work with Doc Rein in conferences and journals
 
 ### Grading
@@ -140,32 +147,41 @@ Generative AI can help with research, coding, and debugging, but your group veri
 
 ## Submission checklist
 
-Tick off each item as your group finishes it. (On the course site, ticks are saved only in that browser.)
-
 **Submit to the course site: what you hand in**
 
-- [ ] **Working website link**: Opens and runs for anyone with the link
-- [ ] **YouTube video link**: Recorded presentation and demo, viewable by anyone with the link
+- [ ] **GitHub Pages link**: built with HTML, CSS and JavaScript; hosted publicly from a public repository; loads and runs for anyone with the link, with no setup or fixes
 
-**Inside your website: what the site itself must contain**
+**Inside your website: what the site must contain, by page**
 
-- [ ] **Scenario overview**: Context and affected stakeholders
-- [ ] **Decision interface**: 5+ decision variables, each with at least two meaningful options
-- [ ] **Consequence dashboard**: 5+ distinct indicators covering equity, governance, and sustainability, plus others
-- [ ] **Rule-based model**: Indicators update automatically, with 4+ interactions, each on a different pair of variables and justified
-- [ ] **Course concepts applied**: The three central areas plus at least two others shape the model
-- [ ] **Ethical explanations**: Consequences, competing interests, and trade-offs
-- [ ] **Model transparency**: Rules, assumptions, limitations; hypothetical values labeled
-- [ ] **References**: Credible sources supporting the analysis and model
+*Page 1 · Home: introduces the case*
 
-**In your video: what the recording must cover**
+- [ ] **Group name and members**: the group's name and the full names of all participating members
+- [ ] **Scenario overview**: context, societal significance and affected stakeholders
+- [ ] **Embedded YouTube video**: the recorded presentation and demo, playable on the Home page (public or unlisted)
 
-- [ ] 10–12 minutes long
-- [ ] Scenario and its societal significance
-- [ ] Variables, indicators, and the model with its justification
-- [ ] Demo: how different decisions produce different outcomes
-- [ ] Ethical insights and limitations
-- [ ] Every member appears and speaks
+*Page 2 · Simulator: where users make decisions and see results*
+
+- [ ] **Decision interface**: 5+ decision variables, with at least two meaningful options each
+- [ ] **Consequence dashboard**: 5+ distinct indicators covering equity, governance and sustainability, plus others; updates automatically
+- [ ] **Ethical explanations**: explanations that update with the user's choices: who gains, who loses, and which values are traded off
+
+*Page 3 · How the Model Works: makes the model transparent*
+
+- [ ] **Rules and their justification**: for each rule, including the 4+ interactions: what it does, the evidence or ethical reasoning behind it, how its weight was set, the course concepts it applies, and any rule-specific assumption
+- [ ] **Model-wide assumptions and limitations**: what the whole model leaves out or simplifies, whose perspectives it may miss, and which values are hypothetical
+
+*Page 4 · References, AI Use, and Contributions: sources and transparency*
+
+- [ ] **References**: credible sources supporting the ethical analysis and model design
+- [ ] **Declaration of AI use**: which AI tools, for what tasks, and how outputs were verified (or a statement that none were used)
+- [ ] **Who did what**: a table listing each member and their specific contributions
+
+**In your video: what the recording must cover, in this order (10–12 minutes; every member speaks and appears on camera as a talking head)**
+
+- [ ] **Scenario and why it matters**: the societal context and who is affected
+- [ ] **Model walkthrough**: variables, indicators and key rules, including an interaction
+- [ ] **Demo**: how to use the website, then contrasting decisions and how the outcomes differ
+- [ ] **Ethical insights and limitations**: who gains and loses, and what the model can't capture
 
 ---
 

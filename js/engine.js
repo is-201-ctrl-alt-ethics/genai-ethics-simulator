@@ -34,7 +34,7 @@
         if (!matches(c.when, decisions)) return;
         for (const eff of c.effects) raw[eff.indicator] += eff.points;
         fired.push({ kind: 'interaction', id: `${inter.id}.${i + 1}`, interaction: inter.id,
-          label: `${inter.id}: ${inter.name}`, effects: c.effects,
+          label: `${inter.id}: ${inter.name}`, effects: c.effects, story: c.story,
           justification: inter.justification, sources: inter.sources });
       });
     }
