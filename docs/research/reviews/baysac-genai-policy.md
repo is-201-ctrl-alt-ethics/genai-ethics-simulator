@@ -21,7 +21,7 @@ was corrected in place in commit `65bf310`. Only the items in Section 5 remain o
 | ID | Source | Type | Status | What to change |
 |---|---|---|---|---|
 | P1 | CHED CMO No. 21, s. 2026 | P | **FIX** | Real and in force. Cite the official PDF. **Omit the PNA article**: it returns 404 and the Internet Archive has no copy. Drop PTV too; the CMO itself covers every claim. Several claims overstate the text; see section 2. |
-| P2 | UP Principles for Responsible AI | P | FIX (minor) | BOR 1383rd meeting, **24 Aug 2023** (UP Legal Office). The "ten principles" count and the "spirited deliberation from UP Diliman University Council" are not verified: cite BOR minutes or drop. |
+| P2 | UP Principles for Responsible AI | P | **FIX** | Read in full (BOR copy on `itdc.up.edu.ph`, scanned, 5 pp.). Stamp: BOR 1383rd meeting, **24 Aug 2023**; header "BOR version 23 August 2023". **15 principles**, not ten (5 general, 5 "In Research and Development", 5 "In Education"). "Spirited deliberation" line: no source, dropped. **Wrong in the note and in this review's first pass:** UP does *not* support faculty/student representation in governance. It creates a "multidisciplinary" AI Advancement Committee and a "multi-sectoral" AI Advisory Board (business, government, academia, civil society), both appointed by the UP President. **Useful:** Principle 6 meaningful human control; 7 inform people "if AI-enabled tools are used" and ways to "seek remedies"; 8 bias evaluation; **10 "evaluated in terms of its impacts on sustainability"** (a PH primary for sustainability); 13 "All members of the UP community must be AI literate"; 14 AI to improve "admissions, enrollment, registration"; AIAC issuance 4 "equitable access to AI". |
 | P3 | NPC Advisory No. 2024-04 (19 Dec 2024) | P | **FIX** | Read in full (5 pp.). The note's URL is dead (404); the working one is `privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf`. Confirmed: Sec. 2(A) transparency, including explaining "the impact of the AI systems on data subjects" and "applicable dispute mechanisms"; Sec. 2(B) PICs stay accountable when processing is outsourced; Sec. 2(B)(2) governance mechanisms "include ... Privacy Impact Assessments ... creation of a dedicated AI ethics board ... mechanisms for humans to intervene"; Sec. 2(B)(2)(a) "meaningful human intervention" and the right to "question and contest automated decisions" with significant risk; Sec. 2(C) bias monitoring. **Not in it:** anything about vendor contracts or training on student data, so "enterprise contracts legally shield student data" is the note's inference; label it an assumption. |
 | P4 | Ateneo GenAI Guidelines (Higher Education) | P | **FIX** | Read in full (13 pp.; team copy in `95-intake/`). "Approved by the School Council 18 November 2024", presented to the President's Council 27 Nov 2024; issued by HE Memo Y3.03 (13 Jan 2025). **Cite the public URL** `https://www.ateneo.edu/sites/default/files/2025-01/GenAI%20in%20Higher%20Education%20-%20Ateneo%20de%20Manila.pdf`; the note's `cms-training` link needs a sign-in. **Confirmed, with fixes:** disclosure of GenAI use "in any work" by students and instructors, with a model statement (II.A.5); the *extent* of permitted use is set per course in the syllabus, "based on the policy of their School/Department/Program" (II.B.2.2). So the baseline is "disclosure always; permission set per course", not a blanket "allowed". **Useful claims the note missed:** the University "shall endeavor to ensure that students enjoy equal access to GenAI as a learning tool" and "shall provide AI literacy education for faculty, students, and staff" (II.C.2-3); use of GenAI is "equivalent to relying on another person" and needs attribution (II.D.1.1); units may use "lockdown browsers and AI-assisted proctoring software" (II.D.2.4); instructors need students' "documented permission" before uploading student work to a GenAI tool (II.E.2.1); uploaded input may be used for "the training of AI models" (III.C.2.1); the community "should not depend fully on GenAI detection technologies ... especially when making high-stakes decisions" (V). **Not in the guidelines:** "algorithmic grading" and "prompt-injection" (these may be in the separate security appendix, HE Memo Y3.23, which was not checked); drop them or cite the appendix. |
 | G1 | UNESCO (Miao & Holmes, 2023) | P | OK (not re-fetched) | Well-known; add page numbers for each claim used. |
@@ -79,15 +79,17 @@ in the note and still need sources, see Section 5.)
    better for the simulator: CMO 21 requires a governance framework only when high-risk AI is deployed and leaves
    its form to the HEI, so *who sits on it* is a real institutional choice. NPC Advisory 2024-04 Sec. 2(B)(2) lists
    "creation of a dedicated AI ethics board" among expected governance mechanisms, and Sec. 2(B)(2)(a) gives data
-   subjects a right to contest significant automated decisions. Student and faculty representation is supported by
-   the UP Principles and UNESCO, not by CMO 21.
+   subjects a right to contest significant automated decisions. No source checked so far requires student or
+   faculty seats: UP's own AI bodies are appointed by the UP President (P2), which is itself a useful "administration-led"
+   example. Representation rests on UNESCO (page still to be pinned, G1) or must be labelled an assumption.
 2. **AI detection options:** CMO 21 permits detectors as *one* input, so the option should read "detector as
    sole/decisive evidence" (non-compliant) vs "flag for human review" vs "none". The fairness penalty rests on
    Liang et al. and Vanderbilt; the compliance point rests on Sec. 9(2).
 3. **Administrative use options:** CMO 21's own risk tiers (minimal / moderate / high-impact, Principle 3) and its
    high-risk list give ready-made, citable options.
-4. **Sustainability:** neither CMO 21 nor most policy sources cover it, so the sustainability indicator depends on
-   S1/S2 and Susada's note. That is a limitation to state on the site.
+4. **Sustainability:** CMO 21 does not cover it. UP Principle 10 (P2) gives a Philippine institutional basis for
+   counting environmental impact, but the size of the effect still depends on S1/S2 and Susada's note. State this
+   as a limitation on the site.
 5. **Weights:** keep the note's tier rubric (empirical/regulatory = large; documented guidance = medium;
    assumption = small) as the "how weights were set" explanation, and record each rule's tier in `model.json`.
    One change made in the corrected note: the Privacy credit for no-training enterprise contracts moved from
@@ -101,7 +103,6 @@ marked ***(Assumption)*** or "still to be added" in the note until a source is f
 
 - [ ] C4 CSU: quote CSU's or OpenAI's own wording for the equity aim and the no-training term (now labelled
       assumptions). The no-training quote would also restore the Privacy credit to Tier 1 (Section 4, item 5).
-- [ ] P2 UP Principles: confirm the principle count from the BOR PDF. ("Spirited deliberation" line: dropped.)
 - [ ] G1 UNESCO: page numbers for each claim used.
 - [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language):
       labelled assumptions; find Philippine sources (CHED HE statistics, PSA/DICT ICT survey) if the model leans on them.

@@ -70,7 +70,8 @@ corrections are made in place so `git diff d52a46f -- 95-intake/` shows every ch
 
 See `baysac-genai-policy.md` Section 4. In short:
 - **Policy governance:** CMO 21 does *not* require a committee; who sits on it is a real choice
-  (supported by NPC's "AI ethics board", UP Principles, UNESCO).
+  (NPC's "AI ethics board" supports having one; UP's AI bodies are president-appointed, so faculty/student
+  seats rest on UNESCO or an assumption).
 - **AI detection options:** "sole/decisive evidence" vs "flag for human review" vs "none" (CMO 21 Sec. 9(2),
   Ateneo V, TEQSA, Liang, Vanderbilt).
 - **Administrative use options:** follow CMO 21's minimal / moderate / high-impact tiers.
