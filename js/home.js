@@ -19,7 +19,6 @@ function buildMembers() {
       ? el('span', {}, m.fullName)
       : el('span', {}, el('span', { class: 'text-ink-3' }, 'First name to add '), m.surname),
     !m.confirmed ? el('span', { class: 'rounded-full border border-ink/15 px-2 py-0.5 text-[11px] text-ink-3' }, 'to confirm') : '')));
-  document.getElementById('members-note').textContent = site.membersNote;
 }
 
 function buildVideo() {

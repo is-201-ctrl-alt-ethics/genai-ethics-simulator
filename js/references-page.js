@@ -35,14 +35,14 @@ function buildAiUse() {
 }
 
 function buildContributions() {
-  document.getElementById('contrib-note').textContent = S.site.membersNote;
+  document.getElementById('contrib-note').textContent = S.site.contributionsNote;
   const th = (t) => el('th', { class: 'border-b border-ink/10 px-4 py-2.5 text-left text-[12px] font-medium text-ink-3', scope: 'col' }, t);
   document.getElementById('contrib-table').replaceChildren(
     el('thead', {}, el('tr', {}, th('Member'), th('Contributions'))),
     el('tbody', {}, S.site.members.map((m) => el('tr', {},
       el('th', { scope: 'row', class: 'min-w-[200px] border-b border-ink/10 px-4 py-3 text-left align-top font-medium' },
         m.fullName || el('span', {}, el('span', { class: 'font-normal text-ink-3' }, 'First name to add '), m.surname),
-        !m.confirmed ? el('span', { class: 'ml-2 rounded-full border border-ink/15 px-2 py-0.5 text-[11px] font-normal text-ink-3' }, 'to confirm') : ''),
+        ''),
       el('td', { class: 'border-b border-ink/10 px-4 py-3 align-top text-ink-2' },
         el('ul', { class: 'space-y-1' }, m.contributions.map((c) => el('li', {}, c))))))));
   document.getElementById('build-note').textContent = S.site.buildNote;

@@ -4,12 +4,11 @@
   "scenario": "Scenario 4: Generative AI in universities",
   "youtubeId": null,
   "videoNote": "The 10 to 12 minute video will be embedded here once it is recorded and uploaded to YouTube (public or unlisted).",
-  "membersNote": "Draft from the repository's records. The group will confirm names and contributions before submission.",
   "members": [
     {
       "surname": "Baysac",
-      "fullName": "Caitlin Baysac",
-      "confirmed": false,
+      "fullName": "Baysac, Bianca Caitlin A.",
+      "confirmed": true,
       "contributions": [
         "Research note on GenAI policy in universities: policies, laws and documented cases",
         "Source corrections applied on 4 Dec 2026 after each citation was checked against the original"
@@ -17,16 +16,16 @@
     },
     {
       "surname": "Nierras",
-      "fullName": null,
-      "confirmed": false,
+      "fullName": "Nierras, Kyle Anthony F.",
+      "confirmed": true,
       "contributions": [
         "Review of related literature on AI detection, academic integrity and fairness"
       ]
     },
     {
       "surname": "Pastoril",
-      "fullName": "Graeme Xyber Pastoril",
-      "confirmed": false,
+      "fullName": "Pastoril, Graeme Xyber N.",
+      "confirmed": true,
       "contributions": [
         "Research on learning outcomes and senior high school policy",
         "Model design draft, the data-driven model file, the simulator and the website",
@@ -35,16 +34,16 @@
     },
     {
       "surname": "Ramos",
-      "fullName": null,
-      "confirmed": false,
+      "fullName": "Ramos, Ma Rowena L.",
+      "confirmed": true,
       "contributions": [
         "Review of related literature on student data privacy and vendor terms"
       ]
     },
     {
       "surname": "Susada",
-      "fullName": "Romel Susada",
-      "confirmed": false,
+      "fullName": "Susada, Romel A.",
+      "confirmed": true,
       "contributions": [
         "Review of related literature on the sustainability of generative AI use"
       ]
@@ -100,5 +99,6 @@
       "Most evidence comes from studies in other countries and settings, and some from preprints or vendor statements. It is applied to Philippine universities by analogy",
       "Scores rank trade-offs. They do not predict what would happen at any real university"
     ]
-  }
+  },
+  "contributionsNote": "Draft from the repository's records. Each member confirms their own row before submission."
 }

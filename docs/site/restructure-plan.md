@@ -54,5 +54,5 @@ Built 2026-12-04, steps 1 to 6 (verified in Chrome on desktop; 390 px checked fo
 - The four "tension" cards on Page 2 now carry a drafted ethical lens and analysis (was a placeholder). The group should
   review and rewrite them: ethical reasoning is 30% of the grade.
 
-Open for the group: confirm member full names and contributions (Nierras and Ramos first names missing), confirm the
+Open for the group: each member confirms their contributions row (names are confirmed), confirm the
 AI-use declaration, record the video and set `youtubeId`, and check the repo is public with Pages on before submitting.
