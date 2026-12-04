@@ -2,17 +2,21 @@
 
 # **Student Data Privacy and Vendor Terms**
 
+> **Corrected 2026-12-04** against the primary sources, per `docs/research/reviews/ramos-privacy-vendors.md`
+> (verdicts and evidence for every change). The raw version is in git history (commit `cf0555c`).
+> Claims marked ***(Assumption)*** have no source yet; the model must label them as assumptions.
+
 **Introduction**
 
 The increasing adoption of Generative Artificial Intelligence (GenAI) in universities has introduced new considerations regarding the collection, processing, storage, and protection of student information. Universities may use GenAI tools to support teaching, assessment, research, and administrative activities. These applications can involve students, faculty members, and administrative personnel submitting information to AI platforms to generate responses, analyze documents, provide feedback, and assist with academic or institutional tasks. Although these technologies offer opportunities to improve educational processes, their use also creates privacy and data governance concerns, particularly when information is processed by external service providers.
 
-UNESCO (2023), in its *Guidance for Generative AI in Education and Research*, emphasizes that educational institutions should adopt a human-centered approach when implementing Generative AI. The guidance identifies data privacy, human agency, inclusion, and institutional preparedness as important considerations in the adoption of AI technologies. It recommends that learners be informed about the information collected by AI systems, how such information is used, and the potential implications of sharing data with these platforms. It also emphasizes the need for institutions to validate AI applications before their adoption and establish safeguards to prevent predictable harm to students and other stakeholders.
+UNESCO (2023), in its *Guidance for Generative AI in Education and Research*, emphasizes that educational institutions should adopt a human-centered approach when implementing Generative AI. The guidance identifies data privacy, human agency, inclusion, and institutional preparedness as important considerations in the adoption of AI technologies. It recommends that learners be informed about the information collected by AI systems, how such information is used, and the potential implications of sharing data with these platforms. It also emphasizes the need for institutions to validate AI applications before their adoption and establish safeguards to prevent predictable harm to students and other stakeholders (data privacy regulation: p. 18; human agency: Sec. 4.2, p. 24; validation: Sec. 4.3, p. 25).
 
 The relevance of these recommendations extends beyond student use of AI for academic activities. Faculty members may also use Generative AI to prepare teaching materials, summarize student submissions, develop assessment questions, and provide feedback. Administrative personnel may use these tools to draft communications, summarize institutional documents, or assist with information management. Such activities may expose personal information, academic records, confidential documents, or institutional information to external AI services. Therefore, institutional AI policies should address the appropriate handling of information across teaching, assessment, and administrative operations.
 
-In the Philippine context, Republic Act No. 10173, or the Data Privacy Act of 2012, provides the primary legal framework for protecting personal information. The Act establishes principles concerning transparency, legitimate purpose, proportionality, data subject rights, and the security of personal information. These principles are relevant when universities determine whether student or employee information may be submitted to external AI platforms and whether the processing is supported by an appropriate lawful basis.
+In the Philippine context, Republic Act No. 10173, or the Data Privacy Act of 2012, provides the primary legal framework for protecting personal information. The Act establishes the principles of transparency, legitimate purpose and proportionality (Sec. 11; IRR Secs. 17-18), criteria for lawful processing (Sec. 12; Sec. 13 for sensitive personal information), the rights of data subjects (Sec. 16), and the duty to implement reasonable and appropriate security measures (Sec. 20). When processing is outsourced, the personal information controller stays responsible for the data, including data "transferred to a third party for processing" (Secs. 14 and 21; IRR Secs. 43-44 require a contract with the processor). These provisions are relevant when universities determine whether student or employee information may be submitted to external AI platforms and whether the processing is supported by an appropriate lawful basis.
 
-Furthermore, the National Privacy Commission's (NPC) Advisory No. 2024-04 provides specific guidance on applying the Data Privacy Act, its Implementing Rules and Regulations, and relevant NPC issuances to Artificial Intelligence systems processing personal data. The advisory highlights privacy considerations throughout the AI lifecycle, including the development, deployment, and use of AI systems. It also emphasizes accountability, appropriate security measures, privacy impact assessments, and privacy-by-design and privacy-by-default approaches.
+Furthermore, the National Privacy Commission's (NPC) Advisory No. 2024-04 provides specific guidance on applying the Data Privacy Act, its Implementing Rules and Regulations, and relevant NPC issuances to Artificial Intelligence systems processing personal data. The advisory applies when personal data is processed "in the development or deployment of AI systems, including its training and testing" (Sec. 1). It emphasizes accountability (Sec. 2(B)), security measures (Sec. 2), and the conduct of privacy impact assessments and the integration of privacy-by-design and privacy-by-default (Sec. 2(B)(2)). Two provisions bear directly on vendor use: when processing is outsourced, controllers "shall remain accountable" for their processors (Sec. 2(B)), and they must determine the lawful basis under DPA Secs. 12-13 before processing (Sec. 2(F)).
 
 Taken together, these sources indicate that university AI policies should establish clear requirements concerning the information that may be submitted to GenAI platforms, the purposes for which such information may be processed, and the safeguards required when third-party services are involved. The adoption of AI should therefore be accompanied by institutional data protection measures rather than relying solely on individual users to understand the privacy implications of each platform.
 
@@ -22,9 +26,9 @@ The use of third-party Generative AI platforms requires universities to consider
 
 One significant consideration is whether information submitted to an AI platform may be used for model training or service improvement. Consumer-oriented AI services may have different data usage arrangements from business, enterprise, or institutionally managed services. The distinction is important because students and faculty members may use personal accounts even when accessing AI tools for university-related activities.
 
-OpenAI's published documentation on consumer services explains that users have privacy controls governing the use of their content for model improvement. Its business privacy commitments, on the other hand, state that data submitted through ChatGPT Business, Enterprise, Edu, and API services is not used to train or improve models by default unless the customer explicitly opts in. These differences demonstrate that data-handling arrangements should be evaluated according to the specific service, account type, and applicable settings.
+OpenAI's consumer documentation states that content may be used to improve model performance "unless you have opted out" under Settings > Data controls; Temporary Chats are not used to improve models. Its business privacy page, on the other hand, states that "by default" it does not use data from ChatGPT Enterprise, Business, Edu (and its Healthcare and Teachers offerings) or the API platform for training or improving its models; API customers can opt in through the dashboard. So consumer accounts are opt-out and business accounts are opt-in. These differences demonstrate that data-handling arrangements should be evaluated according to the specific service, account type, and applicable settings.
 
-Similarly, Google for Education's documentation states that customer data within covered Google Workspace for Education Core Services is not used to train or improve the underlying generative AI models outside the Workspace environment without permission. Microsoft also provides enterprise data protection commitments for covered Copilot services, including restrictions on using prompts, responses, and accessed organizational data to train foundation models.
+Similarly, Google for Education states that customer data in Workspace for Education Core Services "is not used to train or improve the underlying generative AI and LLMs" outside Google Workspace without permission. Google's Workspace Privacy Hub (updated October 2026) adds that Gemini app chats in these accounts are not reviewed by humans or used for training without permission, and that some Gemini features are restricted by default for users designated as under 18. Microsoft's enterprise data protection for Copilot Chat states that "prompts and responses aren't used to train the underlying foundation models", under its Data Protection Addendum with Microsoft as data processor. Prompts and responses are still logged for audit and eDiscovery, and Bing web-search queries fall outside these commitments.
 
 These examples demonstrate that institutional and consumer AI services may provide different levels of contractual protection and administrative control. However, the absence of model training does not automatically eliminate other privacy risks. Universities must also consider data retention, deletion procedures, third-party subprocessors, access permissions, data residency, security measures, and the responsibilities of service providers.
 
@@ -48,13 +52,13 @@ Therefore, an effective institutional AI policy should distinguish between appro
 
 Another important consideration in university AI governance is the choice between using externally hosted AI services and deploying self-hosted AI systems. These deployment approaches offer different advantages and limitations concerning privacy, security, institutional control, cost, and technical sustainability.
 
-Third-party cloud-based AI platforms allow universities to access advanced AI capabilities without independently developing or maintaining the underlying infrastructure. This approach may reduce the need for specialized technical personnel, hardware investments, and ongoing infrastructure maintenance. Cloud-based services can also provide scalability and access to continuously updated AI models.
+Third-party cloud-based AI platforms allow universities to access advanced AI capabilities without independently developing or maintaining the underlying infrastructure. This approach may reduce the need for specialized technical personnel, hardware investments, and ongoing infrastructure maintenance. Cloud-based services can also provide scalability and access to continuously updated AI models. ***(Assumption)***
 
 However, the use of external providers requires universities to consider how information is transmitted, processed, stored, and managed outside their direct infrastructure. Institutions must evaluate vendor privacy commitments, contractual obligations, access controls, data retention practices, and third-party processing arrangements. Dependence on external providers may also introduce concerns regarding service availability, subscription costs, and changes in vendor policies.
 
-In comparison, self-hosted AI systems allow universities to deploy models within infrastructure they manage or control. This approach may provide greater control over data storage, access permissions, network restrictions, and system configuration. For institutions handling sensitive student information or confidential academic records, self-hosting may offer opportunities to implement security controls that align with internal requirements.
+In comparison, self-hosted AI systems allow universities to deploy models within infrastructure they manage or control. This approach may provide greater control over data storage, access permissions, network restrictions, and system configuration. For institutions handling sensitive student information or confidential academic records, self-hosting may offer opportunities to implement security controls that align with internal requirements. ***(Assumption)***
 
-Nevertheless, self-hosting does not automatically guarantee data privacy or security. Universities must maintain the infrastructure, manage cybersecurity risks, monitor system performance, apply security updates, and provide the technical expertise required to operate the models. Hardware requirements, electricity consumption, maintenance expenses, and model performance must also be considered.
+Nevertheless, self-hosting does not automatically guarantee data privacy or security. Universities must maintain the infrastructure, manage cybersecurity risks, monitor system performance, apply security updates, and provide the technical expertise required to operate the models. Hardware requirements, electricity consumption, maintenance expenses, and model performance must also be considered. ***(Assumption)*** (No source in this note addresses self-hosting; see the Susada note for energy figures.)
 
 From an institutional governance perspective, the choice between self-hosted and cloud-based AI should be based on the sensitivity of the information being processed, institutional resources, technical capabilities, and acceptable levels of external dependence. Neither deployment approach is universally superior. Instead, each presents different trade-offs that universities must evaluate before implementing Generative AI at an institutional level.
 
@@ -62,11 +66,11 @@ From an institutional governance perspective, the choice between self-hosted and
 
 In addition to national data protection requirements, international regulatory frameworks provide useful references for evaluating the ethical and responsible use of AI in universities. One important example is Regulation (EU) 2024/1689, commonly known as the European Union Artificial Intelligence Act.
 
-The EU AI Act adopts a risk-based approach to regulating AI systems. Annex III identifies certain AI applications in education and vocational training as high-risk, particularly systems intended to determine access or admission to educational institutions, evaluate learning outcomes, determine appropriate educational levels, and monitor students during tests.
+The EU AI Act adopts a risk-based approach to regulating AI systems. Annex III, point 3, lists as high-risk AI systems intended to (a) determine access or admission to educational institutions, (b) evaluate learning outcomes, (c) assess the appropriate level of education an individual will receive, and (d) monitor and detect prohibited behaviour of students during tests.
 
 These classifications are relevant because AI systems used in educational environments may influence students' academic opportunities, educational progression, and individual rights. The regulation recognizes that certain AI applications can have significant consequences and therefore require stronger governance and risk management measures.
 
-However, not every AI tool used in a university automatically falls under the high-risk classification. A general-purpose chatbot used for brainstorming or drafting academic materials is not automatically equivalent to an AI system used to make consequential admission or evaluation decisions. The intended purpose and actual use of the system must be examined when determining its regulatory classification.
+However, not every AI tool used in a university automatically falls under the high-risk classification. A general-purpose chatbot used for brainstorming or drafting academic materials is not automatically equivalent to an AI system used to make consequential admission or evaluation decisions. The intended purpose and actual use of the system must be examined when determining its regulatory classification; Article 6(3) also exempts an Annex III system that does not pose a significant risk of harm, for example one intended to perform a narrow procedural task. Separately, Article 4 requires providers and deployers, which can include universities, to ensure a sufficient level of AI literacy among their staff.
 
 For universities, the EU AI Act provides a useful comparison for developing institutional AI policies. It highlights the importance of identifying the intended purpose of AI systems, assessing their potential risks, and establishing appropriate safeguards when AI is used in decisions affecting students.
 
@@ -76,11 +80,13 @@ When considered alongside the Philippine Data Privacy Act and NPC Advisory No. 2
 
 Institutional AI governance involves establishing policies, procedures, and responsibilities that guide the selection, adoption, and use of Generative AI technologies within universities. These policies should address the different ways AI may be used by students, faculty members, and administrative personnel.
 
-An, Yu, and James (2025), in their study *Investigating the Higher Education Institutions' Guidelines and Policies Regarding the Use of Generative AI in Teaching, Learning, Research, and Administration*, examined the AI-related guidelines of leading universities in the United States. Their research identified major policy themes involving the integration of GenAI in learning and assessment, security and ethical considerations, and academic integrity. The study also highlighted differences in the guidance provided to faculty members, students, researchers, and administrative stakeholders.
+An, Yu, and James (2025), in their study *Investigating the Higher Education Institutions' Guidelines and Policies Regarding the Use of Generative AI in Teaching, Learning, Research, and Administration*, examined the guidelines of the top 50 U.S. universities (Times Higher Education 2024 ranking). Topic modelling identified four core topics, including the integration of GenAI in learning and assessment, security and ethical considerations, and academic integrity (the fourth was GenAI in visual and multimodal media). The study also analysed the guidance provided separately to faculty members, students, researchers, and administrative stakeholders.
 
-The researchers found that institutional guidance frequently addressed syllabus statements, communication of course policies, redesigning assessments, and ethical AI use. They also identified the importance of stakeholder-specific guidance because the responsibilities and potential risks associated with GenAI differ across university functions.
+The researchers found that 56% of the universities gave faculty guidance on syllabus statements, and that half (50%) set out privacy and security concerns, for example advising users to avoid "sharing sensitive or confidential information with GenAI tools" (Table 6). Only 24% emphasized data privacy together with guidance on ethical use. They concluded that universities need "flexible, stakeholder-specific policies".
 
-Similarly, the review by Chan and Hu (2024), *University Policies on Generative AI in Asia: Promising Practices, Gaps, and Future Directions*, examined policies from 30 universities in Asia. The study identified recurring policy considerations involving text generation, student management, academic integrity, and assessment practices. It also highlighted that some institutions explicitly addressed privacy and cybersecurity, including restrictions on entering personal or private student information into commercial AI platforms.
+Similarly, the scoping review by Dai, Lai, Lim, and Liu (2024), *University Policies on Generative AI in Asia: Promising Practices, Gaps, and Future Directions*, examined the GenAI policies of 30 universities from the QS top 60 Asian universities (none from the Philippines). The policies prioritized text generation applications, student management, and academic integrity, and most included assessment policies. In their guidance for instructors, "a common concern was data privacy and cyber security": universities warned that commercial platforms could store user inputs for training, and "some policies explicitly forbade instructors from entering any personal or private student information into the GenAI platforms" (Sec. 4.5.2.1). The review also found that none of the 30 policies specifically targeted non-academic staff such as administrative and IT personnel (Sec. 5.1.2.1).
+
+In the United States, McDonald, Johri, Ali, and Collier (2025) analysed the guidance of 116 R1 research universities: about three in five (60%) raised privacy, and almost all of these advised instructors to be cautious about sharing personal or sensitive data with GenAI (Sec. 4.4).
 
 These studies suggest that university AI policies should not be limited to whether students are allowed to use ChatGPT or similar tools. They should also establish requirements for faculty members and administrative personnel who may process institutional or student information through AI platforms.
 
@@ -106,7 +112,7 @@ The reviewed literature establishes that Generative AI presents opportunities fo
 
 UNESCO (2023) provides a human-centered framework emphasizing data privacy, institutional preparedness, and ethical validation of AI systems. The Philippine Data Privacy Act of 2012 and NPC Advisory No. 2024-04 establish relevant principles and obligations for organizations processing personal information through AI systems. Meanwhile, the EU AI Act provides an international regulatory comparison for certain high-risk educational applications.
 
-Studies examining institutional AI policies further demonstrate that universities are developing different approaches to the use of Generative AI. An et al. (2025) highlight the need for stakeholder-specific guidance across teaching, learning, research, and administration, while Chan and Hu (2024) identify privacy and cybersecurity as recurring concerns in university AI policies.
+Studies examining institutional AI policies further demonstrate that universities are developing different approaches to the use of Generative AI. An et al. (2025) highlight the need for stakeholder-specific guidance across teaching, learning, research, and administration, while Dai et al. (2024) and McDonald et al. (2025) identify privacy as a recurring concern in university AI policies, and Dai et al. found that no Asian policy in their sample addressed non-academic staff.
 
 The examination of vendor documentation also demonstrates that consumer and enterprise AI services may differ in their commitments concerning model training, data processing, and organizational controls. Similarly, self-hosted and cloud-based AI deployment models present different trade-offs involving institutional control, operational costs, security responsibilities, and technical sustainability.
 
@@ -126,21 +132,21 @@ Through these relationships, the simulator can demonstrate that institutional AI
 
 An, Y., Yu, J. H., & James, S. (2025). Investigating the higher education institutions’ guidelines and policies regarding the use of generative AI in teaching, learning, research, and administration. *International Journal of Educational Technology in Higher Education, 22*, Article 10\. [https\://doi.org/10.1186/s41239-025-00507-3](https://doi.org/10.1186/s41239-025-00507-3)
 
-**2\. Chan and Hu (2024)**
+**2\. Dai, Lai, Lim, and Liu (2024)**
 
-Chan, C. K. Y., & Hu, W. (2024). University policies on generative AI in Asia: Promising practices, gaps, and future directions. *Asian Education and Development Studies*. [https\://doi.org/10.1080/17516234.2024.2379070](https://doi.org/10.1080/17516234.2024.2379070)
+Dai, Y., Lai, S., Lim, C. P., & Liu, A. (2024). University policies on generative AI in Asia: Promising practices, gaps, and future directions. *Journal of Asian Public Policy, 18*(2), 260–281. [https\://doi.org/10.1080/17516234.2024.2379070](https://doi.org/10.1080/17516234.2024.2379070)
 
-**3\. Institutional policies and guidelines (2025)**
+**3\. McDonald, Johri, Ali, and Collier (2025)**
 
-*Generative artificial intelligence in higher education: Evidence from an analysis of institutional policies and guidelines.* [https\://doi.org/10.1016/j.chbah.2025.100121](https://doi.org/10.1016/j.chbah.2025.100121)
+McDonald, N., Johri, A., Ali, A., & Collier, A. H. (2025). Generative artificial intelligence in higher education: Evidence from an analysis of institutional policies and guidelines. *Computers in Human Behavior: Artificial Humans, 3*, Article 100121. [https\://doi.org/10.1016/j.chbah.2025.100121](https://doi.org/10.1016/j.chbah.2025.100121) (read via the preprint, arXiv:2402.01659)
 
 **4\. Cacho (2024)**
 
-Cacho, R. M. (2024). Integrating generative AI in university teaching and learning: A model for balanced guidelines. *Online Learning, 28*(3), 55–81. [https\://doi.org/10.24059/olj.v28i3.4508](https://doi.org/10.24059/olj.v28i3.4508)
+Cacho, R. M. (2024). Integrating generative AI in university teaching and learning: A model for balanced guidelines. *Online Learning, 28*(3). [https\://doi.org/10.24059/olj.v28i3.4508](https://doi.org/10.24059/olj.v28i3.4508) (Philippine author and setting: Philippine Normal University–South Luzon; not yet cited in the text)
 
-**5\. Institutional policy effectiveness (2025)**
+**5\. Jiang, Xie, and Cao (2025)**
 
-*Exploring the effectiveness of institutional policies and regulations for generative AI usage in higher education.* [https\://doi.org/10.1111/hequ.70054](https://doi.org/10.1111/hequ.70054)
+Jiang, Y., Xie, L., & Cao, X. (2025). Exploring the effectiveness of institutional policies and regulations for generative AI usage in higher education. *Higher Education Quarterly, 79*(4), Article e70054. [https\://doi.org/10.1111/hequ.70054](https://doi.org/10.1111/hequ.70054) (a survey of student and faculty perceptions at two U.S. universities, not a policy analysis; not yet cited in the text)
 
 ### **B. Philippine laws and regulatory guidance**
 
@@ -148,15 +154,17 @@ Cacho, R. M. (2024). Integrating generative AI in university teaching and learni
 
 Republic of the Philippines. (2012). *Republic Act No. 10173: Data Privacy Act of 2012\.* [https\://privacy.gov.ph/data-privacy-act](https://privacy.gov.ph/data-privacy-act)
 
+National Privacy Commission. (2016, as amended). *Implementing rules and regulations of Republic Act No. 10173, also known as the "Data Privacy Act of 2012"*. [https\://privacy.gov.ph/wp-content/uploads/2023/06/IRR\_RA-10173-as-amended.pdf](https://privacy.gov.ph/wp-content/uploads/2023/06/IRR_RA-10173-as-amended.pdf)
+
 **7\. NPC Advisory No. 2024-04 (2024)**
 
-National Privacy Commission. (2024). *Guidelines on the application of Republic Act No. 10173, its Implementing Rules and Regulations, and the issuances of the Commission to artificial intelligence systems processing personal data.* [https\://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf](https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf)
+National Privacy Commission. (2024, December 19). *NPC Advisory No. 2024-04: Guidelines on the application of Republic Act No. 10173, its Implementing Rules and Regulations, and the issuances of the Commission to artificial intelligence systems processing personal data.* [https\://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf](https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf)
 
 ### **C. International guidance and regulation**
 
 **8\. UNESCO (2023)**
 
-Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. [https\://unesdoc.unesco.org/ark:/48223/pf0000386693](https://unesdoc.unesco.org/ark:/48223/pf0000386693)
+Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. [https\://unesdoc.unesco.org/ark:/48223/pf0000386693](https://unesdoc.unesco.org/ark:/48223/pf0000386693) (page numbers are printed pages)
 
 **9\. European Union AI Act (2024)**
 
@@ -182,6 +190,12 @@ OpenAI Help Center
 
 Google for Education
 
+**12a\. Google Workspace – Generative AI Privacy Hub**
+
+[Generative AI in Google Workspace Privacy Hub](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub) (last updated 6 October 2026)
+
+Google Workspace Help
+
 **13\. Microsoft – Enterprise data protection**
 
-[Microsoft Copilot Privacy and Protections](https://learn.microsoft.com/en-us/copilot/privacy-and-protections)  
+[Microsoft Copilot Chat Privacy and Protections](https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections) (updated 19 November 2026)  

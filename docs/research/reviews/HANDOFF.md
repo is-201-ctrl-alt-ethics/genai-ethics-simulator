@@ -19,7 +19,7 @@ They sit in `95-intake/`. The job is to:
 |---|---|---|---|
 | `GenAI Policy in Universities_Baysac.md` | Policy, law, cases | `baysac-genai-policy.md` | **Done; note corrected in place** (open items labelled as assumptions, see its Section 5) |
 | `RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md` | Detection, integrity | `nierras-ai-detection.md` | **Done; note corrected in place** (open items in its Section 5) |
-| `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | - | To do |
+| `Student Data Privacy and Vendor Terms_Ramos.md` | Privacy, vendor terms | `ramos-privacy-vendors.md` | **Done; note corrected in place** (open items in its Section 5) |
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | - | To do |
 
 `95-intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
@@ -76,6 +76,12 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
   discussion paper, NPC IRR Secs. 9(e), 34, 36: details in `nierras-ai-detection.md`.
 - Springer, arXiv and NPC PDFs download fine with `curl` + a browser User-Agent even when WebFetch is blocked;
   search them with `pdftotext` in a scratch folder.
+- **Privacy and vendors** (Ramos review): DPA Secs. 11, 12, 14, 16, 20, 21 and IRR 43-44; NPC Advisory Secs. 1, 2(B),
+  2(B)(2), 2(E), 2(F); Dai et al. 2024 *J. Asian Public Policy* 18(2) (cited by the member as "Chan and Hu"),
+  McDonald et al. 2025 (arXiv 2402.01659), An et al. 2025; OpenAI, Google, Microsoft terms as of Dec 2026:
+  details in `ramos-privacy-vendors.md`.
+- Taylor & Francis shows a bot check to Chrome and curl; the open-access full text loads in the user's own Edge
+  (windows-mcp), and select-all + copy to a scratch file gets the text without a download.
 - Sources likely to recur in the other notes: Liang (Nierras), Vanderbilt (Nierras), NPC 2024-04 (Ramos),
   Luccioni FAccT '24 and Li et al. CACM 68(7) 2025 (Susada). Verify each source **once** and cross-reference.
 
@@ -94,7 +100,7 @@ See `baysac-genai-policy.md` Section 4. In short:
 
 ## Next steps (recommended order)
 
-1. Review Nierras, then Ramos, then Susada, one file each in this folder, using the same format as
+1. Review Susada (Nierras and Ramos done), one file each in this folder, using the same format as
    `baysac-genai-policy.md` (verdict table, corrections, model implications, open items).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
    URL, pinpoint (section/page) per claim, verified-by, verified-on.
