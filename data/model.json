@@ -328,10 +328,10 @@
             "npc-advisory-2024-04",
             "vendor-terms-2026"
           ],
-          "justification": "Paid tiers and devices are unequal, and most Filipinos go online mainly by phone (PIDS DP 2021-13). The university stays accountable for student data (DPA; NPC Advisory Sec. 2(B)) but has no contract over consumer accounts.",
+          "justification": "Paid tiers and devices are unequal, and most Filipinos go online mainly by phone (PIDS DP 2021-13). Vendors' pricing pages cap usage and withhold top models on free plans. The university stays accountable for student data (DPA; NPC Advisory Sec. 2(B)) but has no contract over personal accounts. In the vendors' own terms (read December 2026), personal accounts, free or paid, may be used for model training unless the student opts out, while business and education plans are not trained on by default and come with a data processing agreement.",
           "gains": "The university, which spends nothing; students who can already pay for good tools",
-          "loses": "Students on phones and free tiers; students' data, which sits on consumer terms the university never negotiated",
-          "assumption": "Free tiers are a real step down from paid access, and consumer terms protect data less than enterprise terms.",
+          "loses": "Students on phones and free tiers; students' data, which sits on personal-account terms the university never negotiated",
+          "assumption": "Free tiers have lower usage limits and weaker model access than paid plans, and personal accounts, free or paid, protect data less than institution-managed ones. Vendor terms change often, and no vendor publishes Philippines-specific terms.",
           "concepts": [
             "equity",
             "privacy"
