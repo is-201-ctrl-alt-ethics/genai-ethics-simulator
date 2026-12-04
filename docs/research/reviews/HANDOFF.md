@@ -125,6 +125,13 @@ See `baysac-genai-policy.md` Section 4. In short:
    Self-hosting trade-offs: check during the Susada review.
 1. ~~Review Susada~~ **Done** (all four intake notes reviewed), one file each in this folder, using the same format as
    `baysac-genai-policy.md` (verdict table, corrections, model implications, open items).
+1a. **Learning-outcomes evidence (in progress, agreed 2026-12-04):** the "Learning and skill development"
+   indicator and interaction #4 (AI literacy x assessment design) have no verified source. Find 1-3 empirical
+   studies (GenAI use vs learning/over-reliance; whether training, guardrails or redesign moderate it), verify
+   each against the primary text, and log them in a new review. Plan: cheap subagents search, main agent
+   verifies and synthesises. Weak spots to label, not research: faculty workload (Tier 3), false-accusation
+   harms (assumption), formal governance seats (assumption step).
+   Then do step 3 (model design) before step 2 (`references.json` depends on which sources the model uses).
 2. Build a shared `data/references.json` draft from all verified sources: id, citation, type (P/S),
    URL, pinpoint (section/page) per claim, verified-by, verified-on.
 3. Model-design pass: settle variables, indicators and interactions (each interaction on a distinct pair),
