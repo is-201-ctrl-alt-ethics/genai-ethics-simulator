@@ -3,6 +3,9 @@
 Reviewed note: `95-intake/GenAI Policy in Universities_Baysac.md`
 Review date: 2026-12-04. Checked against primary sources where they could be reached.
 
+**Status: fixes applied.** Sections 1-3 record what was wrong in the *raw* note (commit `d52a46f`); all of it
+was corrected in place in commit `65bf310`. Only the items in Section 5 remain open.
+
 ## How to read this
 
 - **Status:** `OK` = claim matches the source. `FIX` = source is real but the note misstates it.
@@ -59,6 +62,9 @@ Signed **21 July 2026** by Chairperson Shirley C. Agrupis, under **Commission en
 
 ## 3. Unsourced claims in the narrative sections
 
+(Done: the wording is toned down and "statutory" replaced; the Section 4 claims are labelled ***(Assumption)***
+in the note and still need sources, see Section 5.)
+
 - Section 4: faculty ratios of "1:40 or 1:50"; "mobile-only users dependent on metered cellular data";
   "Filipino students predominantly complete coursework in English as an additional language".
   Each needs a Philippine source (e.g. CHED Higher Education statistics, PSA/DICT ICT household survey)
@@ -84,15 +90,21 @@ Signed **21 July 2026** by Chairperson Shirley C. Agrupis, under **Commission en
    S1/S2 and Susada's note. That is a limitation to state on the site.
 5. **Weights:** keep the note's tier rubric (empirical/regulatory = large; documented guidance = medium;
    assumption = small) as the "how weights were set" explanation, and record each rule's tier in `model.json`.
+   One change made in the corrected note: the Privacy credit for no-training enterprise contracts moved from
+   Tier 1 to **Tier 2**, because NPC 2024-04 does not address vendor contracts and the CSU no-training term is
+   not yet quoted. Move it back to Tier 1 if that quote is found.
 
 ## 5. Still open (small)
 
 Corrections applied to the intake note on 2026-12-04 (raw version: commit `d52a46f`). The items below are
 marked ***(Assumption)*** or "still to be added" in the note until a source is found.
 
-- [ ] C4 CSU: quote CSU's or OpenAI's own wording for the equity aim and the no-training term, or drop those two claims.
-- [ ] P2 UP Principles: confirm the principle count from the BOR PDF; drop the "spirited deliberation" line unless BOR minutes are cited.
+- [ ] C4 CSU: quote CSU's or OpenAI's own wording for the equity aim and the no-training term (now labelled
+      assumptions). The no-training quote would also restore the Privacy credit to Tier 1 (Section 4, item 5).
+- [ ] P2 UP Principles: confirm the principle count from the BOR PDF. ("Spirited deliberation" line: dropped.)
 - [ ] G1 UNESCO: page numbers for each claim used.
-- [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language): Philippine sources or "assumption" labels.
+- [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language):
+      labelled assumptions; find Philippine sources (CHED HE statistics, PSA/DICT ICT survey) if the model leans on them.
+- [ ] T1 self-hosted models: find a specific cost source (check Susada's and Ramos's notes first).
 
 Omitted per team rule (dead link, no archive copy): PNA article 1284624.
