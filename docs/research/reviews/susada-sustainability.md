@@ -155,4 +155,9 @@ All of Section 1's FIX items, plus:
   - Japan Today's own archived copy hit the archive's rate limit and was not read; it is not needed.
 - ~~Muldoon and the Philippines.~~ **Resolved:** the full text names India and the Philippines as BPO locations
   (citing Graham 2015). Assumption label removed.
-- Balaoing-Pelkmans: the discussion paper asks for approval before quotation; paraphrase only.
+- ~~Balaoing-Pelkmans: the discussion paper asks for approval before quotation; paraphrase only.~~ **Resolved
+  (2026-12-04):** the note's only quotation tied to the paper was "AI-native" in the New Clark City sentence. That
+  sentence now cites BCDA's own release of 20 April 2026 (primary: "A 4,000-acre property within New Clark City";
+  "a new model for AI-native investment acceleration hubs"). The paper is now cited only for paraphrased
+  arguments (capability over investment volume, the enclave risk, no energy/water analysis). Keep it that way
+  in `references.json` and on the site: no verbatim text from the DP without the author's and UPSE's approval.
