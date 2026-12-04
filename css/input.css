@@ -35,3 +35,36 @@
     *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   }
 }
+
+/* Tooltips (js/common.js: tipped, setupTips). Text with a hint gets a faded dotted underline; one shared bubble shows it. */
+@layer components {
+  .tip {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+    cursor: help;
+    transition: text-decoration-color 150ms;
+  }
+  .tip:hover, .tip:focus-visible, .tip[aria-describedby] { text-decoration-color: currentColor; }
+  /* Touch screens have no hover, so the hint reads as something to tap. */
+  @media (hover: none) { .tip { cursor: pointer; } }
+
+  .tip-bubble {
+    position: fixed; z-index: 60; left: 0; top: 0;
+    width: max-content; max-width: min(280px, calc(100vw - 16px));
+    padding: 8px 10px; border-radius: 8px;
+    background: var(--color-ink); color: var(--color-paper);
+    font-size: 12.5px; line-height: 1.4; text-align: left; white-space: normal; font-weight: 400;
+    box-shadow: 0 4px 16px rgb(29 36 48 / 0.18);
+    opacity: 0; visibility: hidden; transform: translateY(2px);
+    transition: opacity 120ms, transform 120ms, visibility 120ms;
+  }
+  .tip-bubble.is-open { opacity: 1; visibility: visible; transform: none; }
+  /* Arrow pointing at the text: under the bubble by default, on top when the bubble flips below the text. */
+  .tip-bubble::after {
+    content: ''; position: absolute; left: var(--tip-arrow-x, 50%); bottom: -4px;
+    width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg);
+  }
+  .tip-bubble.is-below::after { bottom: auto; top: -4px; }
+}

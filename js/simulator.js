@@ -88,11 +88,11 @@ function applyPreset(name) {
 // ---------- dashboard ----------
 function buildDashboard() {
   document.getElementById('dashboard').replaceChildren(...S.model.indicators.map((i) => el('div', {
-    class: 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-ink/10 py-3 last:border-b-0 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]', title: i.highMeans,
+    class: 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-ink/10 py-3 last:border-b-0 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]',
   },
     el('div', { class: 'min-w-0' },
       el('p', { class: 'truncate text-[14px]' }, i.name),
-      el('p', { class: 'text-[12px] text-ink-3' }, el('span', { class: 'font-medium text-ink-2' }, i.id), ` · ${i.dimension === 'other' ? dimLabel(i) : cap(i.dimension)}`)),
+      el('p', { class: 'text-[12px] text-ink-3' }, tipped(i.id, i.name, `High score: ${i.highMeans}`, { cls: 'font-medium text-ink-2' }), ` · ${i.dimension === 'other' ? dimLabel(i) : cap(i.dimension)}`)),
     el('div', { class: 'relative order-3 col-span-2 h-5 sm:order-none sm:col-span-1', 'aria-hidden': 'true' },
       el('span', { class: 'absolute inset-x-0 top-[9px] h-0.5 rounded-[1px] bg-sheet-2' }),
       el('span', { class: 'absolute left-1/2 top-[-4px] bottom-[-4px] w-px bg-ink-3/50' }),

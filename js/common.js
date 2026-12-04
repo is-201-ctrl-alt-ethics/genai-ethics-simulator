@@ -59,14 +59,115 @@ async function loadData(statusEl) {
   }
 }
 
+// ---------- tooltips ----------
+// Text that carries a tooltip: a faded dotted underline (.tip in css/input.css) marks it. The bubble itself is one shared
+// element, built by setupTips(): it shows on mouse hover and keyboard focus, and on a tap for touch screens (a tap anywhere
+// else, or Escape, hides it). Body text may hold line breaks; each line becomes a paragraph. Pass focus: false for a tip that
+// repeats what a neighbouring focusable tip already says.
+function tipped(content, title, body, { cls = '', focus = true } = {}) {
+  return el('span', { class: `tip ${cls}`.trim(), tabindex: focus ? '0' : null, 'data-tip-title': title, 'data-tip': body }, content);
+}
+
+function setupTips() {
+  const bubble = el('div', { id: 'tip', role: 'tooltip', class: 'tip-bubble', 'aria-hidden': 'true' });
+  document.body.append(bubble);
+  const GAP = 8; // space between the text and the bubble, and the minimum margin to the screen edge
+  let current = null;
+  let hideTimer = 0;
+
+  const place = (target) => {
+    const r = target.getBoundingClientRect();
+    const w = bubble.offsetWidth;
+    const h = bubble.offsetHeight;
+    const minTop = (document.getElementById('site-header')?.getBoundingClientRect().bottom || 0) + GAP; // stay clear of the sticky header
+    const below = r.top - h - GAP < minTop && r.bottom + h + GAP < innerHeight; // flip under the text when there is no room above
+    const left = Math.max(GAP, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - GAP));
+    bubble.style.left = `${left}px`;
+    bubble.style.top = `${below ? r.bottom + GAP : r.top - h - GAP}px`;
+    bubble.style.setProperty('--tip-arrow-x', `${Math.max(10, Math.min(r.left + r.width / 2 - left, w - 10))}px`);
+    bubble.classList.toggle('is-below', below);
+  };
+  const show = (target) => {
+    clearTimeout(hideTimer);
+    if (current === target) return;
+    current?.removeAttribute('aria-describedby');
+    current = target;
+    const lines = (target.dataset.tip || '').split('\n').filter(Boolean);
+    bubble.replaceChildren(...[
+      target.dataset.tipTitle ? el('p', { class: 'font-medium' }, target.dataset.tipTitle) : null,
+      ...lines.map((l) => el('p', { class: 'mt-1 first:mt-0' }, l)),
+    ].filter(Boolean));
+    target.setAttribute('aria-describedby', 'tip');
+    bubble.setAttribute('aria-hidden', 'false');
+    bubble.classList.add('is-open');
+    place(target);
+  };
+  const hide = () => {
+    clearTimeout(hideTimer);
+    if (!current) return;
+    current.removeAttribute('aria-describedby');
+    current = null;
+    bubble.classList.remove('is-open');
+    bubble.setAttribute('aria-hidden', 'true');
+  };
+  // A short delay lets the pointer travel from the text onto the bubble without it vanishing.
+  const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 120); };
+  const tipOf = (node) => (node instanceof Element ? node.closest('[data-tip]') : null);
+
+  // Mouse: hover. (Touch is handled by the click listener below, so pointerType is checked here.)
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const t = tipOf(e.target);
+    if (t) show(t);
+    else if (bubble.contains(e.target)) clearTimeout(hideTimer);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType !== 'mouse' || !current) return;
+    const to = e.relatedTarget;
+    if (tipOf(e.target) === current && tipOf(to) !== current && !bubble.contains(to)) hideSoon();
+    else if (bubble.contains(e.target) && !bubble.contains(to) && tipOf(to) !== current) hideSoon();
+  });
+  // Keyboard: focus. A tap also focuses the text, but then :focus-visible is false and the click listener takes over.
+  document.addEventListener('focusin', (e) => {
+    const t = tipOf(e.target);
+    if (t && t.matches(':focus-visible')) show(t);
+  });
+  document.addEventListener('focusout', (e) => { if (tipOf(e.target) === current) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  // Touch: a tap on the text toggles its bubble; a tap anywhere else hides it.
+  document.addEventListener('click', (e) => {
+    const t = tipOf(e.target);
+    const touch = e.pointerType ? e.pointerType !== 'mouse' : matchMedia('(hover: none)').matches;
+    if (t && touch) {
+      e.preventDefault(); // a tip inside a link or label should explain itself, not trigger it
+      if (current === t) hide(); else show(t);
+    } else if (!t && (touch || !bubble.contains(e.target))) hide(); // on touch, tapping the bubble dismisses it too
+  });
+  // The bubble is fixed to the screen, so keep it on its text while the page scrolls or resizes.
+  const follow = () => {
+    if (!current) return;
+    const r = current.getBoundingClientRect();
+    if (!current.isConnected || r.bottom < 0 || r.top > innerHeight) hide(); else place(current);
+  };
+  addEventListener('scroll', follow, { passive: true, capture: true });
+  addEventListener('resize', follow);
+}
+
 // ---------- shared renderers ----------
+// Each effect reads "EQ −10 ●●○". The code explains the indicator; the dots explain the evidence tier.
 function effectText(effects) {
   // A wrapping row: each effect stays on one line, and the row breaks between effects.
   return el('span', { class: 'inline-flex max-w-full flex-wrap gap-x-3 gap-y-0.5 tabular-nums' },
-    effects.map((e) => el('span', { class: 'whitespace-nowrap', title: `${S.ind[e.indicator].name}, Tier ${e.tier}: ${S.model.meta.tiers[e.tier].label}` },
-      el('span', { class: 'text-ink-2' }, `${e.indicator} `),
-      el('span', { class: e.points > 0 ? 'text-gain-ink font-medium' : 'text-loss-ink font-medium' }, signed(e.points)),
-      el('span', { class: 'ml-1 tracking-[1px] text-[11px] text-ink-3' }, tierDots(e.tier)))));
+    effects.map((e) => {
+      const ind = S.ind[e.indicator];
+      const tier = S.model.meta.tiers[e.tier];
+      const capLine = `A rule at this tier moves a score by at most ±${tier.maxPoints} points.`;
+      return el('span', { class: 'whitespace-nowrap' },
+        tipped(e.indicator, ind.name, `High score: ${ind.highMeans}\nEvidence tier ${e.tier}: ${tier.label.toLowerCase()}. ${capLine}`, { cls: 'text-ink-2' }), ' ',
+        el('span', { class: e.points > 0 ? 'text-gain-ink font-medium' : 'text-loss-ink font-medium' }, signed(e.points)),
+        tipped(tierDots(e.tier), `Evidence tier ${e.tier}`, `${tier.label}.\n${capLine}`,
+          { cls: 'ml-1 tracking-[1px] text-[11px] text-ink-3', focus: false }));
+    }));
 }
 
 function sourceLinks(ids) {
@@ -148,3 +249,4 @@ function setupNavIndicator() {
 }
 
 document.addEventListener('DOMContentLoaded', buildShell);
+document.addEventListener('DOMContentLoaded', setupTips);
