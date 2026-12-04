@@ -107,8 +107,15 @@ in the note and still need sources, see Section 5.)
 Corrections applied to the intake note on 2026-12-04 (raw version: commit `cf0555c`). The items below are
 marked ***(Assumption)*** or "still to be added" in the note until a source is found.
 
-- [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language):
-      labelled assumptions; find Philippine sources (CHED HE statistics, PSA/DICT ICT survey) if the model leans on them.
+- [x] ~~Section 4 context claims.~~ **Done** (opencode/DeepSeek search; key figures re-checked here). The sources
+      are listed under L1 in the note.
+      - **Faculty ratios:** CHED AY 2023-24 gives 1:28 private and 1:34 public. The chart was read here. The raw "1:40-1:50"
+        holds only regionally. Load cap of about 24 units (CMO 86, s. 2017).
+      - **Phones:** PIDS DP 2021-13 p. 9 (85% mainly phone, 2019) was read here; PSA 2024 (98.8% cellphone) comes from a
+        search snippet only. Single-campus student studies are cited too.
+      - **English:** Constitution Art. XIV Sec. 7 and Gustilo 2016. Also **Bendo 2026**, read here: ZeroGPT and Copyleaks
+        each flagged 5 of 10 authentic Filipino essays (n = 10, exploratory). Shared with Nierras's open ESL item.
+      - **Still an assumption:** that the loads limit assessment redesign.
 - [x] ~~T1 self-hosted models: find a specific cost source.~~ **Done:** Rodenbeck et al. 2025 (PEARC '25) and
       Ahmed et al. 2026 (arXiv preprint), found in the Susada pass and verified there; Tier 2. The privacy and energy
       parts stay labelled as assumptions.

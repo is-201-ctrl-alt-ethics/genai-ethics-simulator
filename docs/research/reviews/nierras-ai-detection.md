@@ -41,7 +41,7 @@ No source PDFs are committed.
 ## 2. Claims without a source (now labelled ***(Assumption)***)
 
 - Detection mostly catches unskilled AI users and misses deliberate evaders (inferred from evasion results).
-- Philippine students write academic English as a second or third language.
+- ~~Philippine students write academic English as a second or third language.~~ Sourced (see Section 5).
 - Students who draft in Filipino and machine-translate face more risk (extrapolated from Weber-Wulff).
 - Harms of false accusations (penalties, records, stress, trust).
 - Turnitin's standard repository is the default.
@@ -81,4 +81,6 @@ All of Section 1's FIX/DROP items, plus:
   more than Vanderbilt.
 - TEQSA 2025 pinpoint for "security at meaningful points" if the program-level claim is restored.
 - Turnitin default repository setting (needs an admin-facing Turnitin page).
-- A Philippine source on English as a second language in higher education (shared with Baysac Section 4).
+- ~~A Philippine source on English as a second language.~~ **Done** (Baysac open-items pass): Constitution Art. XIV
+  Sec. 7, Gustilo 2016 (*Philippine ESL Journal*), and Bendo 2026. Bendo is read here: two detectors each flagged
+  5 of 10 authentic Filipino essays. It is exploratory, Tier 2 at most. The note and its references have been updated.
