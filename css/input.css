@@ -68,3 +68,8 @@
   }
   .tip-bubble.is-below::after { bottom: auto; top: -4px; }
 }
+
+/* The references entry or group named by the address bar (js/references-page.js: highlightHash). */
+@layer components {
+  .is-target { background-color: var(--color-maroon-tint); }
+}

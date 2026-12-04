@@ -11,10 +11,10 @@ function buildReferences() {
   for (const list of Object.values(groups)) list.sort((x, y) => byName(x.citation, y.citation));
   const ordered = Object.entries(groups).sort(([a], [b]) => byName(a, b));
   document.getElementById('refs').replaceChildren(...ordered.map(([who, list]) => el('div', {},
-    el('div', { class: 'flex items-baseline justify-between border-b border-ink/10 pb-2' },
+    el('div', { id: `group-${slug(who)}`, class: 'scroll-mt-20 -mx-3 flex items-baseline justify-between rounded-t-lg border-b border-ink/10 px-3 pb-2 pt-1 transition-colors' },
       el('h3', { class: 'font-serif text-[22px]' }, who),
       el('p', { class: 'text-[12px] text-ink-3' }, `${focus[who] || ''} · ${list.length} sources`)),
-    el('ul', { class: 'divide-y divide-ink/10' }, list.map((r) => el('li', { id: `ref-${r.id}`, class: 'scroll-mt-20 py-3 text-[14px] target:bg-maroon-tint' },
+    el('ul', { class: 'divide-y divide-ink/10' }, list.map((r) => el('li', { id: `ref-${r.id}`, class: 'scroll-mt-20 -mx-3 rounded-lg px-3 py-3 text-[14px] transition-colors' },
       el('p', {}, r.citation),
       r.url ? el('a', { href: r.url, rel: 'noopener', class: 'mt-0.5 block break-all text-[13px] text-maroon underline decoration-maroon/30 underline-offset-2' }, r.url) : '',
       // A source that is really a set of documents (e.g. several vendors' legal pages) lists each one.
@@ -24,8 +24,29 @@ function buildReferences() {
           el('span', { class: 'text-ink-3' }, `${l.label}: `),
           el('a', { href: l.url, rel: 'noopener', class: 'break-all text-maroon underline decoration-maroon/30 underline-offset-2' }, l.url))))) : '',
       el('p', { class: 'mt-1 text-[12px] text-ink-3' }, `Backs: ${r.backs}`)))))));
-  // Arrived by a source link from another page: scroll once the list exists.
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  highlightHash();
+  addEventListener('hashchange', highlightHash);
+}
+
+// Lowercase, hyphenated form of a contributor name, used in the id of that group's heading.
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Mark the entry or group named by the address bar (#ref-<id> or #group-<name>). The browser's own :target rule cannot do
+// this, because the list is built by script after the page loads. Runs once the list exists and on every hash change.
+function highlightHash() {
+  for (const old of document.querySelectorAll('[data-target]')) {
+    old.classList.remove('is-target');
+    old.removeAttribute('data-target');
+    old.removeAttribute('aria-current');
+  }
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const node = /^(ref|group)-/.test(id) ? document.getElementById(id) : null;
+  if (!node) return;
+  node.classList.add('is-target');
+  node.dataset.target = '';
+  node.setAttribute('aria-current', 'location');
+  node.scrollIntoView(); // the browser could not scroll to it before the list existed
 }
 
 function buildAiUse() {
