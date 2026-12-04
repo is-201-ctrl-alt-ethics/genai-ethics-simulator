@@ -56,3 +56,5 @@ Built 2026-12-04, steps 1 to 6 (verified in Chrome on desktop; 390 px checked fo
 
 Open for the group: each member confirms their contributions row (names are confirmed), confirm the
 AI-use declaration, record the video and set `youtubeId`, and check the repo is public with Pages on before submitting.
+
+The full tracking list is in [to-confirm.md](to-confirm.md).
