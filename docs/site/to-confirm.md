@@ -61,3 +61,4 @@ with. Ethical reasoning is 30% of the grade.
 
 - [ ] Any open items listed in `docs/research/reviews/HANDOFF.md` and at the end of each review in `docs/research/reviews/`
 - [ ] Source labels: confirm every reference on Page 4 is still reachable (`verified` dates in `data/references.json`)
+- [ ] Vendor terms (`docs/research/vendor-terms-review.md`): the group decides whether to rename the "Students bring their own (free tiers)" option to cover paid personal accounts, since the evidence shows the data penalty applies to them too. Also re-open the vendor pages just before submission, because vendors change their terms often (the Meta, Google and Microsoft pages changed within days of reading)
