@@ -197,21 +197,20 @@ function render() {
 }
 
 // ---------- key for reading an effect ----------
+// One line in the audit trail; codes are already on the dashboard rows, and How it works lists the tiers.
 function buildEffectKeys() {
   const example = { indicator: 'FA', points: -5, tier: 2 };
   for (const box of document.querySelectorAll('[data-effect-key]')) {
-    box.replaceChildren(el('div', { class: 'grid gap-2 text-[12px] text-ink-3' },
-      el('p', { class: 'flex flex-wrap items-center gap-x-2 gap-y-1' },
-        el('span', {}, 'How to read an effect:'),
-        el('span', { class: 'text-[13px]' }, effectText([example])),
-        el('span', {}, `means ${ind.FA.name} moves 5 points down, backed by Tier 2 evidence`)),
-      el('p', { class: 'flex flex-wrap gap-x-4 gap-y-1' },
-        Object.entries(model.meta.tiers).map(([t, d]) => el('span', { class: 'whitespace-nowrap' },
-          el('span', { class: 'mr-1 tracking-[1px] text-ink-2' }, tierDots(Number(t))), `Tier ${t}: ${d.label.toLowerCase()}`))),
-      el('p', { class: 'flex flex-wrap gap-x-4 gap-y-1' },
-        model.indicators.map((i) => el('span', { class: 'whitespace-nowrap' },
-          el('span', { class: 'mr-1 font-medium text-ink-2' }, i.id), i.name)))));
+    box.replaceChildren(el('p', { class: 'flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink-3' },
+      el('span', { class: 'text-[13px]' }, effectText([example])),
+      el('span', {}, `means ${ind.FA.name} down 5 points`),
+      el('span', { class: 'ml-2 text-ink-3' }, 'Evidence'),
+      [1, 2, 3].map((t) => el('span', { class: 'whitespace-nowrap' },
+        el('span', { class: 'mr-1 tracking-[1px] text-ink-2' }, tierDots(t)), ['study or law', 'guidance', 'assumption'][t - 1]))));
   }
+  const howto = document.getElementById('effect-howto');
+  if (howto) howto.replaceChildren('In the tables, ', el('span', { class: 'text-ink-2' }, effectText([{ indicator: 'AC', points: 8, tier: 2 }])),
+    ' means Accountability up 8 points on Tier 2 evidence. Codes match the dashboard');
 }
 
 // ---------- trade-offs ----------
