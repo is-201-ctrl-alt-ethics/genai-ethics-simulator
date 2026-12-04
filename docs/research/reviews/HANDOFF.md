@@ -44,6 +44,9 @@ corrections are made in place so `git diff d52a46f -- 95-intake/` shows every ch
   `fetch(location.href)`, inflates each `stream ... endstream` with `DecompressionStream('deflate')`
   (trim trailing CR/LF first), then pulls strings from `Tj`/`TJ` operators. Search keywords and return short
   snippets. Strip `= ? &` and URLs from output, or the tool blocks it as "cookie/query string data".
+- **PDF.js viewers in Chrome** (UNESDOC): the viewer iframe exposes `PDFViewerApplication.pdfDocument`; loop
+  `getPage(i).getTextContent()` into a page array, then search it. Keep each returned string under ~1,000 characters
+  or the tool truncates it.
 - **Short PDFs in Chrome's viewer** (NPC advisory, 5 pp.): scroll and use `computer` `zoom` screenshots.
 - A keyword pass is **not** a full read: it missed key Ateneo provisions. Read in full any primary source
   that the model leans on.
@@ -71,7 +74,7 @@ corrections are made in place so `git diff d52a46f -- 95-intake/` shows every ch
 See `baysac-genai-policy.md` Section 4. In short:
 - **Policy governance:** CMO 21 does *not* require a committee; who sits on it is a real choice
   (NPC's "AI ethics board" supports having one; UP's AI bodies are president-appointed, so faculty/student
-  seats rest on UNESCO or an assumption).
+  seats are an assumption; UNESCO p. 25 supports consulting teachers and learners).
 - **AI detection options:** "sole/decisive evidence" vs "flag for human review" vs "none" (CMO 21 Sec. 9(2),
   Ateneo V, TEQSA, Liang, Vanderbilt).
 - **Administrative use options:** follow CMO 21's minimal / moderate / high-impact tiers.
