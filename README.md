@@ -10,3 +10,16 @@ An interactive, rule-based simulator for **Scenario 4: Generative AI in Universi
 - **Due:** December 19, 2026
 
 > The simulator illustrates ethical trade-offs. It does not predict real outcomes; all scores are hypothetical.
+
+## Prototype (draft model)
+
+The simulator runs from one data file: `data/model.json` (variables, indicators, rules, interactions) with
+citations in `data/references.json`. The reasoning behind each value is in
+[docs/model/model-design-draft.md](docs/model/model-design-draft.md) (PDF: build `docs/model/model-design-draft.tex`).
+
+- **Preview locally:** the page loads JSON, so open it through a server, not as a file:
+  `python -m http.server 8000`, then visit http://localhost:8000/.
+- **Check the model:** `node tools/check-model.js` (counts, distinct interaction pairs, tier caps, sources).
+- **Run the tests:** `node --test tests/*.test.js`. CI runs both on every push.
+- **Change a value:** edit `data/model.json`, keep each effect within its tier's cap, and update the sample-run
+  expectations in `tests/engine.test.js` if they change.

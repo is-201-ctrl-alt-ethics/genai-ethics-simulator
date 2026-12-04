@@ -1,0 +1,364 @@
+{
+  "references": [
+    {
+      "id": "ched-cmo21-2026",
+      "short": "CHED CMO 21 (2026)",
+      "citation": "Commission on Higher Education. (2026). CHED Memorandum Order No. 21, s. 2026: Policies, standards and guidelines for the framework on AI in higher education.",
+      "url": "https://cms-cdn.e.gov.ph/CHED/pdf/2026-CMO-21_Framework-on-AI-in-Higher-Education.pdf",
+      "contributor": "Baysac",
+      "backs": "V1 disclosure (Sec. 8); V2 sole evidence (Sec. 9(2)); V6 training (Principle 3); V7 impact tiers (Principle 3); V8 governance framework (Secs. 14, 18)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "up-principles-2023",
+      "short": "UP Principles (2023)",
+      "citation": "University of the Philippines. (2023). UP principles for responsible and trustworthy artificial intelligence (BOR 1383rd meeting, 24 Aug 2023).",
+      "url": "https://up.edu.ph/up-principles-for-responsible-artificial-intelligence/",
+      "contributor": "Baysac",
+      "backs": "V6 (P13 AI literacy); V8 president-appointed AI bodies as the administration-led example; sustainability basis (P10)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "npc-advisory-2024-04",
+      "short": "NPC Advisory 2024-04",
+      "citation": "National Privacy Commission. (2024, December 19). NPC Advisory No. 2024-04: Guidelines on AI systems processing personal data. (Shared with Ramos.)",
+      "url": "https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf",
+      "contributor": "Baysac",
+      "backs": "V3, V5 (controller accountability, Sec. 2(B); PIA, Sec. 2(B)(2)); V7 and I5 (right to contest, Sec. 2(B)(2)(a)); V8 (AI ethics board)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ateneo-2025",
+      "short": "Ateneo (2025)",
+      "citation": "Ateneo de Manila University. (2025). Guidelines on the responsible use of GenAI in higher education.",
+      "url": "https://www.ateneo.edu/document/memorandum/2025/01/13/genai-policy-higher-education-he-memoy303",
+      "contributor": "Baysac",
+      "backs": "V1 disclosure; V2 (Sec. V); V3 institutional access",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "unesco-2023",
+      "short": "UNESCO (2023)",
+      "citation": "Miao, F., & Holmes, W. (2023). Guidance for generative AI in education and research. UNESCO.",
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000386693",
+      "contributor": "Baysac",
+      "backs": "V8 consultation step (p. 25)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "teqsa-2025",
+      "short": "TEQSA (2025)",
+      "citation": "Tertiary Education Quality and Standards Agency. (2025, September). Enacting assessment reform in a time of artificial intelligence. (Shared with Nierras.)",
+      "url": "https://www.teqsa.gov.au/sites/default/files/2025-09/enacting-assessment-reform-in-a-time-of-artificial-intelligence.pdf",
+      "contributor": "Baysac",
+      "backs": "V4 assessment redesign and its workload; I4 remedy",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "eu-ai-act-2024",
+      "short": "EU AI Act (2024)",
+      "citation": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Annex III point 3. (Shared with Ramos.)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "contributor": "Baysac",
+      "backs": "V7 high-impact uses (comparison only, not Philippine law)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "hku-2023",
+      "short": "HKU (2023)",
+      "citation": "University of Hong Kong. (2023). Ban notice (Feb 2023) and policy to fully integrate GenAI (Aug 2023).",
+      "url": "https://lead.hku.hk/en/article/2023/08/hku-introduces-new-policy-to-fully-integrategenai-in-teaching-and-learning/",
+      "contributor": "Baysac",
+      "backs": "V1 ban hard to sustain",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "csu-2025",
+      "short": "CSU (2025)",
+      "citation": "California State University. (2025, February 4). CSU AI-powered initiative (systemwide ChatGPT Edu).",
+      "url": "https://www.calstate.edu/csu-system/news/Pages/CSU-AI-Powered-Initiative.aspx",
+      "contributor": "Baysac",
+      "backs": "V3 institution-licensed access",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "liang-2023",
+      "short": "Liang et al. (2023)",
+      "citation": "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779. (Shared with Nierras.)",
+      "url": "https://doi.org/10.1016/j.patter.2023.100779",
+      "contributor": "Baysac",
+      "backs": "V2 fairness penalties (61.22% false-positive rate on TOEFL essays); I1",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "hepi-2025",
+      "short": "HEPI (2025)",
+      "citation": "Freeman, J. (2025). Student generative AI survey 2025 (HEPI Policy Note 61). HEPI and Kortext.",
+      "url": "https://www.hepi.ac.uk/reports/student-generative-ai-survey-2025/",
+      "contributor": "Baysac",
+      "backs": "V1 (92% of students use AI); V3 and I2 access gap; V6 training gap",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "pids-dp-2021-13",
+      "short": "PIDS DP 2021-13",
+      "citation": "Philippine Institute for Development Studies. (2021). PIDS Discussion Paper 2021-13 (phone-first internet access, p. 9).",
+      "url": "https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsdps2113.pdf",
+      "contributor": "Baysac",
+      "backs": "V3 bring-your-own and I2 (Philippine access gap)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "vanderbilt-2023",
+      "short": "Vanderbilt (2023)",
+      "citation": "Coley, M. (2023, August 16). Guidance on AI detection and why we're disabling Turnitin's AI detector. Vanderbilt University. (Shared with Baysac.)",
+      "url": "https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/",
+      "contributor": "Nierras",
+      "backs": "V2 None (switch-off precedent)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "oregon-state-2023",
+      "short": "Oregon State (2023)",
+      "citation": "Oregon State University, UIT. (2023, September 14). Turnitin AI detection disabled (archived copy).",
+      "url": "https://web.archive.org/web/20241114040320/https://uit-at.oregonstate.edu/turnitin-ai-detection-disabled/",
+      "contributor": "Nierras",
+      "backs": "V2 None",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ubc-2023",
+      "short": "UBC (2023)",
+      "citation": "University of British Columbia, LT Hub. (2023, August 28). UBC affirms decision to not enable Turnitin's AI-detection feature (archived copy).",
+      "url": "https://web.archive.org/web/20231112074446/https://lthub.ubc.ca/2023/08/28/ubc-affirms-decision-to-not-enable-turnitin-ai-detection/",
+      "contributor": "Nierras",
+      "backs": "V2 None",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "pitt-2026",
+      "short": "Pitt (2026)",
+      "citation": "University of Pittsburgh, University Center for Teaching and Learning. (2026). Encouraging academic integrity.",
+      "url": "https://teaching.pitt.edu/resources/encouraging-academic-integrity/",
+      "contributor": "Nierras",
+      "backs": "V2 None",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "waterloo-2025",
+      "short": "Waterloo (2025)",
+      "citation": "University of Waterloo, AVP Academic. (2025). Discontinuing use of AI detection functionality in Turnitin: September 2025.",
+      "url": "https://uwaterloo.ca/associate-vice-president-academic/discontinuing-use-ai-detection-functionality-turnitin",
+      "contributor": "Nierras",
+      "backs": "V2 None",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "curtin-2025",
+      "short": "Curtin (2025)",
+      "citation": "Curtin University. (2025, September 4). Update on Turnitin AI-detection tool.",
+      "url": "https://www.curtin.edu.au/news/oasis-news/update-on-turnitin-ai-detection-tool/",
+      "contributor": "Nierras",
+      "backs": "V2 None",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "turnitin-repository",
+      "short": "Turnitin (2021, 2026)",
+      "citation": "Turnitin. (2021; 2026). Choosing a paper repository (archived Blackboard guide); Account settings for Feedback Studio and Originality Check.",
+      "url": "https://guides.turnitin.com/hc/en-us/articles/21340839902477-Account-settings-for-Turnitin-Feedback-Studio-and-Originality-Check",
+      "contributor": "Nierras",
+      "backs": "V2 privacy effects (submissions go to the standard repository by default)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ra-10173-2012",
+      "short": "Data Privacy Act (2012)",
+      "citation": "Republic of the Philippines. (2012). Republic Act No. 10173: Data Privacy Act of 2012.",
+      "url": "https://privacy.gov.ph/data-privacy-act",
+      "contributor": "Ramos",
+      "backs": "V3 bring-your-own (Secs. 14, 21); V5 (Sec. 11 proportionality and minimization)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "dai-2024",
+      "short": "Dai et al. (2024)",
+      "citation": "Dai, Y., Lai, S., Lim, C. P., & Liu, A. (2024). University policies on generative AI in Asia. Journal of Asian Public Policy, 18(2), 260-281.",
+      "url": "https://doi.org/10.1080/17516234.2024.2379070",
+      "contributor": "Ramos",
+      "backs": "V5 no personal data in prompts; V7 (policies skip admin staff)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mcdonald-2025",
+      "short": "McDonald et al. (2025)",
+      "citation": "McDonald, N., Johri, A., Ali, A., & Collier, A. H. (2025). Generative AI in higher education: Evidence from an analysis of institutional policies and guidelines. Computers in Human Behavior: Artificial Humans, 3, 100121.",
+      "url": "https://doi.org/10.1016/j.chbah.2025.100121",
+      "contributor": "Ramos",
+      "backs": "V5 no personal data in prompts",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "an-2025",
+      "short": "An et al. (2025)",
+      "citation": "An, Y., Yu, J. H., & James, S. (2025). Investigating the higher education institutions' guidelines and policies regarding the use of generative AI. International Journal of Educational Technology in Higher Education, 22, 10.",
+      "url": "https://doi.org/10.1186/s41239-025-00507-3",
+      "contributor": "Ramos",
+      "backs": "V5 no personal data in prompts",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mapua-2026",
+      "short": "Mapúa (2026)",
+      "citation": "Mapúa Malayan Colleges Laguna. (2026, February 11). Mapúa Education Group introduces ChatGPT Edu, a first for Philippine education.",
+      "url": "https://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/",
+      "contributor": "Ramos",
+      "backs": "V3 institution-licensed (Philippine precedent)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "vendor-terms-2026",
+      "short": "Vendor terms (Dec 2026)",
+      "citation": "OpenAI, Google and Microsoft enterprise and consumer data terms, as of December 2026 (details in the Ramos review).",
+      "url": null,
+      "contributor": "Ramos",
+      "backs": "V3 privacy levels of consumer vs enterprise accounts (dated statements)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "luccioni-2024",
+      "short": "Luccioni et al. (2024)",
+      "citation": "Luccioni, A. S., Jernite, Y., & Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? In Proceedings of FAccT '24 (pp. 85-99). ACM. (Shared with Baysac.)",
+      "url": "https://doi.org/10.1145/3630106.3658542",
+      "contributor": "Susada",
+      "backs": "V9 right-sizing; V1 and I6 energy scales with use and model size",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "iea-2025",
+      "short": "IEA (2025)",
+      "citation": "International Energy Agency. (2025). Energy and AI.",
+      "url": "https://www.iea.org/reports/energy-and-ai",
+      "contributor": "Susada",
+      "backs": "V1 and I6 (data-centre demand growth)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "li-2025",
+      "short": "Li et al. (2025)",
+      "citation": "Li, P., Yang, J., Islam, M. A., & Ren, S. (2025). Making AI less ``thirsty''. Communications of the ACM, 68(7), 54-61. (Shared with Baysac.)",
+      "url": "https://doi.org/10.1145/3724499",
+      "contributor": "Susada",
+      "backs": "Water: explanation text only",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "self-hosting-2025-2026",
+      "short": "Rodenbeck (2025); Ahmed (2026)",
+      "citation": "Rodenbeck et al. (2025), PEARC '25; Ahmed et al. (2026), arXiv preprint. Found in the Susada review pass for Baysac's self-hosting item.",
+      "url": "https://doi.org/10.1145/3708035.3736039",
+      "contributor": "Susada",
+      "backs": "V3 self-hosted (cost, staffing, operations)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "bastani-2025",
+      "short": "Bastani et al. (2025)",
+      "citation": "Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakci, O., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS, 122(26), e2422633122.",
+      "url": "https://doi.org/10.1073/pnas.2422633122",
+      "contributor": "Pastoril",
+      "backs": "LE indicator; V1 fully integrated; V3 tutor mode; I2, I4",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "kestin-2025",
+      "short": "Kestin et al. (2025)",
+      "citation": "Kestin, G., Miller, K., Klales, A., Milbourne, T., & Ponti, G. (2025). AI tutoring outperforms in-class active learning. Scientific Reports, 15, 17458.",
+      "url": "https://doi.org/10.1038/s41598-025-97652-6",
+      "contributor": "Pastoril",
+      "backs": "V3 tutor mode",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "de-simone-2025",
+      "short": "De Simone et al. (2025)",
+      "citation": "De Simone, M., et al. (2025). From chalkboards to chatbots: Evaluating the impact of generative AI on learning outcomes in Nigeria (Policy Research Working Paper 11125). World Bank.",
+      "url": "https://doi.org/10.1596/1813-9450-11125",
+      "contributor": "Pastoril",
+      "backs": "V3 tutor mode (low-resource setting)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "deng-2025",
+      "short": "Deng et al. (2025)",
+      "citation": "Deng, R., Jiang, M., Yu, X., Lu, Y., & Liu, S. (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. Computers & Education, 227, 105224.",
+      "url": "https://doi.org/10.1016/j.compedu.2024.105224",
+      "contributor": "Pastoril",
+      "backs": "V4 and I4 (gains inflated by tool-assisted post-tests, p. 18)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "lehmann-2025",
+      "short": "Lehmann et al. (2025)",
+      "citation": "Lehmann, M., Cornelius, P. B., & Sting, F. J. (2025). AI meets the classroom: When do large language models harm learning? arXiv:2409.09047.",
+      "url": "https://arxiv.org/abs/2409.09047",
+      "contributor": "Pastoril",
+      "backs": "LE indicator; V6 optional (prior-knowledge gap)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "fan-2025",
+      "short": "Fan et al. (2025)",
+      "citation": "Fan, Y., et al. (2025). Beware of metacognitive laziness. British Journal of Educational Technology, 56(2), 489-530.",
+      "url": "https://doi.org/10.1111/bjet.13544",
+      "contributor": "Pastoril",
+      "backs": "LE indicator (context)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "xiao-2026",
+      "short": "Xiao et al. (2026)",
+      "citation": "Xiao, R., et al. (2026). Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting. arXiv:2602.16033.",
+      "url": "https://arxiv.org/abs/2602.16033",
+      "contributor": "Pastoril",
+      "backs": "V6 mandatory (better prompting, same exam scores)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "puppart-2025",
+      "short": "Puppart & Aru (2025)",
+      "citation": "Puppart, B., & Aru, J. (2025). A brief AI literacy intervention does not significantly reduce over-reliance. arXiv:2503.10556.",
+      "url": "https://arxiv.org/abs/2503.10556",
+      "contributor": "Pastoril",
+      "backs": "V6 (small effect only)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "maghamil-sieras-2024",
+      "short": "Maghamil & Sieras (2024)",
+      "citation": "Maghamil, M. C., & Sieras, S. G. (2024). Impact of ChatGPT on the academic writing quality of senior high school students. JELTAL, 6(2), 115-128.",
+      "url": "https://doi.org/10.32996/jeltal.2024.6.2.14",
+      "contributor": "Pastoril",
+      "backs": "Philippine context (limitations)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ravelo-2026",
+      "short": "Ravelo et al. (2026)",
+      "citation": "Ravelo, Ancho, Mecha, & Albakri (2026). Leveraging artificial intelligence as a Vygotskian tool... The Palawan Scientist, 18(1), 192-206.",
+      "url": "https://doi.org/10.69721/TPS.J.2026.18.1.20",
+      "contributor": "Pastoril",
+      "backs": "Philippine context (limitations)",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "deped-do003-2026",
+      "short": "DepEd DO 003 (2026)",
+      "citation": "Department of Education. (2026, February 20). Foundational guidelines on artificial intelligence in basic education (DepEd Order No. 003, s. 2026).",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/DO_s2026_003r-1.pdf",
+      "contributor": "Pastoril",
+      "backs": "V1 disclosure; V2 detectors not sole evidence; V5 personal data; Overview framing",
+      "verified": "2026-12-04"
+    }
+  ]
+}

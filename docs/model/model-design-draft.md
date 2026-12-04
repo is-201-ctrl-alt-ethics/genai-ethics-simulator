@@ -1,6 +1,7 @@
 # Model design: draft for group review
 
-Draft of 2026-12-04, for the M1 model-design meeting. Nothing here is final: comment on any row, especially the
+Draft of 2026-12-04, for the M1 model-design meeting. **Since the prototype was built, `data/model.json` is the source of
+truth**; this file records the reasoning behind it. Try the model on the prototype page (`index.html`). Nothing here is final: comment on any row, especially the
 point values and the items in Section 7. When the group agrees, this becomes `data/model.json` and
 `data/references.json` (PLAN.md Section 2).
 
@@ -13,13 +14,18 @@ outcomes). Source names below are short labels; full citations will go in `refer
   indicator is "Environmental sustainability", not "footprint").
 - Each chosen option adds or subtracts points; interactions add more when two choices combine. The total is
   clamped to 0-100. All values are **hypothetical**, as the site will say.
-- **Point sizes follow the evidence tier** (Baysac's rubric), which is also the site's "how weights were set":
+- **The evidence tier caps the size of an effect** (Baysac's rubric), which is also the site's "how weights were set".
+  `tools/check-model.js` fails if any effect exceeds its tier's cap:
 
 | Tier | Evidence | Points |
 |---|---|---|
-| 1 | Peer-reviewed empirical study or an explicit legal/regulatory requirement | ±15 to ±20 (±10 to ±12 when shared across rules) |
-| 2 | Documented institutional precedent, convergent guidance, preprints, working papers | ±8 to ±12 |
-| 3 | Design assumption (labelled "Assumption" on the site) | ±3 to ±7 |
+| 1 | Peer-reviewed empirical study or an explicit legal/regulatory requirement | up to ±20 |
+| 2 | Documented institutional precedent, convergent guidance, preprints, working papers | up to ±12 |
+| 3 | Design assumption (labelled "Assumption" on the site) | up to ±7 |
+
+Building the prototype applied this cap to seven draft values that exceeded it: V3 Self-hosted PR +8 → +7;
+V4 Fully redesigned AV +15 → +12 and FW −15 → −12 (Tier 2, TEQSA); V7 High-impact FW +10 → +7; V8 Representative
+AC +10 → +7; I1 −10 → −7; I5 −10 → −7. The tables below show the capped values.
 
 ## 2. Decision variables (9)
 
@@ -70,10 +76,10 @@ Blank = no effect. T = tier.
 | V3 Bring your own | −10 | | | | −15 | | | | 1/2 | DPA Secs. 14, 21 + NPC 2024-04 Sec. 2(B); HEPI; PIDS phone-first access |
 | V3 Institution-licensed | +10 | | | −5 | +8 | | | | 2 | Mapúa ChatGPT Edu; CSU; enterprise terms (dated Dec 2026) |
 | V3 Licensed, tutor mode | +10 | | | −5 | +8 | +6 | | −5 | 1/2 | Kestin 2025; De Simone 2025; Bastani (teacher-written hints) |
-| V3 Self-hosted | +5 | | | −8 | +8 | | | −5 | 2/3 | Ahmed 2026; Rodenbeck 2025; privacy and energy are assumptions |
+| V3 Self-hosted | +5 | | | −8 | +7 | | | −5 | 2/3 | Ahmed 2026; Rodenbeck 2025; privacy and energy are assumptions |
 | V4 Unchanged | | | | | | | −5 | | 2 | TEQSA 2025 |
 | V4 Partly redesigned | | +5 | | | | +5 | +8 | −8 | 2 | TEQSA 2025; Deng 2025 p. 18; CMO 21 Sec. 9(2); DepEd p. 8 |
-| V4 Fully redesigned | −5 | +8 | | | | +8 | +15 | −15 | 2/3 | as above; EQ (oral tasks harder for ESL students) and FW are assumptions |
+| V4 Fully redesigned | −5 | +8 | | | | +8 | +12 | −12 | 2/3 | as above; EQ (oral tasks harder for ESL students) and FW are assumptions |
 | V5 Vendor defaults | | | −5 | | −10 | | | | 1 | DPA (university stays the controller); NPC 2024-04 Sec. 2(B) |
 | V5 PIA + negotiated terms | | | +8 | | +10 | | | | 1/2 | NPC 2024-04 Sec. 2(B)(2) PIA; no-training terms are vendor statements (T2) |
 | V5 + no personal data in prompts | | | +8 | | +15 | | | −5 | 1/2 | DPA Sec. 11; Dai 2024; McDonald 2025; DepEd DO 003 |
@@ -81,10 +87,10 @@ Blank = no effect. T = tier.
 | V6 Mandatory | +5 | +5 | | | | +5 | | −5 | 2/3 | Xiao 2026 (better prompting, same exam); Puppart 2025; CMO 21 Principle 3; UP P13 |
 | V7 None | | | | | | | | −5 | 3 | forgone efficiency |
 | V7 Low-impact with review | | | | | −5 | | | +8 | 2/3 | CMO 21 tiers; Dai 2024 (policies skip admin staff) |
-| V7 High-impact automated | −10 | | −20 | | −10 | | | +10 | 1 | CMO 21 Principle 3; NPC 2(B)(2)(a) right to contest; EU AI Act Annex III (comparison) |
+| V7 High-impact automated | −10 | | −20 | | −10 | | | +7 | 1/3 | CMO 21 Principle 3; NPC 2(B)(2)(a) right to contest; EU AI Act Annex III (comparison) |
 | V8 Administration only | | | −5 | | | | | | 3 | UP's president-appointed AI bodies as the example |
 | V8 Consultation | | | +5 | | | | | | 2 | UNESCO 2023 p. 25 |
-| V8 Representative committee | +5 | | +10 | | | | | −5 | 3 | NPC "AI ethics board" supports a board; seats are an assumption |
+| V8 Representative committee | +5 | | +7 | | | | | −5 | 3 | NPC "AI ethics board" supports a board; seats are an assumption |
 | V9 Largest model | | | | −10 | | | | | 1 | Luccioni 2024 (general-purpose models use far more energy per task) |
 | V9 Right-sized | | | | +10 | | −3 | | | 1/3 | Luccioni 2024; LE cost is an assumption |
 
@@ -92,22 +98,22 @@ Blank = no effect. T = tier.
 
 | # | Pair | Rule | Effect | T | Justification |
 |---|---|---|---|---|---|
-| I1 | V2 Detection × V1 Usage | Ban + sole evidence; Ban + flag | FA −10; FA −5 | 3 | Under a ban every flag is a misconduct case, so Liang's bias (T1) hits more students; the amplification is an assumption |
+| I1 | V2 Detection × V1 Usage | Ban + sole evidence; Ban + flag | FA −7; FA −5 | 3 | Under a ban every flag is a misconduct case, so Liang's bias (T1) hits more students; the amplification is an assumption |
 | I2 | V1 Usage × V3 Provisioning | Fully integrated + BYO; Fully integrated + tutor mode | EQ −12; LE +10 | 2; 1 | Requiring AI without provided access widens the paid-tier gap (HEPI, PIDS). Bastani: guardrails remove the learning harm of open access |
 | I3 | V3 Provisioning × V5 Data governance | BYO + any negotiated terms | PR −8 | 2 | Negotiated terms cover only tools the university provides; BYO accounts stay on consumer terms (Ramos review) |
 | I4 | V1 Usage × V4 Assessment | Allowed or integrated + unchanged; Integrated + fully redesigned | AV −15, LE −5; AV +5 | 1; 2 | Bastani (better with the tool, worse without, unnoticed) and Deng p. 18 (tool-assisted post-tests inflate gains); remedy from TEQSA and Deng. **Replaces PLAN.md's AI literacy × assessment pair, which no study supports** |
-| I5 | V7 Admin use × V8 Governance | High-impact + administration only; High-impact + representative | AC −10; AC +5 | 3 | Oversight requirement is T1 (CMO 21, NPC); that wider bodies reduce the risk is an assumption |
+| I5 | V7 Admin use × V8 Governance | High-impact + administration only; High-impact + representative | AC −7; AC +5 | 3 | Oversight requirement is T1 (CMO 21, NPC); that wider bodies reduce the risk is an assumption |
 | I6 | V1 Usage × V9 Model size | Fully integrated + largest; Fully integrated + right-sized | SU −10; SU +5 | 1/2 | Energy scales with volume × model size (Luccioni 2024; IEA 2025); score choices that change total use, not prompt counts (Susada review) |
 
 ## 6. Sample runs (checks that there is no single right answer)
 
-Computed with a scratch script from Sections 4-5 (not committed).
+Computed by `js/engine.js`; the same four runs are test cases in `tests/engine.test.js`.
 
 | Scenario | Choices | EQ | FA | AC | SU | PR | LE | AV | FW |
 |---|---|---|---|---|---|---|---|---|---|
-| A. Cautious ban | Ban, sole evidence, BYO, unchanged, vendor defaults, no training, no admin use, admin-only, largest | 40 | 20 | 25 | 45 | 20 | 50 | 37 | 45 |
-| B. Open adoption | Fully integrated, flag, BYO, unchanged, vendor defaults, optional, high-impact admin, admin-only, largest | 15 | 45 | 10 | 22 | 10 | 36 | 35 | 55 |
-| C. Guided integration | Fully integrated, flag, tutor mode, partly redesigned, PIA + no personal data, mandatory, low-impact, representative, right-sized | 70 | 55 | 68 | 52 | 63 | 61 | 63 | **25** |
+| A. Cautious ban | Ban, sole evidence, BYO, unchanged, vendor defaults, no training, no admin use, admin-only, largest | 40 | 23 | 25 | 45 | 20 | 50 | 37 | 45 |
+| B. Open adoption | Fully integrated, flag, BYO, unchanged, vendor defaults, optional, high-impact admin, admin-only, largest | 15 | 45 | 13 | 22 | 10 | 36 | 35 | 52 |
+| C. Guided integration | Fully integrated, flag, tutor mode, partly redesigned, PIA + no personal data, mandatory, low-impact, representative, right-sized | 70 | 55 | 65 | 52 | 63 | 61 | 63 | **25** |
 | D. Middle path | Disclosure, no detector, licensed, partly redesigned, PIA, optional, low-impact, consultation, right-sized | 57 | 63 | 71 | 55 | 68 | 55 | 53 | 50 |
 
 Read-out: C scores best on learning, equity and validity but overloads faculty; D is balanced but learns less and

@@ -3,12 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GenAI Ethics Simulator</title>
+  <title>GenAI Ethics Simulator (prototype)</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
+  <div class="banner" role="note">
+    <strong>DRAFT PROTOTYPE.</strong> Values are hypothetical and under group review (model of 4 Dec 2026). Not the final site.
+  </div>
+
+  <header class="site-header">
     <h1>GenAI Ethics Simulator</h1>
-    <p>IS 201 final project by Ctrl+Alt+Ethics. Under construction.</p>
+    <p>IS 201 final project by Ctrl+Alt+Ethics. Scenario 4: Generative AI in Universities.
+      Set a university's GenAI policy and see the effects on equity, governance, sustainability and more.
+      There is no single right answer: every choice has costs.</p>
+    <nav>
+      <a href="#simulator">Simulator</a>
+      <a href="#model">How the model works</a>
+      <a href="#references">References</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="simulator">
+      <h2>Simulator</h2>
+      <div class="presets" id="presets" aria-label="Sample scenarios"></div>
+      <div class="sim-grid">
+        <form id="controls" class="controls" aria-label="Policy decisions"></form>
+        <div class="results">
+          <h3>Indicators <span class="muted">(start at 50; higher is better)</span></h3>
+          <div id="dashboard" class="dashboard" aria-live="polite"></div>
+          <h3>Rules that fired</h3>
+          <ol id="fired" class="fired"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="model">
+      <h2>How the model works</h2>
+      <p>Every indicator starts at <span id="base">50</span>. Each decision adds or subtracts points, and
+        <em>interactions</em> add more when two decisions combine. Totals are kept between 0 and 100.
+        These rules are generated from the same data file that runs the simulator.</p>
+      <h3>How weights were set</h3>
+      <p>The size of an effect is capped by the strength of its evidence:</p>
+      <ul id="tiers"></ul>
+      <h3>Rules for each decision</h3>
+      <div class="table-wrap"><table id="rules-table"></table></div>
+      <h3>Interactions</h3>
+      <div class="table-wrap"><table id="inter-table"></table></div>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <p class="muted">Grouped by the team member whose research brought each source in. Every source was checked against the original.</p>
+      <div id="refs"></div>
+    </section>
   </main>
+
+  <footer>Ctrl+Alt+Ethics, IS 201, 2026. Scores rank trade-offs; they do not predict real outcomes.</footer>
+
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
