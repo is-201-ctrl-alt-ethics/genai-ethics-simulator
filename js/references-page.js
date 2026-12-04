@@ -6,16 +6,16 @@
 function buildReferences() {
   const byName = (x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' });
   const sorted = [...S.refs].sort((x, y) => byName(x.citation, y.citation));
-  document.getElementById('refs').replaceChildren(...sorted.map((r) => el('li', { id: `ref-${r.id}`, class: 'scroll-mt-20 -mx-3 rounded-lg px-3 py-3 text-[14px] transition-colors' },
+  document.getElementById('refs').replaceChildren(...sorted.map((r) => el('li', { id: `ref-${r.id}`, class: 'scroll-mt-20 -mx-3 rounded-lg px-3 py-2 text-[14px] leading-snug transition-colors' },
     el('p', {}, r.citation),
-    r.url ? el('a', { href: r.url, rel: 'noopener', class: 'mt-0.5 block break-all text-[13px] text-maroon underline decoration-maroon/30 underline-offset-2' }, r.url) : '',
+    r.url ? el('a', { href: r.url, rel: 'noopener', class: 'block break-all text-[13px] text-maroon underline decoration-maroon/30 underline-offset-2' }, r.url) : '',
     // A source that is really a set of documents (e.g. several vendors' legal pages) lists each one.
     r.links ? el('details', { class: 'mt-1 text-[13px]' },
       el('summary', { class: 'cursor-pointer text-maroon' }, `Documents read (${r.links.length})`),
       el('ul', { class: 'mt-1 space-y-1' }, r.links.map((l) => el('li', {},
         el('span', { class: 'text-ink-3' }, `${l.label}: `),
         el('a', { href: l.url, rel: 'noopener', class: 'break-all text-maroon underline decoration-maroon/30 underline-offset-2' }, l.url))))) : '',
-    el('p', { class: 'mt-1 text-[12px] text-ink-3' }, `Backs: ${r.backs}`))));
+    el('p', { class: 'mt-0.5 text-[12px] text-ink-3' }, `Backs: ${r.backs}`))));
   highlightHash();
   addEventListener('hashchange', highlightHash);
 }
