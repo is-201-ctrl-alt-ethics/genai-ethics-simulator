@@ -76,7 +76,7 @@
     {
       "id": "usage",
       "name": "Usage policy",
-      "description": "What students may do with generative AI in their coursework.",
+      "description": "What students may do with generative AI in their coursework",
       "default": "disclose",
       "options": [
         {
@@ -160,7 +160,7 @@
     {
       "id": "detect",
       "name": "AI detection",
-      "description": "How AI-writing detectors are used in integrity cases.",
+      "description": "How AI-writing detectors are used in integrity cases",
       "default": "flag",
       "options": [
         {
@@ -277,7 +277,7 @@
     {
       "id": "tools",
       "name": "Tool provisioning",
-      "description": "Which AI tools students and staff use.",
+      "description": "Which AI tools students and staff use",
       "default": "byo",
       "options": [
         {
@@ -421,7 +421,7 @@
     {
       "id": "assess",
       "name": "Assessment design",
-      "description": "How graded work is designed now that AI exists.",
+      "description": "How graded work is designed now that AI exists",
       "default": "unchanged",
       "options": [
         {
@@ -525,7 +525,7 @@
     {
       "id": "data",
       "name": "Data governance",
-      "description": "The terms under which student data reaches AI vendors.",
+      "description": "The terms under which student data reaches AI vendors",
       "default": "default",
       "options": [
         {
@@ -616,7 +616,7 @@
     {
       "id": "literacy",
       "name": "AI literacy training",
-      "description": "Training for students and faculty on how to use AI well.",
+      "description": "Training for students and faculty on how to use AI well",
       "default": "none",
       "options": [
         {
@@ -696,7 +696,7 @@
     {
       "id": "admin",
       "name": "Administrative use",
-      "description": "Use of AI in university administration.",
+      "description": "Use of AI in university administration",
       "default": "none",
       "options": [
         {
@@ -783,7 +783,7 @@
     {
       "id": "gov",
       "name": "Policy governance",
-      "description": "Who sets and oversees the AI policy.",
+      "description": "Who sets and oversees the AI policy",
       "default": "admin",
       "options": [
         {
@@ -857,7 +857,7 @@
     {
       "id": "model",
       "name": "Default model size",
-      "description": "Which model size the institution's tools use by default.",
+      "description": "Which model size the institution's tools use by default",
       "default": "largest",
       "options": [
         {

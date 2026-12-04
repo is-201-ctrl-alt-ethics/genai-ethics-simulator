@@ -3,63 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GenAI Ethics Simulator (prototype)</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>GenAI Ethics Simulator · Ctrl+Alt+Ethics</title>
+  <meta name="description" content="Set a Philippine university's generative AI policy and see how equity, governance, sustainability, privacy and learning trade off. IS 201 final project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <div class="banner" role="note">
-    <strong>DRAFT PROTOTYPE.</strong> Values are hypothetical and under group review (model of 4 Dec 2026). Not the final site.
-  </div>
-
-  <header class="site-header">
-    <h1>GenAI Ethics Simulator</h1>
-    <p>IS 201 final project by Ctrl+Alt+Ethics. Scenario 4: Generative AI in Universities.
-      Set a university's GenAI policy and see the effects on equity, governance, sustainability and more.
-      There is no single right answer: every choice has costs.</p>
-    <nav>
-      <a href="#simulator">Simulator</a>
-      <a href="#model">How the model works</a>
-      <a href="#references">References</a>
-    </nav>
+  <!-- Top bar -->
+  <header class="sticky top-0 z-30 border-b border-ink/10 bg-paper/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 sm:px-8">
+      <a href="#top" class="flex items-baseline gap-2">
+        <span class="font-serif text-[18px] leading-none">GenAI Ethics Simulator</span>
+        <span class="hidden text-[12px] text-ink-3 sm:inline">Ctrl+Alt+Ethics · IS 201</span>
+      </a>
+      <nav class="ml-auto hidden items-center gap-6 text-[14px] text-ink-2 md:flex" aria-label="Sections">
+        <a class="transition-colors hover:text-ink" href="#overview">Overview</a>
+        <a class="transition-colors hover:text-ink" href="#simulator">Simulator</a>
+        <a class="transition-colors hover:text-ink" href="#tradeoffs">Trade-offs</a>
+        <a class="transition-colors hover:text-ink" href="#model">How it works</a>
+        <a class="transition-colors hover:text-ink" href="#references">References</a>
+      </nav>
+      <span class="ml-auto text-[12px] text-ink-3 md:ml-0">Draft model, 4 Dec 2026</span>
+    </div>
   </header>
 
-  <main>
-    <section id="simulator">
-      <h2>Simulator</h2>
-      <div class="presets" id="presets" aria-label="Sample scenarios"></div>
-      <div class="sim-grid">
-        <form id="controls" class="controls" aria-label="Policy decisions"></form>
-        <div class="results">
-          <h3>Indicators <span class="muted">(start at 50; higher is better)</span></h3>
-          <div id="dashboard" class="dashboard" aria-live="polite"></div>
-          <h3>Rules that fired</h3>
-          <ol id="fired" class="fired"></ol>
+  <main id="top">
+    <!-- Overview -->
+    <section id="overview" class="mx-auto max-w-[1440px] px-4 pt-12 pb-8 sm:px-8 lg:pt-16">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+        <div>
+          <p class="mb-3 text-[13px] text-ink-3">Scenario 4 · Generative AI in universities</p>
+          <h1 class="max-w-[18ch] font-serif text-[40px] leading-[1.06] tracking-[-0.02em] sm:text-[56px]">Set a university's GenAI policy and see who gains and who pays</h1>
+          <p class="mt-5 max-w-xl text-[18px] leading-[28px] text-ink-2">Nine decisions about teaching, assessment and administration move eight consequences, from equity of access to faculty workload. Every choice has a cost, and every rule shows the evidence behind it.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#simulator" class="inline-flex h-11 items-center rounded-[10px] bg-maroon px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#661012]">Open the simulator</a>
+            <a href="#model" class="inline-flex h-11 items-center rounded-[10px] border border-ink/15 bg-sheet px-5 text-[15px] text-ink transition-colors hover:bg-sheet-2">How the model works</a>
+          </div>
+        </div>
+        <!-- Context memo: the real policy setting the simulator sits in -->
+        <aside class="rounded-2xl border border-ink/10 bg-sheet p-6 sm:p-8" aria-label="Philippine policy context">
+          <div class="flex items-baseline justify-between border-b border-ink/10 pb-4">
+            <p class="font-serif text-[22px]">The policy setting</p>
+            <p class="text-[12px] text-ink-3 tabular-nums">As of December 2026</p>
+          </div>
+          <dl class="divide-y divide-ink/10 text-[14px]">
+            <div class="grid grid-cols-[112px_1fr] gap-4 py-3"><dt class="text-ink-3">CHED</dt><dd>CMO No. 21, s. 2026 asks universities to set their own AI rules, disclose use, and never treat a detector as the only evidence</dd></div>
+            <div class="grid grid-cols-[112px_1fr] gap-4 py-3"><dt class="text-ink-3">NPC</dt><dd>Advisory 2024-04 keeps the university accountable for student data its AI vendors process</dd></div>
+            <div class="grid grid-cols-[112px_1fr] gap-4 py-3"><dt class="text-ink-3">DepEd</dt><dd>DO 003, s. 2026 brings disclosure and AI literacy to senior high, where first-years come from</dd></div>
+            <div class="grid grid-cols-[112px_1fr] gap-4 py-3"><dt class="text-ink-3">Campuses</dt><dd>Some institutions license enterprise AI; many students still rely on free tiers and phones</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Stakeholders -->
+      <div class="mt-14">
+        <h2 class="font-serif text-[24px]">Who is affected</h2>
+        <p class="mt-1 text-[14px] text-ink-2">Each stakeholder shows up in the indicators below</p>
+        <ul id="stakeholders" class="mt-5 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4"></ul>
+      </div>
+    </section>
+
+    <!-- Simulator console -->
+    <section id="simulator" class="border-t border-ink/10 bg-sheet-2/60">
+      <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-[32px] leading-tight">Simulator</h2>
+            <p class="mt-1 text-[14px] text-ink-2">Choose a policy<span class="hidden lg:inline"> on the left</span>. Scores start at 50; the bars show how far each one moves</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" id="presets" aria-label="Start from a sample policy"></div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
+          <!-- Decisions: sticky panel on desktop, bottom sheet on mobile -->
+          <div id="decisions-sheet" class="fixed inset-x-0 bottom-0 z-40 max-h-[80vh] translate-y-full overflow-y-auto rounded-t-2xl border border-ink/10 bg-sheet p-4 shadow-[0_-8px_24px_rgba(35,31,26,0.12)] transition-transform duration-300 ease-out-soft lg:sticky lg:top-[72px] lg:z-auto lg:max-h-[calc(100vh-88px)] lg:translate-y-0 lg:rounded-2xl lg:p-5 lg:shadow-none" aria-label="Policy decisions">
+            <div class="mb-4 flex items-center justify-between lg:hidden">
+              <p class="font-medium">Decisions</p>
+              <button type="button" id="close-sheet" class="inline-flex h-9 items-center rounded-lg border border-ink/15 px-3 text-[14px]">Done</button>
+            </div>
+            <form id="controls" class="space-y-6"></form>
+          </div>
+
+          <div class="min-w-0 space-y-6">
+            <!-- Dashboard: the one rich moment -->
+            <div class="rounded-2xl border border-ink/10 bg-sheet p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
+                <div>
+                  <h3 class="font-serif text-[24px] leading-tight">Where this policy lands</h3>
+                  <p id="policy-name" class="mt-0.5 text-[13px] text-ink-3">Custom policy</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="pin" class="inline-flex h-9 items-center gap-2 rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                    <span id="pin-label">Pin for comparison</span>
+                  </button>
+                </div>
+              </div>
+              <div id="dashboard" class="mt-2" aria-live="polite"></div>
+              <div class="mt-3 hidden grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px] gap-4 text-[12px] text-ink-3 tabular-nums sm:grid" aria-hidden="true">
+                <span></span>
+                <div class="relative h-4"><span class="absolute left-0">0</span><span class="absolute left-1/2 -translate-x-1/2">50</span><span class="absolute right-0">100</span></div>
+                <span></span>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-ink-3">
+                <span class="inline-flex items-center gap-1.5"><i class="inline-block size-2.5 rounded-[2px] bg-gain"></i>Better than 50</span>
+                <span class="inline-flex items-center gap-1.5"><i class="inline-block size-2.5 rounded-[2px] bg-loss"></i>Worse than 50</span>
+                <span id="legend-pin" class="hidden items-center gap-1.5"><i class="inline-block h-3 w-0.5 rounded-[1px] bg-ink/60"></i><span id="legend-pin-text">Pinned policy</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="tracking-[1px] text-ink-2">●●○</span>Evidence tier, shown on every rule</span>
+              </div>
+            </div>
+
+            <!-- Audit trail -->
+            <div class="rounded-2xl border border-ink/10 bg-sheet p-5 sm:p-6">
+              <div class="flex items-baseline justify-between border-b border-ink/10 pb-4">
+                <h3 class="font-serif text-[24px] leading-tight">Why the scores moved</h3>
+                <p id="fired-count" class="text-[12px] text-ink-3 tabular-nums"></p>
+              </div>
+              <ol id="fired" class="divide-y divide-ink/10"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile: open the decisions sheet -->
+      <button type="button" id="open-sheet" class="pointer-events-none fixed inset-x-4 bottom-4 z-30 inline-flex h-12 items-center justify-center rounded-xl bg-ink text-[15px] font-medium text-paper opacity-0 shadow-[0_4px_16px_rgba(35,31,26,0.2)] transition-opacity duration-200 lg:hidden">Edit decisions</button>
+    </section>
+
+    <!-- Trade-offs -->
+    <section id="tradeoffs" class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-[32px] leading-tight">Trade-offs</h2>
+        <p class="mt-2 text-[15px] text-ink-2">Four tensions the model makes visible. Each opens a sample policy in the simulator so you can see it happen</p>
+      </div>
+      <div id="tradeoff-list" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+    </section>
+
+    <!-- How the model works -->
+    <section id="model" class="border-t border-ink/10 bg-sheet-2/60">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+        <div class="grid gap-10 lg:grid-cols-[320px_minmax(0,1fr)]">
+          <div>
+            <h2 class="font-serif text-[32px] leading-tight">How the model works</h2>
+            <p class="mt-3 text-[15px] text-ink-2">Every indicator starts at <span id="base">50</span>. Each decision adds or subtracts points, and interactions add more when two decisions combine. Totals stay between 0 and 100. These tables are generated from the same data file that runs the simulator</p>
+            <h3 class="mt-8 text-[15px] font-medium">How weights were set</h3>
+            <p class="mt-1 text-[14px] text-ink-2">The strength of the evidence caps the size of an effect</p>
+            <ul id="tiers" class="mt-3 space-y-2 text-[14px]"></ul>
+            <p class="mt-6 text-[13px] text-ink-3">All values are hypothetical. Scores rank trade-offs; they do not predict real outcomes</p>
+          </div>
+          <div class="min-w-0 space-y-10">
+            <div>
+              <h3 class="font-serif text-[22px]">Rules for each decision</h3>
+              <div class="mt-3 overflow-x-auto rounded-2xl border border-ink/10 bg-sheet"><table id="rules-table" class="w-full text-[13px]"></table></div>
+            </div>
+            <div>
+              <h3 class="font-serif text-[22px]">Interactions</h3>
+              <p class="mt-1 text-[14px] text-ink-2">Each one changes an effect only when two decisions combine, and each uses a different pair</p>
+              <div class="mt-3 overflow-x-auto rounded-2xl border border-ink/10 bg-sheet"><table id="inter-table" class="w-full text-[13px]"></table></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="model">
-      <h2>How the model works</h2>
-      <p>Every indicator starts at <span id="base">50</span>. Each decision adds or subtracts points, and
-        <em>interactions</em> add more when two decisions combine. Totals are kept between 0 and 100.
-        These rules are generated from the same data file that runs the simulator.</p>
-      <h3>How weights were set</h3>
-      <p>The size of an effect is capped by the strength of its evidence:</p>
-      <ul id="tiers"></ul>
-      <h3>Rules for each decision</h3>
-      <div class="table-wrap"><table id="rules-table"></table></div>
-      <h3>Interactions</h3>
-      <div class="table-wrap"><table id="inter-table"></table></div>
-    </section>
-
-    <section id="references">
-      <h2>References</h2>
-      <p class="muted">Grouped by the team member whose research brought each source in. Every source was checked against the original.</p>
-      <div id="refs"></div>
+    <!-- References -->
+    <section id="references" class="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+      <h2 class="font-serif text-[32px] leading-tight">References</h2>
+      <p class="mt-2 max-w-2xl text-[15px] text-ink-2">Grouped by the team member whose research brought each source in. Every source was checked against the original</p>
+      <div id="refs" class="mt-8 grid gap-10 lg:grid-cols-2"></div>
     </section>
   </main>
 
-  <footer>Ctrl+Alt+Ethics, IS 201, 2026. Scores rank trade-offs; they do not predict real outcomes.</footer>
+  <footer class="border-t border-ink/10">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-2 px-4 py-6 pb-24 text-[13px] text-ink-3 sm:px-8 lg:pb-6">
+      <span>Ctrl+Alt+Ethics · IS 201 Computer Ethics · 2026</span>
+      <span>Hypothetical model for teaching. Not a prediction of real outcomes</span>
+    </div>
+  </footer>
 
   <script src="js/engine.js"></script>
   <script src="js/app.js"></script>

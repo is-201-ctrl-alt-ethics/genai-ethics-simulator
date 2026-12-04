@@ -19,6 +19,10 @@ citations in `data/references.json`. The reasoning behind each value is in
 
 - **Preview locally:** the page loads JSON, so open it through a server, not as a file:
   `python -m http.server 8000`, then visit http://localhost:8000/.
+- **Styles:** Tailwind CSS v4. Edit classes in `index.html` or `js/app.js` (keep class names as whole strings), then
+  `npm install` once and `npm run build:css` (or `npm run watch:css` while working). Commit the rebuilt `css/site.css`:
+  Pages serves it as is, with no build step. Design tokens (paper neutrals, ink text, UP maroon accent, moss/clay for
+  gains/losses, Instrument Sans + Newsreader) live in `css/input.css`.
 - **Check the model:** `node tools/check-model.js` (counts, distinct interaction pairs, tier caps, sources).
 - **Run the tests:** `node --test tests/*.test.js`. CI runs both on every push.
 - **Change a value:** edit `data/model.json`, keep each effect within its tier's cap, and update the sample-run

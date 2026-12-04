@@ -1,0 +1,37 @@
+/* Tailwind source. Build: npx @tailwindcss/cli -i css/input.css -o css/site.css --minify
+   The compiled css/site.css is committed so GitHub Pages needs no build step. */
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../js/app.js";
+
+@theme {
+  /* Council memo: paper neutrals, ink text, one UP maroon accent */
+  --color-paper: #f6f3ed;
+  --color-sheet: #fffdf9;
+  --color-sheet-2: #f1ede5;
+  --color-ink: #1d2430;
+  --color-ink-2: #4c4f57;
+  --color-ink-3: #6f6c66;
+  --color-maroon: #7b1113;
+  --color-maroon-tint: #f4e7e4;
+  /* Gains and losses: moss and clay, kept apart from the maroon accent */
+  --color-gain: #4d7a55;
+  --color-gain-ink: #3d6545;
+  --color-loss: #b86a3f;
+  --color-loss-ink: #95522c;
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: 15px; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  }
+}
