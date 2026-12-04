@@ -109,6 +109,8 @@ marked ***(Assumption)*** or "still to be added" in the note until a source is f
 
 - [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language):
       labelled assumptions; find Philippine sources (CHED HE statistics, PSA/DICT ICT survey) if the model leans on them.
-- [ ] T1 self-hosted models: find a specific cost source (check Susada's and Ramos's notes first).
+- [x] ~~T1 self-hosted models: find a specific cost source.~~ **Done:** Rodenbeck et al. 2025 (PEARC '25) and
+      Ahmed et al. 2026 (arXiv preprint), found in the Susada pass and verified there; Tier 2. The privacy and energy
+      parts stay labelled as assumptions.
 
 Omitted per team rule (dead link, no archive copy): PNA article 1284624.
