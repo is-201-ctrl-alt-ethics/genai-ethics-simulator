@@ -91,12 +91,12 @@
       "verified": "2026-12-04"
     },
     {
-      "id": "hepi-2025",
-      "short": "HEPI (2025)",
-      "citation": "Freeman, J. (2025). Student generative AI survey 2025 (HEPI Policy Note 61). HEPI and Kortext.",
-      "url": "https://www.hepi.ac.uk/reports/student-generative-ai-survey-2025/",
+      "id": "hepi-2026",
+      "short": "HEPI (2026)",
+      "citation": "Stephenson, R., & Armstrong, C. (2026). Student generative AI survey 2026 (HEPI Report 199). HEPI and Kortext.",
+      "url": "https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf",
       "contributor": "Baysac",
-      "backs": "V1 (92% of students use AI); V3 and I2 access gap; V6 training gap",
+      "backs": "V1 (95% of students use AI in 2026, p. 10; 92% in 2025, p. 10); V3 and I2 access gap (social-grade gap, pp. 10, 12); V6 training gap (p. 5)",
       "verified": "2026-12-04"
     },
     {

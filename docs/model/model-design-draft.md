@@ -84,7 +84,7 @@ Blank = no effect. T = tier.
 
 | Variable: option | EQ | FA | AC | SU | PR | LE | AV | FW | T | Main sources |
 |---|---|---|---|---|---|---|---|---|---|---|
-| V1 Ban | | | | +5 | | | −8 | −5 | 2/3 | HKU ban and reversal; HEPI 2025 (92% use AI anyway); SU and FW are assumptions |
+| V1 Ban | | | | +5 | | | −8 | −5 | 2/3 | HKU ban and reversal; HEPI 2026 (95% use AI anyway); SU and FW are assumptions |
 | V1 Allowed with disclosure | | | +8 | | | | | | 2 | CMO 21 Sec. 8; Ateneo; DepEd DO 003 (pp. 10-11) |
 | V1 Fully integrated | | | | −8 | | −12 | | | 1/2 | Bastani 2025 (−17% unassisted exam, GPT Base); IEA 2025 (demand growth) |
 | V2 None | | +8 | | | +5 | | −5 | | 2/3 | Vanderbilt, Oregon State, UBC, Pitt, Waterloo, Curtin switch-offs; Turnitin repository |

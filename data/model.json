@@ -109,9 +109,9 @@
           ],
           "sources": [
             "hku-2023",
-            "hepi-2025"
+            "hepi-2026"
           ],
-          "justification": "Bans proved hard to sustain: HKU reversed its 2023 ban within months, and 92% of UK students already use AI (HEPI 2025), so banned use goes unseen and grades become less trustworthy. Less official use may save some energy, and policing a ban costs faculty time (both assumptions).",
+          "justification": "Bans proved hard to sustain: HKU reversed its 2023 ban within months, and 95% of UK students already use AI (HEPI 2026), so banned use goes unseen and grades become less trustworthy. Less official use may save some energy, and policing a ban costs faculty time (both assumptions).",
           "gains": "Campuses that want a clear line, and the environment if official use really falls",
           "loses": "Honest students, because use goes underground and grades say less; faculty, who must police the ban",
           "assumption": "A ban cuts official AI use enough to save energy, and policing it takes real faculty time. Both are design assumptions. The evidence shows only that bans were hard to sustain.",
@@ -322,7 +322,7 @@
             }
           ],
           "sources": [
-            "hepi-2025",
+            "hepi-2026",
             "pids-dp-2021-13",
             "ra-10173-2012",
             "npc-advisory-2024-04",
@@ -1096,11 +1096,11 @@
         }
       ],
       "sources": [
-        "hepi-2025",
+        "hepi-2026",
         "pids-dp-2021-13",
         "bastani-2025"
       ],
-      "justification": "Requiring AI without providing it widens the gap between students who can pay and those who cannot (HEPI 2025; PIDS). With a tutor-mode tool, open access stops harming learning: Bastani's guardrailed tutor showed no exam loss.",
+      "justification": "Requiring AI without providing it widens the gap between students who can pay and those who cannot (HEPI 2026; PIDS). With a tutor-mode tool, open access stops harming learning: Bastani's guardrailed tutor showed no exam loss.",
       "assumption": "Students must use AI and have no other way to get the tool, and the tutor's hint-only design works as it did in the studies.",
       "concepts": [
         "equity",
