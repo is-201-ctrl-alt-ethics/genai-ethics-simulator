@@ -80,9 +80,15 @@ All of Section 1's FIX items, plus:
 
 ## 5. Open items
 
-- Whether the EU's "digital omnibus" proposal (Nov 2025) has postponed the Annex III high-risk obligations
-  (2 Aug 2026 under Art. 113) was not settled from a primary source. Only matters if the site gives dates.
+- ~~Whether the EU's "digital omnibus" has postponed the Annex III high-risk obligations.~~ **Resolved:**
+  Regulation (EU) 2026/1744 (8 July 2026, OJ 24 July 2026) moves Annex III to **2 December 2027** and Annex I
+  to 2 August 2028 (Art. 113(c) as amended). It also softened **Art. 4**: deployers must "take measures to
+  support" AI literacy, with no guaranteed level. Both read on EUR-Lex; the note was updated.
 - A primary source for the self-hosting trade-offs (cost, staffing, energy), possibly shared with Susada.
-- Whether a Philippine university (e.g. CSU-style ChatGPT Edu deals, or a local SUC) has an enterprise AI contract
-  worth citing as a local case.
+- ~~Whether a Philippine university has an enterprise AI deal.~~ **Resolved:** the Mapúa Education Group's
+  ChatGPT Edu rollout (own announcement, 11 Feb 2026, phased; read here). Its privacy wording is generic, with no
+  DPA or training terms, so the case shows adoption, not contract quality. FEU Tech (ChatGPT Edu, Inquirer,
+  June 2026) and UST (Gemini for Education, InsiderPH, Sept 2026) rest on news only. No CHED-wide licence; the
+  DepEd deals with Google and Microsoft are K-12. Added to the note. Model use: Tier 2 local precedent for the
+  "institutional enterprise account" option.
 - McDonald et al.: the published version was not compared with the preprint.

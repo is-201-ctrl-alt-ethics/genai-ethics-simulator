@@ -44,6 +44,8 @@ Google Workspace for Education and Microsoft Copilot also provide documentation 
 
 For universities, the distinction between these service categories has implications for institutional procurement and technology governance. Allowing students and faculty members to use individual consumer accounts may result in different data-handling arrangements from those available through institutionally managed subscriptions. This creates a need for universities to establish approved platforms, communicate acceptable-use requirements, and provide guidance regarding the submission of personal and confidential information.
 
+Philippine universities have begun to adopt such services. In February 2026 the Mapúa Education Group announced that it would roll out ChatGPT Edu to its students and educators in a phased rollout, describing itself as the first academic system in the country to do so; its announcement says only that deployment "ensures appropriate privacy and security standards" and does not mention the Data Privacy Act or the training terms (Mapúa Malayan Colleges Laguna, 2026). News reports describe similar arrangements at FEU Institute of Technology (ChatGPT Edu, June 2026) and the University of Santo Tomas (Gemini for Education, September 2026), but neither institution's own announcement was found. No CHED-wide licensing arrangement was found; the DepEd agreements with Google and Microsoft cover basic education only.
+
 However, enterprise subscriptions should not automatically be considered completely secure or compliant with every applicable privacy requirement. Institutional administrators must still examine the actual contractual terms, account configurations, available security controls, data retention arrangements, and intended processing activities.
 
 Therefore, an effective institutional AI policy should distinguish between approved consumer and enterprise services, specify the permitted use of each service, and establish minimum privacy and security requirements for university-related information.
@@ -70,7 +72,7 @@ The EU AI Act adopts a risk-based approach to regulating AI systems. Annex III, 
 
 These classifications are relevant because AI systems used in educational environments may influence students' academic opportunities, educational progression, and individual rights. The regulation recognizes that certain AI applications can have significant consequences and therefore require stronger governance and risk management measures.
 
-However, not every AI tool used in a university automatically falls under the high-risk classification. A general-purpose chatbot used for brainstorming or drafting academic materials is not automatically equivalent to an AI system used to make consequential admission or evaluation decisions. The intended purpose and actual use of the system must be examined when determining its regulatory classification; Article 6(3) also exempts an Annex III system that does not pose a significant risk of harm, for example one intended to perform a narrow procedural task. Separately, Article 4 requires providers and deployers, which can include universities, to ensure a sufficient level of AI literacy among their staff.
+However, not every AI tool used in a university automatically falls under the high-risk classification. A general-purpose chatbot used for brainstorming or drafting academic materials is not automatically equivalent to an AI system used to make consequential admission or evaluation decisions. The intended purpose and actual use of the system must be examined when determining its regulatory classification; Article 6(3) also exempts an Annex III system that does not pose a significant risk of harm, for example one intended to perform a narrow procedural task. Separately, Article 4, as amended in 2026, requires providers and deployers, which can include universities, to "take measures to support the development of AI literacy of their staff"; it no longer requires a guaranteed level. The high-risk obligations for Annex III systems, originally due on 2 August 2026, were postponed to 2 December 2027 by the Digital Omnibus on AI (Regulation (EU) 2026/1744, Art. 113(c) as amended).
 
 For universities, the EU AI Act provides a useful comparison for developing institutional AI policies. It highlights the importance of identifying the intended purpose of AI systems, assessing their potential risks, and establishing appropriate safeguards when AI is used in decisions affecting students.
 
@@ -170,6 +172,8 @@ Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and rese
 
 European Parliament and Council of the European Union. (2024). *Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence.* [https\://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
 
+European Parliament and Council of the European Union. (2026). *Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI).* OJ L, 2026/1744, 24.7.2026. [https\://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+
 ### **D. Official vendor documentation**
 
 **10\. OpenAI – Business privacy**
@@ -195,6 +199,10 @@ Google for Education
 [Generative AI in Google Workspace Privacy Hub](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub) (last updated 6 October 2026)
 
 Google Workspace Help
+
+**12b\. Mapúa Education Group – ChatGPT Edu (2026)**
+
+Mapúa Malayan Colleges Laguna. (2026, February 11). *Mapúa Education Group introduces ChatGPT Edu, a first for Philippine education*. [https\://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/](https://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/)
 
 **13\. Microsoft – Enterprise data protection**
 

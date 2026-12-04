@@ -100,7 +100,8 @@ See `baysac-genai-policy.md` Section 4. In short:
 
 ## Next steps (recommended order)
 
-0. Ramos follow-ups the user asked for (paused 2026-12-04 at 7d usage 95%):
+0. ~~Ramos follow-ups~~ **Done** (see `ramos-privacy-vendors.md` Section 5): AI Act Annex III postponed to
+   2 Dec 2027 by Reg. (EU) 2026/1744; Mapúa ChatGPT Edu (Feb 2026) is the Philippine case. Original task:
    (a) has the EU "digital omnibus" postponed the AI Act Annex III high-risk obligations (Art. 113: 2 Aug 2026)?
    Primary sources only (EUR-Lex, Official Journal, Council/Parliament press releases);
    (b) does any Philippine university have an institutional/enterprise GenAI deal (ChatGPT Edu, Gemini for
