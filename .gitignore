@@ -15,3 +15,6 @@ docs/plan/plan.pdf
 # Saved web pages used as local source copies (third-party content; keep local)
 95-intake/*.html
 95-intake/*_files/
+
+# LaTeX build output (docs/model)
+docs/model/build.out

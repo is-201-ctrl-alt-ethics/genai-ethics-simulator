@@ -1,0 +1,312 @@
+% LaTeX version of docs/model/model-design-draft.md, for group review as a PDF.
+% The Markdown file is the source of truth: when it changes, update this file to match.
+% Build: latexmk -pdf model-design-draft.tex
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\definecolor{accent}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}{>{\centering\arraybackslash}p{0.62cm}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small IS 201 Model Design Draft}
+\rhead{\small Ctrl+Alt+Ethics}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{lscape}{\fancyhf{}\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{accent} GenAI Ethics Simulator: Model Design Draft}\par\vspace{4pt}
+  {\large IS 201: Computer Ethics \textperiodcentered{} Final Group Project}\par\vspace{2pt}
+  Ctrl+Alt+Ethics \textperiodcentered{} Draft of 4 December 2026, for group review
+\end{center}
+
+\begin{tcolorbox}[colback=accent!6,colframe=accent,boxrule=0.6pt,arc=2pt]
+This is a \textbf{draft for the M1 model-design meeting}. Nothing here is final: comment on any row,
+especially the point values and the questions in Section~7. Once the group agrees, it becomes
+\code{data/model.json} and \code{data/references.json} (PLAN.md Section~2).
+
+The evidence comes from the members' RRL notes, each checked against its primary sources
+(reviews in \code{docs/research/reviews/}), plus one gap search on learning outcomes.
+Section~9 lists every source used and whose RRL it came from.
+\end{tcolorbox}
+
+\section{How scoring works}
+
+\begin{itemize}
+  \item Every indicator starts at \textbf{50} and is shown as a 0--100 bar. \textbf{Higher is always better}
+        (so the sustainability indicator is ``Environmental sustainability'', not ``footprint'').
+  \item Each chosen option adds or subtracts points; interactions add more when two choices combine.
+        The total is clamped to 0--100. All values are \textbf{hypothetical}, as the site will say.
+  \item \textbf{Point sizes follow the evidence tier} (the rubric from Baysac's RRL), which is also the
+        site's ``how weights were set'':
+\end{itemize}
+
+\begin{tabularx}{\linewidth}{@{}c L P{4.6cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Evidence} & \textbf{Points} \\
+\midrule
+1 & Peer-reviewed empirical study, or an explicit legal or regulatory requirement & $\pm$15 to $\pm$20 ($\pm$10 to $\pm$12 when shared across rules) \\
+2 & Documented institutional precedent, convergent guidance, preprints, working papers & $\pm$8 to $\pm$12 \\
+3 & Design assumption (labelled ``Assumption'' on the site) & $\pm$3 to $\pm$7 \\
+\bottomrule
+\end{tabularx}
+
+\section{Decision variables (9)}
+
+\begin{tabularx}{\linewidth}{@{}l P{3.3cm} L@{}}
+\toprule
+\textbf{\#} & \textbf{Variable} & \textbf{Options} \\
+\midrule
+V1 & Usage policy & Ban · Allowed with disclosure · Fully integrated \\
+V2 & AI detection & None · Flag for human review · Detector output as sole evidence \\
+V3 & Tool provisioning & Students bring their own (free tiers) · Institution-licensed chatbot · Institution-licensed, tutor mode (hints, not answers) · Self-hosted open model \\
+V4 & Assessment design & Unchanged · Partly redesigned (in-class, oral, process checkpoints) · Fully redesigned \\
+V5 & Data governance & Vendor default terms · PIA + negotiated no-training terms · PIA + negotiated terms + no student personal data in prompts \\
+V6 & AI literacy training & None · Optional · Mandatory (first-year focus) \\
+V7 & Administrative use & None · Low-impact with human review (drafting, FAQs) · High-impact automated decisions (grading, admissions, scholarships) \\
+V8 & Policy governance & Administration only · Administration with consultation · Representative committee (faculty and student seats) \\
+V9 & Default model size & Largest model for everything · Right-sized (small by default, large on request) \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Changes from PLAN.md \S4:}
+\begin{itemize}
+  \item \textbf{V3} gains a ``tutor mode'' option: deployment design decides whether AI helps or harms learning (Bastani 2025; Kestin 2025).
+  \item \textbf{V5} gains ``no student personal data in prompts'', the most common real policy (Ramos's RRL: Dai, McDonald, An; DPA Sec.~11; DepEd DO 003 also bars personal data input).
+  \item \textbf{V7} options follow CHED CMO 21's impact tiers.
+  \item \textbf{V8} has a middle ``consultation'' step (UNESCO p.~25); formal seats are an assumption.
+  \item \textbf{V9} is new: right-sizing models is the best-supported sustainability lever (Susada's RRL: Luccioni 2024).
+\end{itemize}
+
+\section{Indicators (8)}
+
+\begin{tabularx}{\linewidth}{@{}l P{3.6cm} P{3.4cm} L@{}}
+\toprule
+\textbf{\#} & \textbf{Indicator} & \textbf{Required dimension} & \textbf{A high score means} \\
+\midrule
+EQ & Equity of access & Equity and social justice & Every student, whatever their device, money or English, can use AI on equal terms \\
+FA & Fairness of integrity enforcement & Equity and social justice & Misconduct findings are accurate and do not fall hardest on non-native English writers \\
+AC & Accountability and transparency & Technology governance & Decisions are explainable, contestable and overseen \\
+SU & Environmental sustainability & Computing and sustainability & Lower energy and resource use from the institution's AI \\
+PR & Student data privacy & Privacy, data and digital rights & Student data stays protected and within the law (RA 10173) \\
+LE & Learning and skill development & Other: learning & Students learn the skills, not just produce the output \\
+AV & Assessment validity & Other: academic integrity & Grades reflect what students can do \\
+FW & Faculty workload capacity & Other: professional responsibility & Faculty can carry the policy without overload (mostly Tier 3) \\
+\bottomrule
+\end{tabularx}
+
+\begin{landscape}
+\thispagestyle{lscape}
+\section{Main effects (draft points)}
+
+Blank = no effect. T = evidence tier. EQ equity of access, FA fairness of enforcement, AC accountability,
+SU environmental sustainability, PR privacy, LE learning, AV assessment validity, FW faculty workload capacity.
+
+{\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}P{4.3cm} C C C C C C C C P{0.8cm} P{8.6cm}@{}}
+\toprule
+\textbf{Variable: option} & \textbf{EQ} & \textbf{FA} & \textbf{AC} & \textbf{SU} & \textbf{PR} & \textbf{LE} & \textbf{AV} & \textbf{FW} & \textbf{T} & \textbf{Main sources} \\
+\midrule
+\endhead
+V1 Ban &  &  &  & $+$5 &  &  & $-$8 & $-$5 & 2/3 & HKU ban and reversal; HEPI 2025 (92\% use AI anyway); SU and FW are assumptions \\
+V1 Allowed with disclosure &  &  & $+$8 &  &  &  &  &  & 2 & CMO 21 Sec. 8; Ateneo; DepEd DO 003 (pp. 10-11) \\
+V1 Fully integrated &  &  &  & $-$8 &  & $-$12 &  &  & 1/2 & Bastani 2025 ($-$17\% unassisted exam, GPT Base); IEA 2025 (demand growth) \\
+V2 None &  & $+$8 &  &  & $+$5 &  & $-$5 &  & 2 & Vanderbilt, Oregon State, UBC, Pitt, Waterloo, Curtin switch-offs; Turnitin repository \\
+V2 Flag for human review &  & $-$5 &  &  & $-$5 &  & $+$5 & $-$5 & 1/3 & Liang 2023 (bias remains); CMO 21 Sec. 9(2) allows it \\
+V2 Sole evidence &  & $-$20 & $-$15 &  & $-$5 &  &  & $+$5 & 1 & Liang 2023 (61.22\% FPR); CMO 21 Sec. 9(2); DepEd DO 003 p. 8 \\
+V3 Bring your own & $-$10 &  &  &  & $-$15 &  &  &  & 1/2 & DPA Secs. 14, 21 + NPC 2024-04 Sec. 2(B); HEPI; PIDS phone-first access \\
+V3 Institution-licensed & $+$10 &  &  & $-$5 & $+$8 &  &  &  & 2 & Mapúa ChatGPT Edu; CSU; enterprise terms (dated Dec 2026) \\
+V3 Licensed, tutor mode & $+$10 &  &  & $-$5 & $+$8 & $+$6 &  & $-$5 & 1/2 & Kestin 2025; De Simone 2025; Bastani (teacher-written hints) \\
+V3 Self-hosted & $+$5 &  &  & $-$8 & $+$8 &  &  & $-$5 & 2/3 & Ahmed 2026; Rodenbeck 2025; privacy and energy are assumptions \\
+V4 Unchanged &  &  &  &  &  &  & $-$5 &  & 2 & TEQSA 2025 \\
+V4 Partly redesigned &  & $+$5 &  &  &  & $+$5 & $+$8 & $-$8 & 2 & TEQSA 2025; Deng 2025 p. 18; CMO 21 Sec. 9(2); DepEd p. 8 \\
+V4 Fully redesigned & $-$5 & $+$8 &  &  &  & $+$8 & $+$15 & $-$15 & 2/3 & as above; EQ (oral tasks harder for ESL students) and FW are assumptions \\
+V5 Vendor defaults &  &  & $-$5 &  & $-$10 &  &  &  & 1 & DPA (university stays the controller); NPC 2024-04 Sec. 2(B) \\
+V5 PIA + negotiated terms &  &  & $+$8 &  & $+$10 &  &  &  & 1/2 & NPC 2024-04 Sec. 2(B)(2) PIA; no-training terms are vendor statements (T2) \\
+V5 + no personal data in prompts &  &  & $+$8 &  & $+$15 &  &  & $-$5 & 1/2 & DPA Sec. 11; Dai 2024; McDonald 2025; DepEd DO 003 \\
+V6 Optional & $-$3 &  &  &  &  & $+$3 &  &  & 3 & Lehmann (prior knowledge widens gaps) \\
+V6 Mandatory & $+$5 & $+$5 &  &  &  & $+$5 &  & $-$5 & 2/3 & Xiao 2026 (better prompting, same exam); Puppart 2025; CMO 21 Principle 3; UP P13 \\
+V7 None &  &  &  &  &  &  &  & $-$5 & 3 & forgone efficiency \\
+V7 Low-impact with review &  &  &  &  & $-$5 &  &  & $+$8 & 2/3 & CMO 21 tiers; Dai 2024 (policies skip admin staff) \\
+V7 High-impact automated & $-$10 &  & $-$20 &  & $-$10 &  &  & $+$10 & 1 & CMO 21 Principle 3; NPC 2(B)(2)(a) right to contest; EU AI Act Annex III (comparison) \\
+V8 Administration only &  &  & $-$5 &  &  &  &  &  & 3 & UP's president-appointed AI bodies as the example \\
+V8 Consultation &  &  & $+$5 &  &  &  &  &  & 2 & UNESCO 2023 p. 25 \\
+V8 Representative committee & $+$5 &  & $+$10 &  &  &  &  & $-$5 & 3 & NPC ''AI ethics board'' supports a board; seats are an assumption \\
+V9 Largest model &  &  &  & $-$10 &  &  &  &  & 1 & Luccioni 2024 (general-purpose models use far more energy per task) \\
+V9 Right-sized &  &  &  & $+$10 &  & $-$3 &  &  & 1/3 & Luccioni 2024; LE cost is an assumption \\
+\bottomrule
+\end{longtable}
+}
+\end{landscape}
+
+\section{Interactions (6, each on a different pair)}
+
+{\small
+\begin{longtable}{@{}P{0.6cm} P{2.6cm} P{3.4cm} P{2.2cm} P{0.8cm} P{5.6cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Pair} & \textbf{Rule} & \textbf{Effect} & \textbf{T} & \textbf{Justification} \\
+\midrule
+\endhead
+I1 & V2 Detection $\times$ V1 Usage & Ban + sole evidence; Ban + flag & FA $-$10; FA $-$5 & 3 & Under a ban every flag is a misconduct case, so Liang's bias (T1) hits more students; the amplification is an assumption \\ \midrule
+I2 & V1 Usage $\times$ V3 Provisioning & Fully integrated + BYO; Fully integrated + tutor mode & EQ $-$12; LE $+$10 & 2; 1 & Requiring AI without provided access widens the paid-tier gap (HEPI, PIDS). Bastani: guardrails remove the learning harm of open access \\ \midrule
+I3 & V3 Provisioning $\times$ V5 Data governance & BYO + any negotiated terms & PR $-$8 & 2 & Negotiated terms cover only tools the university provides; BYO accounts stay on consumer terms (Ramos review) \\ \midrule
+I4 & V1 Usage $\times$ V4 Assessment & Allowed or integrated + unchanged; Integrated + fully redesigned & AV $-$15, LE $-$5; AV $+$5 & 1; 2 & Bastani (better with the tool, worse without, unnoticed) and Deng p. 18 (tool-assisted post-tests inflate gains); remedy from TEQSA and Deng. \textbf{Replaces PLAN.md's AI literacy $\times$ assessment pair, which no study supports} \\ \midrule
+I5 & V7 Admin use $\times$ V8 Governance & High-impact + administration only; High-impact + representative & AC $-$10; AC $+$5 & 3 & Oversight requirement is T1 (CMO 21, NPC); that wider bodies reduce the risk is an assumption \\ \midrule
+I6 & V1 Usage $\times$ V9 Model size & Fully integrated + largest; Fully integrated + right-sized & SU $-$10; SU $+$5 & 1/2 & Energy scales with volume $\times$ model size (Luccioni 2024; IEA 2025); score choices that change total use, not prompt counts (Susada review) \\ \midrule
+\end{longtable}
+}
+
+\section{Sample runs (checking that there is no single right answer)}
+
+Computed from Sections 4--5 with a scratch script.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}P{2.4cm} P{6.2cm} C C C C C C C C@{}}
+\toprule
+\textbf{Scenario} & \textbf{Choices} & \textbf{EQ} & \textbf{FA} & \textbf{AC} & \textbf{SU} & \textbf{PR} & \textbf{LE} & \textbf{AV} & \textbf{FW} \\
+\midrule
+\endhead
+A. Cautious ban & Ban, sole evidence, BYO, unchanged, vendor defaults, no training, no admin use, admin-only, largest & 40 & 20 & 25 & 45 & 20 & 50 & 37 & 45 \\
+B. Open adoption & Fully integrated, flag, BYO, unchanged, vendor defaults, optional, high-impact admin, admin-only, largest & 15 & 45 & 10 & 22 & 10 & 36 & 35 & 55 \\
+C. Guided integration & Fully integrated, flag, tutor mode, partly redesigned, PIA + no personal data, mandatory, low-impact, representative, right-sized & 70 & 55 & 68 & 52 & 63 & 61 & 63 & \textbf{25} \\
+D. Middle path & Disclosure, no detector, licensed, partly redesigned, PIA, optional, low-impact, consultation, right-sized & 57 & 63 & 71 & 55 & 68 & 55 & 53 & 50 \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{Read-out:} C scores best on learning, equity and validity but overloads faculty. D is balanced but
+learns less and leaves validity middling. The ban (A) is the worst on fairness and accountability, not the
+safest. These are the trade-offs the video can walk through.
+
+\section{Decisions for the group}
+
+\begin{enumerate}
+  \item \textbf{Nine variables or fewer?} The brief needs 5. Candidates to merge or cut: V9 into V3, or V6 (its evidence is weak).
+  \item \textbf{Keep Faculty workload?} It gives the clearest cost to ``good'' policies, but most of its rules are Tier~3.
+  \item \textbf{Point values:} do the tiers and numbers in Sections 4--5 feel right? Each change needs a reason on the site.
+  \item \textbf{V2 ``None''} scores well on fairness. Should it cost more than $-5$ on validity?
+  \item \textbf{Institutional cost} (licences, servers) is not an indicator. Add one, or state it as a limitation?
+  \item \textbf{Overview framing:} incoming students arrive from senior high under DepEd DO 003, s.~2026, with uneven
+        habits. That the habits carry over is an assumption.
+\end{enumerate}
+
+\section{Assumptions and limitations to show on the site}
+
+\begin{itemize}
+  \item Every Tier~3 effect above, by name.
+  \item Most studies are short-term, single-site and outside the Philippines. Philippine learning evidence is two
+        small studies (Ravelo 2026; Maghamil \& Sieras 2024).
+  \item Vendor terms are dated statements (December 2026) and change often.
+  \item Water use appears only in explanation text: Li et al.'s figures are US-specific.
+  \item The EU AI Act is a comparison, not Philippine law.
+  \item Scores are relative and hypothetical: they rank trade-offs, they do not predict outcomes.
+\end{itemize}
+
+\section{Sources used, and whose RRL they came from}
+
+Every source below was checked against the source itself (details and pinpoints in the review files).
+\textbf{Contributor} names the RRL note the source came from; ``Gap search'' marks sources found on
+4 December 2026 to fill the learning-outcomes gap, which no RRL covered.
+
+\subsection{Baysac: GenAI policy in universities (policy, law, cases)}
+\begin{itemize}[leftmargin=1.2em]
+\item Commission on Higher Education. (2026). CHED Memorandum Order No. 21, s. 2026: Policies, standards and guidelines for the framework on AI in higher education. \url{https://cms-cdn.e.gov.ph/CHED/pdf/2026-CMO-21_Framework-on-AI-in-Higher-Education.pdf}\\[1pt] {\small\textit{Backs:} V1 disclosure (Sec. 8); V2 sole evidence (Sec. 9(2)); V6 training (Principle 3); V7 impact tiers (Principle 3); V8 governance framework (Secs. 14, 18)}
+\item University of the Philippines. (2023). UP principles for responsible and trustworthy artificial intelligence (BOR 1383rd meeting, 24 Aug 2023). \url{https://up.edu.ph/up-principles-for-responsible-artificial-intelligence/}\\[1pt] {\small\textit{Backs:} V6 (P13 AI literacy); V8 president-appointed AI bodies as the administration-led example; sustainability basis (P10)}
+\item National Privacy Commission. (2024, December 19). NPC Advisory No. 2024-04: Guidelines on AI systems processing personal data. (Shared with Ramos.) \url{https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf}\\[1pt] {\small\textit{Backs:} V3, V5 (controller accountability, Sec. 2(B); PIA, Sec. 2(B)(2)); V7 and I5 (right to contest, Sec. 2(B)(2)(a)); V8 (AI ethics board)}
+\item Ateneo de Manila University. (2025). Guidelines on the responsible use of GenAI in higher education. \url{https://www.ateneo.edu/document/memorandum/2025/01/13/genai-policy-higher-education-he-memoy303}\\[1pt] {\small\textit{Backs:} V1 disclosure; V2 (Sec. V); V3 institutional access}
+\item Miao, F., \& Holmes, W. (2023). Guidance for generative AI in education and research. UNESCO. \url{https://unesdoc.unesco.org/ark:/48223/pf0000386693}\\[1pt] {\small\textit{Backs:} V8 consultation step (p. 25)}
+\item Tertiary Education Quality and Standards Agency. (2025, September). Enacting assessment reform in a time of artificial intelligence. (Shared with Nierras.) \url{https://www.teqsa.gov.au/sites/default/files/2025-09/enacting-assessment-reform-in-a-time-of-artificial-intelligence.pdf}\\[1pt] {\small\textit{Backs:} V4 assessment redesign and its workload; I4 remedy}
+\item Regulation (EU) 2024/1689 (Artificial Intelligence Act), Annex III point 3. (Shared with Ramos.) \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}\\[1pt] {\small\textit{Backs:} V7 high-impact uses (comparison only, not Philippine law)}
+\item University of Hong Kong. (2023). Ban notice (Feb 2023) and policy to fully integrate GenAI (Aug 2023). \url{https://lead.hku.hk/en/article/2023/08/hku-introduces-new-policy-to-fully-integrategenai-in-teaching-and-learning/}\\[1pt] {\small\textit{Backs:} V1 ban hard to sustain}
+\item California State University. (2025, February 4). CSU AI-powered initiative (systemwide ChatGPT Edu). \url{https://www.calstate.edu/csu-system/news/Pages/CSU-AI-Powered-Initiative.aspx}\\[1pt] {\small\textit{Backs:} V3 institution-licensed access}
+\item Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., \& Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779. (Shared with Nierras.) \url{https://doi.org/10.1016/j.patter.2023.100779}\\[1pt] {\small\textit{Backs:} V2 fairness penalties (61.22\% false-positive rate on TOEFL essays); I1}
+\item Freeman, J. (2025). Student generative AI survey 2025 (HEPI Policy Note 61). HEPI and Kortext. \url{https://www.hepi.ac.uk/reports/student-generative-ai-survey-2025/}\\[1pt] {\small\textit{Backs:} V1 (92\% of students use AI); V3 and I2 access gap; V6 training gap}
+\item Philippine Institute for Development Studies. (2021). PIDS Discussion Paper 2021-13 (phone-first internet access, p. 9). \url{https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsdps2113.pdf}\\[1pt] {\small\textit{Backs:} V3 bring-your-own and I2 (Philippine access gap)}
+\end{itemize}
+\subsection{Nierras: AI detection, academic integrity and fairness}
+\begin{itemize}[leftmargin=1.2em]
+\item Coley, M. (2023, August 16). Guidance on AI detection and why we're disabling Turnitin's AI detector. Vanderbilt University. (Shared with Baysac.) \url{https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/}\\[1pt] {\small\textit{Backs:} V2 None (switch-off precedent)}
+\item Oregon State University, UIT. (2023, September 14). Turnitin AI detection disabled (archived copy). \url{https://web.archive.org/web/20241114040320/https://uit-at.oregonstate.edu/turnitin-ai-detection-disabled/}\\[1pt] {\small\textit{Backs:} V2 None}
+\item University of British Columbia, LT Hub. (2023, August 28). UBC affirms decision to not enable Turnitin's AI-detection feature (archived copy). \url{https://web.archive.org/web/20231112074446/https://lthub.ubc.ca/2023/08/28/ubc-affirms-decision-to-not-enable-turnitin-ai-detection/}\\[1pt] {\small\textit{Backs:} V2 None}
+\item University of Pittsburgh, University Center for Teaching and Learning. (2026). Encouraging academic integrity. \url{https://teaching.pitt.edu/resources/encouraging-academic-integrity/}\\[1pt] {\small\textit{Backs:} V2 None}
+\item University of Waterloo, AVP Academic. (2025). Discontinuing use of AI detection functionality in Turnitin: September 2025. \url{https://uwaterloo.ca/associate-vice-president-academic/discontinuing-use-ai-detection-functionality-turnitin}\\[1pt] {\small\textit{Backs:} V2 None}
+\item Curtin University. (2025, September 4). Update on Turnitin AI-detection tool. \url{https://www.curtin.edu.au/news/oasis-news/update-on-turnitin-ai-detection-tool/}\\[1pt] {\small\textit{Backs:} V2 None}
+\item Turnitin. (2021; 2026). Choosing a paper repository (archived Blackboard guide); Account settings for Feedback Studio and Originality Check. \url{https://guides.turnitin.com/hc/en-us/articles/21340839902477-Account-settings-for-Turnitin-Feedback-Studio-and-Originality-Check}\\[1pt] {\small\textit{Backs:} V2 privacy effects (submissions go to the standard repository by default)}
+\end{itemize}
+\subsection{Ramos: student data privacy and vendor terms}
+\begin{itemize}[leftmargin=1.2em]
+\item Republic of the Philippines. (2012). Republic Act No. 10173: Data Privacy Act of 2012. \url{https://privacy.gov.ph/data-privacy-act}\\[1pt] {\small\textit{Backs:} V3 bring-your-own (Secs. 14, 21); V5 (Sec. 11 proportionality and minimization)}
+\item Dai, Y., Lai, S., Lim, C. P., \& Liu, A. (2024). University policies on generative AI in Asia. Journal of Asian Public Policy, 18(2), 260-281. \url{https://doi.org/10.1080/17516234.2024.2379070}\\[1pt] {\small\textit{Backs:} V5 no personal data in prompts; V7 (policies skip admin staff)}
+\item McDonald, N., Johri, A., Ali, A., \& Collier, A. H. (2025). Generative AI in higher education: Evidence from an analysis of institutional policies and guidelines. Computers in Human Behavior: Artificial Humans, 3, 100121. \url{https://doi.org/10.1016/j.chbah.2025.100121}\\[1pt] {\small\textit{Backs:} V5 no personal data in prompts}
+\item An, Y., Yu, J. H., \& James, S. (2025). Investigating the higher education institutions' guidelines and policies regarding the use of generative AI. International Journal of Educational Technology in Higher Education, 22, 10. \url{https://doi.org/10.1186/s41239-025-00507-3}\\[1pt] {\small\textit{Backs:} V5 no personal data in prompts}
+\item Mapúa Malayan Colleges Laguna. (2026, February 11). Mapúa Education Group introduces ChatGPT Edu, a first for Philippine education. \url{https://mcl.edu.ph/mapua-education-group-introduces-chatgpt-edu-a-first-for-philippine-education/}\\[1pt] {\small\textit{Backs:} V3 institution-licensed (Philippine precedent)}
+\item OpenAI, Google and Microsoft enterprise and consumer data terms, as of December 2026 (details in the Ramos review).\\[1pt] {\small\textit{Backs:} V3 privacy levels of consumer vs enterprise accounts (dated statements)}
+\end{itemize}
+\subsection{Susada: sustainability of generative AI use}
+\begin{itemize}[leftmargin=1.2em]
+\item Luccioni, A. S., Jernite, Y., \& Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? In Proceedings of FAccT '24 (pp. 85-99). ACM. (Shared with Baysac.) \url{https://doi.org/10.1145/3630106.3658542}\\[1pt] {\small\textit{Backs:} V9 right-sizing; V1 and I6 energy scales with use and model size}
+\item International Energy Agency. (2025). Energy and AI. \url{https://www.iea.org/reports/energy-and-ai}\\[1pt] {\small\textit{Backs:} V1 and I6 (data-centre demand growth)}
+\item Li, P., Yang, J., Islam, M. A., \& Ren, S. (2025). Making AI less ``thirsty''. Communications of the ACM, 68(7), 54-61. (Shared with Baysac.) \url{https://doi.org/10.1145/3724499}\\[1pt] {\small\textit{Backs:} Water: explanation text only}
+\item Rodenbeck et al. (2025), PEARC '25; Ahmed et al. (2026), arXiv preprint. Found in the Susada review pass for Baysac's self-hosting item. \url{https://doi.org/10.1145/3708035.3736039}\\[1pt] {\small\textit{Backs:} V3 self-hosted (cost, staffing, operations)}
+\end{itemize}
+\subsection{Gap search, 4 December 2026 (learning outcomes and senior high school policy)}
+\begin{itemize}[leftmargin=1.2em]
+\item Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakci, O., \& Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS, 122(26), e2422633122. \url{https://doi.org/10.1073/pnas.2422633122}\\[1pt] {\small\textit{Backs:} LE indicator; V1 fully integrated; V3 tutor mode; I2, I4}
+\item Kestin, G., Miller, K., Klales, A., Milbourne, T., \& Ponti, G. (2025). AI tutoring outperforms in-class active learning. Scientific Reports, 15, 17458. \url{https://doi.org/10.1038/s41598-025-97652-6}\\[1pt] {\small\textit{Backs:} V3 tutor mode}
+\item De Simone, M., et al. (2025). From chalkboards to chatbots: Evaluating the impact of generative AI on learning outcomes in Nigeria (Policy Research Working Paper 11125). World Bank. \url{https://doi.org/10.1596/1813-9450-11125}\\[1pt] {\small\textit{Backs:} V3 tutor mode (low-resource setting)}
+\item Deng, R., Jiang, M., Yu, X., Lu, Y., \& Liu, S. (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. Computers \& Education, 227, 105224. \url{https://doi.org/10.1016/j.compedu.2024.105224}\\[1pt] {\small\textit{Backs:} V4 and I4 (gains inflated by tool-assisted post-tests, p. 18)}
+\item Lehmann, M., Cornelius, P. B., \& Sting, F. J. (2025). AI meets the classroom: When do large language models harm learning? arXiv:2409.09047. \url{https://arxiv.org/abs/2409.09047}\\[1pt] {\small\textit{Backs:} LE indicator; V6 optional (prior-knowledge gap)}
+\item Fan, Y., et al. (2025). Beware of metacognitive laziness. British Journal of Educational Technology, 56(2), 489-530. \url{https://doi.org/10.1111/bjet.13544}\\[1pt] {\small\textit{Backs:} LE indicator (context)}
+\item Xiao, R., et al. (2026). Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting. arXiv:2602.16033. \url{https://arxiv.org/abs/2602.16033}\\[1pt] {\small\textit{Backs:} V6 mandatory (better prompting, same exam scores)}
+\item Puppart, B., \& Aru, J. (2025). A brief AI literacy intervention does not significantly reduce over-reliance. arXiv:2503.10556. \url{https://arxiv.org/abs/2503.10556}\\[1pt] {\small\textit{Backs:} V6 (small effect only)}
+\item Maghamil, M. C., \& Sieras, S. G. (2024). Impact of ChatGPT on the academic writing quality of senior high school students. JELTAL, 6(2), 115-128. \url{https://doi.org/10.32996/jeltal.2024.6.2.14}\\[1pt] {\small\textit{Backs:} Philippine context (limitations)}
+\item Ravelo, Ancho, Mecha, \& Albakri (2026). Leveraging artificial intelligence as a Vygotskian tool... The Palawan Scientist, 18(1), 192-206. \url{https://doi.org/10.69721/TPS.J.2026.18.1.20}\\[1pt] {\small\textit{Backs:} Philippine context (limitations)}
+\item Department of Education. (2026, February 20). Foundational guidelines on artificial intelligence in basic education (DepEd Order No. 003, s. 2026). \url{https://www.deped.gov.ph/wp-content/uploads/DO_s2026_003r-1.pdf}\\[1pt] {\small\textit{Backs:} V1 disclosure; V2 detectors not sole evidence; V5 personal data; Overview framing}
+\end{itemize}
+
+\vspace{6pt}
+\begin{tcolorbox}[colback=accent!6,colframe=accent,boxrule=0.6pt,arc=2pt]
+\textbf{Contributions at a glance.}
+\textbf{Baysac} (policy, law and cases): the institutional and regulatory backbone, the tier rubric, and the first
+draft of the variable and interaction maps.
+\textbf{Nierras} (AI detection and integrity): the detector bias evidence and the university switch-offs behind V2 and I1.
+\textbf{Ramos} (privacy and vendor terms): the Data Privacy Act and NPC basis for V3, V5 and I3, and the Philippine
+enterprise precedent.
+\textbf{Susada} (sustainability): the energy evidence behind V9 and I6, and the self-hosting trade-offs.
+\textbf{Gap search}: the learning-outcomes studies behind the Learning indicator, the tutor-mode option and the new I4.
+\end{tcolorbox}
+
+\end{document}
