@@ -1,0 +1,95 @@
+# Source review: "GenAI Policy in Universities" (Baysac)
+
+Reviewed note: `95-intake/GenAI Policy in Universities_Baysac.md`
+Review date: 2026-12-04. Checked against primary sources where they could be reached.
+
+## How to read this
+
+- **Status:** `OK` = claim matches the source. `FIX` = source is real but the note misstates it.
+  `PENDING` = could not open the source. (Second pass, same day: every blocked source was opened in Chrome;
+  none is still pending.)
+  `DROP` = no adequate source; remove the claim or find a new source.
+- **Type:** `P` = primary (the law, policy, paper, or institution's own notice). `S` = secondary (news, summaries).
+- **Curation rule:** cite the primary source. Keep a secondary source only where no primary exists
+  (e.g. a contract cost reported by press) or where it adds independent support to a primary one.
+
+## 1. Source-by-source verdicts
+
+| ID | Source | Type | Status | What to change |
+|---|---|---|---|---|
+| P1 | CHED CMO No. 21, s. 2026 | P | **FIX** | Real and in force. Cite the official PDF. **Omit the PNA article**: it returns 404 and the Internet Archive has no copy. Drop PTV too; the CMO itself covers every claim. Several claims overstate the text; see section 2. |
+| P2 | UP Principles for Responsible AI | P | FIX (minor) | BOR 1383rd meeting, **24 Aug 2023** (UP Legal Office). The "ten principles" count and the "spirited deliberation from UP Diliman University Council" are not verified: cite BOR minutes or drop. |
+| P3 | NPC Advisory No. 2024-04 (19 Dec 2024) | P | **FIX** | Read in full (5 pp.). The note's URL is dead (404); the working one is `privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf`. Confirmed: Sec. 2(A) transparency, including explaining "the impact of the AI systems on data subjects" and "applicable dispute mechanisms"; Sec. 2(B) PICs stay accountable when processing is outsourced; Sec. 2(B)(2) governance mechanisms "include ... Privacy Impact Assessments ... creation of a dedicated AI ethics board ... mechanisms for humans to intervene"; Sec. 2(B)(2)(a) "meaningful human intervention" and the right to "question and contest automated decisions" with significant risk; Sec. 2(C) bias monitoring. **Not in it:** anything about vendor contracts or training on student data, so "enterprise contracts legally shield student data" is the note's inference; label it an assumption. |
+| P4 | Ateneo GenAI Guidelines (Higher Education) | P | **FIX** | Read in full (13 pp.; team copy in `95-intake/`). "Approved by the School Council 18 November 2024", presented to the President's Council 27 Nov 2024; issued by HE Memo Y3.03 (13 Jan 2025). **Cite the public URL** `https://www.ateneo.edu/sites/default/files/2025-01/GenAI%20in%20Higher%20Education%20-%20Ateneo%20de%20Manila.pdf`; the note's `cms-training` link needs a sign-in. **Confirmed, with fixes:** disclosure of GenAI use "in any work" by students and instructors, with a model statement (II.A.5); the *extent* of permitted use is set per course in the syllabus, "based on the policy of their School/Department/Program" (II.B.2.2). So the baseline is "disclosure always; permission set per course", not a blanket "allowed". **Useful claims the note missed:** the University "shall endeavor to ensure that students enjoy equal access to GenAI as a learning tool" and "shall provide AI literacy education for faculty, students, and staff" (II.C.2-3); use of GenAI is "equivalent to relying on another person" and needs attribution (II.D.1.1); units may use "lockdown browsers and AI-assisted proctoring software" (II.D.2.4); instructors need students' "documented permission" before uploading student work to a GenAI tool (II.E.2.1); uploaded input may be used for "the training of AI models" (III.C.2.1); the community "should not depend fully on GenAI detection technologies ... especially when making high-stakes decisions" (V). **Not in the guidelines:** "algorithmic grading" and "prompt-injection" (these may be in the separate security appendix, HE Memo Y3.23, which was not checked); drop them or cite the appendix. |
+| G1 | UNESCO (Miao & Holmes, 2023) | P | OK (not re-fetched) | Well-known; add page numbers for each claim used. |
+| G2 | Russell Group principles | P | FIX | Dated **3 July 2023**, not 4 July. There are **five** principles (the note lists four). The paywall point is real and under principle 3; quote it. The member count is not on the page. |
+| G3 | TEQSA, *Enacting assessment reform in a time of AI* (Sept 2025) | P | **FIX** | Read via Chrome (20 pp.). Confirmed: detecting GenAI use "with certainty ... is, at this point, all but impossible", and institutions should redesign assessment "rather than investing primarily in detection mechanisms" (pp. 2-3). **Workload claim needs nuance:** TEQSA says it depends on the reform pathway. A program-level approach may bring "reduced workload with fewer secure moments of assessment" but "potentially high transition costs"; unit-level secure assessment brings "workload and resource intensiveness". **"Two-lane" does not appear in the TEQSA document:** cite the University of Sydney's own announcement (27 Nov 2024) for it. The 2023 discussion paper was not reached (timeouts); cite only the 2025 resource unless someone checks it. |
+| G4 | EU AI Act, Annex III point 3 | P | OK | Point 3(a)-(d): admission, evaluating learning outcomes, assessing education level, monitoring prohibited behaviour during tests. Cite the Official Journal (EUR-Lex) as the primary. Label it a *comparison*: it does not bind PH universities. |
+| C1 | HKU ban then reversal | P (+S) | **FIX** | Ban: Prof. Ian Holliday's message of **17 Feb 2023**, an "interim measure" with written instructor exemptions. Reversal: HKU press release of **1 Aug 2023** (`lead.hku.hk`), which says HKU is "embracing" GenAI and will "provide GenAI applications such as Microsoft OpenAI"; the Senate endorsed the policy in June 2023. The **20-prompt monthly cap** is reported by SCMP and RTHK only (keep one as secondary support). **Lingnan: DROP** (no source). |
+| C2 | Sciences Po (Reuters, 27 Jan 2023) | S | **FIX** | Read via Chrome. Confirmed: ban "without transparent referencing ... except for specific course purposes, with the supervision of a course leader"; sanctions up to "exclusion from the institution, or even from French higher education". Reuters notes Sciences Po "did not specify how it would track usage", which is all that can be said. **Drop "avoided deploying automated detection software"**. Sciences Po's announcement was an email to students, so Reuters is an acceptable secondary source here. |
+| C3 | Vanderbilt disables Turnitin AI detector | P | FIX (minor) | 16 Aug 2023 page confirmed: Turnitin's claimed 1% FPR, 75,000 papers in 2022, "around 750" could be mislabeled; reasons were transparency, non-native bias, and privacy. **Drop Northwestern, Michigan State and UT Austin**: no primary notice found (one search hit was the University of *Northwestern* - St Paul, a different school). If more cases are wanted, use ones with their own notices, e.g. Oregon State (13 Sep 2023), DePaul (28 Sep 2023), UBC. Replace "certainty of falsely penalizing" with "could have been incorrectly labeled". |
+| C4 | CSU ChatGPT Edu | P + S | FIX | Cite the CSU press release (calstate.edu) as primary. The $17M figure is from press (Inside Higher Ed); renewal reported at $13M/yr. "Designed to democratize paid-tier access for lower-income students" and "no training on university data" need a quote from CSU/OpenAI. |
+| R1 | Liang et al. 2023, *Patterns* 4(7) | P | **OK, tighten** | Checked against the full text (arXiv v3, the accepted version; Cell and PMC block automated access). Confirmed: 91 TOEFL and 88 US 8th-grade essays; seven detectors (Originality.AI, Quil.org, Sapling, OpenAI, Crossplag, GPTZero, ZeroGPT); average FPR **61.22%**; **19.78%** flagged by all seven; **97.80%** flagged by at least one. **Turnitin was not tested.** Authors call it a pilot study and "strongly caution against the use of GPT detectors in evaluative or educational settings". Cite the *Patterns* DOI, not Stanford HAI. Applying it to Filipino students is an assumption; label it. |
+| R2 | HEPI/Kortext 2025 (Freeman, Policy Note 61) | P | **OK, tighten** | Read via Chrome (the Cloudflare check cleared on its own). All figures confirmed: 1,041 students (Savanta, Dec 2024, about ±3%); 66% to 92% any use; 53% to 88% for assessments; 67% say AI is "essential"; only 36% trained by their institution; put off by being accused of cheating 53%, hallucinations 51%, environmental impact 15%. **Fix:** the divide is in *AI use* by "male students, students on STEM and Health courses and more socioeconomically advantaged students", not specifically *paid-tier* use. UK sample: label as non-PH context. A 2026 edition exists; fine to keep 2025. |
+| S1 | Luccioni, Jernite & Strubell, FAccT '24 | P | OK | Overlaps the sustainability note (Susada): keep one entry in the shared reference list. |
+| S2 | Li, Yang, Islam & Ren, "Making AI Less Thirsty" | P | **FIX** | Published as *Communications of the ACM* 68(7): 54-61 (2025) (dblp). Cite that instead of the arXiv preprint. Overlaps Susada's note. |
+| T1 | EDUCAUSE Top 10 IT Issues | S | **DROP / replace** | The linked page is a generic annual list; it does not carry the self-hosting cost analysis attributed to it. Find a specific source for self-hosted model costs (or reuse one from Susada/Ramos). |
+| E1 | ACM Code of Ethics (2018) | P | OK, tighten | Principle numbers 1.1, 1.2, 1.4, 1.6, 2.5 are right. The Code addresses computing professionals, not "educational administrators": say it applies to the people who choose and run the systems. |
+
+## 2. CHED CMO No. 21, s. 2026: what it actually says
+
+Official PDF (scanned, 10 pp.): <https://cms-cdn.e.gov.ph/CHED/pdf/2026-CMO-21_Framework-on-AI-in-Higher-Education.pdf>.
+Signed **21 July 2026** by Chairperson Shirley C. Agrupis, under **Commission en banc Resolution No. 503-2026 dated 21 July 2026**
+(both confirmed). Announced 22 Sept 2026; effective 15 days after publication (Sec. 31).
+
+| Note's claim | Verdict | What the CMO says |
+|---|---|---|
+| "Expressly rejects nationwide blanket prohibitions" | Overstated | No ban language. Sec. 2: nothing requires AI in every course; use is left to "institutional policy, academic judgment ... and faculty discretion". Principle 7 warns that "overly restrictive rules may hinder progress". |
+| Syllabus-level, task-specific rules | OK | Principle 2: syllabi "should articulate when AI use is appropriate, when it is restricted, and how it must be disclosed". |
+| Detectors not the sole basis for misconduct | OK | Sec. 9(2): detection tools, "where used, shall not be the sole basis". Sec. 18 and 29: no universal detection requirement. |
+| Mandates corroborating evidence "such as drafting histories and oral defenses under strict procedural due process" | **Not in the CMO** | Sec. 9(2) *encourages* "authentic, process-based, oral, reflective" assessment redesign; it does not prescribe evidence for misconduct cases. Sec. 8(3): responses to non-disclosure follow the HEI's own policies "and due process". |
+| Student disclosure required | OK | Sec. 8(1); HEIs design the rules, CHED provides templates. Sec. 11 for theses. |
+| Human oversight and appeal for admissions, evaluation, discipline, grading | Partly | High-risk systems (Art. II def. 6): grading, admissions screening, faculty evaluation, proctoring, scholarship eligibility. Principle 3: high-impact systems need "human oversight in all final decisions", documentation, bias and impact assessment, periodic review. "No AI system should autonomously determine academic outcomes without meaningful human review." **Appeals are not mentioned; discipline is not named.** |
+| Data Privacy Act compliance | OK | Preamble: implementation consistent with RA 10173 and NPC issuances. Principle 3: no confidential material on "unsecure public AI platforms"; "vendor compliance must be institutionalized". |
+| Mandates multi-stakeholder governance / AI ethics committees | **Wrong** | Sec. 14: HEIs are "strongly encouraged" to have an Institutional AI Governance Framework; it is **mandatory only for HEIs that deploy high-risk AI**. Sec. 18 says CHED does **not** require "a uniform one-size-fits-all governance structure" or an "AI regulatory center". **No faculty or student representation is required.** |
+| Targeted AI literacy | Partly | Principle 3: "Faculty and administrators must be trained". Sec. 21: CHED supports faculty training. Students: Principle 2 (learn to question and validate AI), not a mandated training programme. |
+| (not claimed) Equity | Useful | Principle 1: AI adoption must expand opportunity "rather than deepens inequality". Principle 8: "review equity impacts". |
+| (not claimed) Sustainability | **Absent** | The CMO says nothing on energy, water or environment. The sustainability dimension must rest on other sources. |
+| Transition | OK | Sec. 30: 12 months default, extendable to 18-24 months. |
+
+## 3. Unsourced claims in the narrative sections
+
+- Section 4: faculty ratios of "1:40 or 1:50"; "mobile-only users dependent on metered cellular data";
+  "Filipino students predominantly complete coursework in English as an additional language".
+  Each needs a Philippine source (e.g. CHED Higher Education statistics, PSA/DICT ICT household survey)
+  or must be labelled a model assumption.
+- Section 1: "catastrophic loss of credibility", "certainty of falsely penalizing", "exponentially increases
+  grading hours", "catastrophic faculty burnout": tone down to what the sources show.
+- Section 7: "statutory mandates": a CMO is an administrative issuance, not a statute. Say "regulatory".
+
+## 4. What this changes for the model
+
+1. **Policy governance variable:** do not justify it with "CMO 21 requires a committee". The honest framing is
+   better for the simulator: CMO 21 requires a governance framework only when high-risk AI is deployed and leaves
+   its form to the HEI, so *who sits on it* is a real institutional choice. NPC Advisory 2024-04 Sec. 2(B)(2) lists
+   "creation of a dedicated AI ethics board" among expected governance mechanisms, and Sec. 2(B)(2)(a) gives data
+   subjects a right to contest significant automated decisions. Student and faculty representation is supported by
+   the UP Principles and UNESCO, not by CMO 21.
+2. **AI detection options:** CMO 21 permits detectors as *one* input, so the option should read "detector as
+   sole/decisive evidence" (non-compliant) vs "flag for human review" vs "none". The fairness penalty rests on
+   Liang et al. and Vanderbilt; the compliance point rests on Sec. 9(2).
+3. **Administrative use options:** CMO 21's own risk tiers (minimal / moderate / high-impact, Principle 3) and its
+   high-risk list give ready-made, citable options.
+4. **Sustainability:** neither CMO 21 nor most policy sources cover it, so the sustainability indicator depends on
+   S1/S2 and Susada's note. That is a limitation to state on the site.
+5. **Weights:** keep the note's tier rubric (empirical/regulatory = large; documented guidance = medium;
+   assumption = small) as the "how weights were set" explanation, and record each rule's tier in `model.json`.
+
+## 5. Still open (small)
+
+- [ ] C4 CSU: quote CSU's or OpenAI's own wording for the equity aim and the no-training term, or drop those two claims.
+- [ ] P2 UP Principles: confirm the principle count from the BOR PDF; drop the "spirited deliberation" line unless BOR minutes are cited.
+- [ ] G1 UNESCO: page numbers for each claim used.
+- [ ] Section 4 context claims (faculty ratios, mobile-only students, English as an additional language): Philippine sources or "assumption" labels.
+
+Omitted per team rule (dead link, no archive copy): PNA article 1284624.
