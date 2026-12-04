@@ -53,11 +53,12 @@ let model, refs, refIndex, ind, decisions, pinned = null;
 
 // ---------- small renderers ----------
 function effectText(effects) {
-  return effects.map((e, i) => el('span', { class: 'whitespace-nowrap tabular-nums', title: `${ind[e.indicator].name}, Tier ${e.tier}: ${model.meta.tiers[e.tier].label}` },
-    i ? el('span', { class: 'text-ink-3' }, ' · ') : '',
-    el('span', { class: 'text-ink-2' }, `${e.indicator} `),
-    el('span', { class: e.points > 0 ? 'text-gain-ink font-medium' : 'text-loss-ink font-medium' }, signed(e.points)),
-    el('span', { class: 'ml-1 tracking-[1px] text-[11px] text-ink-3' }, tierDots(e.tier))));
+  // A wrapping row: each effect stays on one line, and the row breaks between effects.
+  return el('span', { class: 'inline-flex max-w-full flex-wrap gap-x-3 gap-y-0.5 tabular-nums' },
+    effects.map((e) => el('span', { class: 'whitespace-nowrap', title: `${ind[e.indicator].name}, Tier ${e.tier}: ${model.meta.tiers[e.tier].label}` },
+      el('span', { class: 'text-ink-2' }, `${e.indicator} `),
+      el('span', { class: e.points > 0 ? 'text-gain-ink font-medium' : 'text-loss-ink font-medium' }, signed(e.points)),
+      el('span', { class: 'ml-1 tracking-[1px] text-[11px] text-ink-3' }, tierDots(e.tier)))));
 }
 function sourceLinks(ids) {
   return ids.map((id, i) => [i ? ', ' : '', el('a', { href: `#ref-${id}`, class: 'underline decoration-ink/20 underline-offset-2 transition-colors hover:decoration-ink/60' }, refIndex[id].short)]);
@@ -189,7 +190,7 @@ function render() {
     el('div', {},
       el('p', { class: 'text-[14px] font-medium' }, f.kind === 'interaction' ? `Interaction ${f.interaction}` : model.variables.find((v) => v.id === f.variable).name),
       el('p', { class: 'text-[13px] text-ink-2' }, f.kind === 'interaction' ? f.label.replace(/^I\d+: /, '') : f.label.split(': ').slice(1).join(': ')),
-      el('p', { class: 'mt-1 text-[13px]' }, effectText(f.effects))),
+      el('div', { class: 'mt-1 text-[13px]' }, effectText(f.effects))),
     el('div', {},
       el('p', { class: 'text-[14px] text-ink-2' }, f.justification),
       f.sources.length ? el('p', { class: 'mt-1 text-[12px] text-ink-3' }, 'Sources: ', sourceLinks(f.sources)) : ''))));
