@@ -27,20 +27,262 @@
           </div>
         </div>
 
-        <!-- Group: name and members -->
-        <aside class="rounded-2xl border border-ink/10 bg-sheet p-6 sm:p-8" aria-labelledby="group-heading">
-          <div class="flex items-baseline justify-between border-b border-ink/10 pb-4">
-            <p class="text-[12px] text-ink-3">Group</p>
-            <p id="course" class="text-[12px] text-ink-3">IS 201 Computer Ethics</p>
-          </div>
-          <h2 id="group-heading" class="mt-4 font-serif text-[32px] leading-tight">Ctrl+Alt+Ethics</h2>
-          <ul id="members" class="mt-4 divide-y divide-ink/10 text-[15px]"></ul>
-        </aside>
+        <!-- Editorial illustration: interactive policy balance -->
+        <figure class="mx-auto w-full max-w-[540px]" aria-label="Interactive editorial illustration of a university GenAI policy balance scale">
+          <svg id="policy-scale" class="policy-scale block h-auto w-full select-none" viewBox="0 0 560 388" role="img" aria-labelledby="policy-scale-title policy-scale-desc">
+            <title id="policy-scale-title">University generative AI policy balance scale</title>
+            <desc id="policy-scale-desc">An editorial balance scale resting on stacked academic books in front of a classical university arch. The left pan holds a smartphone, open notebook, and a green leaf with water droplets; the right pan holds an essay page, magnifying glass, maroon flag, and padlocked dossier.</desc>
+
+            <defs>
+              <linearGradient id="scale-pillar-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f7f2e8"/>
+                <stop offset="62%" stop-color="#ebe3d5"/>
+                <stop offset="100%" stop-color="#d7cdbc"/>
+              </linearGradient>
+              <linearGradient id="scale-beam-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d1895f"/>
+                <stop offset="55%" stop-color="#b86a3f"/>
+                <stop offset="100%" stop-color="#94512c"/>
+              </linearGradient>
+              <linearGradient id="scale-pan-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f0e9dd"/>
+                <stop offset="55%" stop-color="#dfd6c7"/>
+                <stop offset="100%" stop-color="#c9beac"/>
+              </linearGradient>
+              <linearGradient id="scale-lens-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#d5e1e4" stop-opacity="0.48"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft paper ground shadow -->
+            <ellipse cx="280" cy="364" rx="116" ry="9" fill="#dfd7c9" opacity="0.7"/>
+
+            <!-- Background classical university arch (low-contrast stone wash) -->
+            <g fill="#f0e4de" stroke="#c7b6ae" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Pediment & entablature -->
+              <polygon points="196,178 280,140 364,178"/>
+              <polygon points="212,175 280,147 348,175" fill="#f6f3ed" stroke="#d4c5be" stroke-width="1"/>
+              <rect x="200" y="178" width="160" height="8" rx="1"/>
+              <rect x="206" y="186" width="148" height="118"/>
+              <!-- Archway cutout showing warm paper behind -->
+              <path d="M 244,304 L 244,234 A 36,36 0 0 1 316,234 L 316,304 Z" fill="#f6f3ed" stroke="#c7b6ae" stroke-width="1.35"/>
+              <path d="M 237,304 L 237,234 A 43,43 0 0 1 323,234 L 323,304" fill="none" stroke="#d5c6be" stroke-width="1.1"/>
+              <!-- Left pilaster -->
+              <rect x="205" y="186" width="24" height="118" fill="#efe3dc"/>
+              <rect x="201" y="186" width="32" height="7" rx="1"/>
+              <rect x="201" y="297" width="32" height="7" rx="1"/>
+              <line x1="213" y1="196" x2="213" y2="294" stroke="#d7c9c2" stroke-width="1"/>
+              <line x1="221" y1="196" x2="221" y2="294" stroke="#d7c9c2" stroke-width="1"/>
+              <!-- Right pilaster -->
+              <rect x="331" y="186" width="24" height="118" fill="#efe3dc"/>
+              <rect x="327" y="186" width="32" height="7" rx="1"/>
+              <rect x="327" y="297" width="32" height="7" rx="1"/>
+              <line x1="339" y1="196" x2="339" y2="294" stroke="#d7c9c2" stroke-width="1"/>
+              <line x1="347" y1="196" x2="347" y2="294" stroke="#d7c9c2" stroke-width="1"/>
+            </g>
+
+            <!-- Stacked academic books (base) -->
+            <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Bottom book (terracotta clay) -->
+              <path d="M 184,335 C 177,341 177,355 184,361 L 296,364 L 368,354 L 368,334 L 296,341 Z" fill="#b86a3f"/>
+              <!-- Bottom book pages -->
+              <path d="M 297,342 L 364,335 L 364,352 L 297,361 Z" fill="#fffdf9"/>
+              <line x1="302" y1="347" x2="361" y2="340" stroke="#a69e92" stroke-width="0.9"/>
+              <line x1="302" y1="352" x2="361" y2="345" stroke="#a69e92" stroke-width="0.9"/>
+              <line x1="302" y1="357" x2="361" y2="350" stroke="#a69e92" stroke-width="0.9"/>
+              <!-- Bottom book spine detail -->
+              <path d="M 184,335 C 191,341 191,355 184,361" fill="none" stroke="#1d2430" stroke-width="1.5"/>
+              <path d="M 196,337 L 196,361" stroke="#7d4323" stroke-width="1.3"/>
+              <path d="M 284,341 L 284,363" stroke="#7d4323" stroke-width="1.3"/>
+              <path d="M 296,341 L 296,364" stroke="#1d2430" stroke-width="1.75"/>
+
+              <!-- Top book (UP maroon) -->
+              <path d="M 196,311 C 189,317 189,330 196,336 L 288,339 L 354,329 L 354,310 L 288,317 Z" fill="#7b1113"/>
+              <!-- Top book upper cover plane -->
+              <polygon points="196,311 268,303 354,310 288,317" fill="#921d1f"/>
+              <!-- Top book pages -->
+              <path d="M 289,318 L 350,312 L 350,327 L 289,336 Z" fill="#fffdf9"/>
+              <line x1="294" y1="323" x2="347" y2="317" stroke="#a69e92" stroke-width="0.9"/>
+              <line x1="294" y1="328" x2="347" y2="322" stroke="#a69e92" stroke-width="0.9"/>
+              <line x1="294" y1="332" x2="347" y2="326" stroke="#a69e92" stroke-width="0.9"/>
+              <!-- Top book spine bands -->
+              <path d="M 207,313 L 207,336" stroke="#530b0c" stroke-width="1.4"/>
+              <path d="M 276,317 L 276,338" stroke="#530b0c" stroke-width="1.4"/>
+              <path d="M 288,317 L 288,339" stroke="#1d2430" stroke-width="1.75"/>
+            </g>
+
+            <!-- Central pedestal & upright column -->
+            <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Stepped pedestal base -->
+              <rect x="234" y="303" width="92" height="7" rx="2.5" fill="url(#scale-pillar-grad)"/>
+              <path d="M 244,303 C 248,295 258,293 263,286 L 267,274 L 293,274 L 297,286 C 302,293 312,295 316,303 Z" fill="url(#scale-pillar-grad)"/>
+              <!-- Lower maroon collar -->
+              <rect x="264" y="269" width="32" height="5.5" rx="2.5" fill="#7b1113"/>
+              <!-- Vertical shaft -->
+              <path d="M 273,130 L 287,130 L 289,269 L 271,269 Z" fill="url(#scale-pillar-grad)"/>
+              <!-- Subtle highlight line on shaft -->
+              <line x1="276.5" y1="136" x2="275.5" y2="264" stroke="#fffdf9" stroke-width="1.2" opacity="0.8"/>
+              <!-- Upper maroon collar & finial spire -->
+              <rect x="268" y="126" width="24" height="5.5" rx="2.5" fill="#7b1113"/>
+              <rect x="270" y="99" width="20" height="4.5" rx="2" fill="#7b1113"/>
+              <path d="M 273,99 L 280,74 L 287,99 Z" fill="url(#scale-pillar-grad)"/>
+            </g>
+
+            <!-- Animated balance beam + counter-rotating hanging pans -->
+            <g class="policy-scale-beam">
+              <!-- Tapered horizontal cross-beam -->
+              <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M 116,113 L 280,109 L 444,113 L 444,119 L 280,123 L 116,119 Z" fill="url(#scale-beam-grad)"/>
+                <!-- Left decorative end-scroll & hook ring -->
+                <path d="M 116,113 C 110,113 107,108 110,104 C 113,101 118,104 117,108" fill="none" stroke="#1d2430" stroke-width="1.75"/>
+                <circle cx="116" cy="119" r="3.6" fill="#f2ece2"/>
+                <!-- Right decorative end-scroll & hook ring -->
+                <path d="M 444,113 C 450,113 453,108 450,104 C 447,101 442,104 443,108" fill="none" stroke="#1d2430" stroke-width="1.75"/>
+                <circle cx="444" cy="119" r="3.6" fill="#f2ece2"/>
+              </g>
+
+              <!-- LEFT PAN: Access, learning & sustainability -->
+              <g class="policy-scale-pan policy-scale-pan-left policy-scale-hit" data-side="left">
+                <!-- Focus ring shown on keyboard focus if ever made focusable; click hit zone -->
+                <rect x="44" y="124" width="144" height="148" rx="16" fill="transparent"/>
+                <!-- Back center suspension cord -->
+                <line x1="116" y1="122" x2="116" y2="235" stroke="#1d2430" stroke-width="1.1" opacity="0.35"/>
+
+                <!-- Objects in left pan -->
+                <g stroke="#1d2430" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Open notebook (center-right) -->
+                  <g transform="translate(124, 212) rotate(3)">
+                    <!-- Moss green outer book cover peeking out -->
+                    <path d="M -32,-22 C -18,-25 -5,-22 0,-17 C 5,-22 18,-25 32,-22 L 35,23 C 20,21 7,24 0,28 C -7,24 -20,21 -35,23 Z" fill="#4d7a55"/>
+                    <!-- Left open page -->
+                    <path d="M -29,-24 C -17,-27 -5,-24 0,-18 L 0,25 C -6,20 -18,18 -31,20 Z" fill="#fffdf9"/>
+                    <!-- Right open page -->
+                    <path d="M 0,-18 C 5,-24 17,-27 29,-24 L 31,20 C 18,18 6,20 0,25 Z" fill="#f7f2e8"/>
+                    <!-- Ruled lines -->
+                    <g stroke="#8e8a82" stroke-width="0.95">
+                      <path d="M -23,-14 C -15,-16 -8,-14 -4,-11" fill="none"/>
+                      <path d="M -24,-7 C -15,-9 -8,-7 -4,-4" fill="none"/>
+                      <path d="M -24,0 C -15,-2 -8,0 -4,3" fill="none"/>
+                      <path d="M -25,7 C -16,5 -8,7 -4,10" fill="none"/>
+                      <path d="M -25,13 C -16,11 -8,13 -4,16" fill="none"/>
+                      <path d="M 4,-11 C 8,-14 15,-16 23,-14" fill="none"/>
+                      <path d="M 4,-4 C 8,-7 15,-9 24,-7" fill="none"/>
+                      <path d="M 4,3 C 8,0 15,-2 24,0" fill="none"/>
+                      <path d="M 4,10 C 8,7 16,5 25,7" fill="none"/>
+                      <path d="M 4,16 C 8,13 16,11 25,13" fill="none"/>
+                    </g>
+                  </g>
+
+                  <!-- Smartphone (left side, slightly leaned) -->
+                  <g transform="translate(80, 215) rotate(-17)">
+                    <rect x="-15" y="-26" width="30" height="52" rx="5.5" fill="#434b59"/>
+                    <rect x="-11.5" y="-20" width="23" height="39" rx="1.8" fill="#f4efe6"/>
+                    <path d="M -7,-16 L 5,-20 L 10,-20 L -11,4 L -11,-8 Z" fill="#fffdf9" stroke="none" opacity="0.65"/>
+                    <line x1="-4" y1="-23" x2="4" y2="-23" stroke="#d5d0c7" stroke-width="1.2"/>
+                    <circle cx="0" cy="22.5" r="1.4" fill="#d5d0c7" stroke="none"/>
+                  </g>
+
+                  <!-- Moss-green leaf + water droplets (front-right) -->
+                  <g transform="translate(148, 224) rotate(-26)">
+                    <path d="M -22,6 C -14,-11 6,-15 24,-5 C 14,12 -5,15 -22,6 Z" fill="#4d7a55"/>
+                    <path d="M -22,6 C -8,1 6,-3 24,-5" fill="none" stroke="#1d2430" stroke-width="1.25"/>
+                    <path d="M -7,1 L -1,-6 M 3,-1 L 9,-7 M -2,2 L 4,7" fill="none" stroke="#2c4932" stroke-width="1"/>
+                  </g>
+                  <!-- Two crisp water droplets -->
+                  <path d="M 167,199 C 167,199 170.5,204.5 170.5,206.8 A 3.5,3.5 0 1 1 163.5,206.8 C 163.5,204.5 167,199 167,199 Z" fill="#cde0e4" stroke="#1d2430" stroke-width="1.3"/>
+                  <path d="M 159,209 C 159,209 161.5,213 161.5,214.6 A 2.5,2.5 0 1 1 156.5,214.6 C 156.5,213 159,209 159,209 Z" fill="#cde0e4" stroke="#1d2430" stroke-width="1.2"/>
+                </g>
+
+                <!-- Front suspension cords -->
+                <line x1="116" y1="122" x2="58" y2="239" stroke="#1d2430" stroke-width="1.45" stroke-linecap="round"/>
+                <line x1="116" y1="122" x2="174" y2="239" stroke="#1d2430" stroke-width="1.45" stroke-linecap="round"/>
+
+                <!-- Left balance pan saucer -->
+                <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round">
+                  <path d="M 55,239 C 60,256 90,261 116,261 C 142,261 172,256 177,239 Z" fill="url(#scale-pan-grad)"/>
+                  <ellipse cx="116" cy="239" rx="61" ry="5.5" fill="#f3ede2"/>
+                  <path d="M 65,244 C 82,253 150,253 167,244" fill="none" stroke="#fffdf9" stroke-width="1" opacity="0.65"/>
+                </g>
+              </g>
+
+              <!-- RIGHT PAN: Detection, privacy & oversight -->
+              <g class="policy-scale-pan policy-scale-pan-right policy-scale-hit" data-side="right">
+                <rect x="372" y="124" width="144" height="148" rx="16" fill="transparent"/>
+                <!-- Back center suspension cord -->
+                <line x1="444" y1="122" x2="444" y2="235" stroke="#1d2430" stroke-width="1.1" opacity="0.35"/>
+
+                <!-- Objects in right pan -->
+                <g stroke="#1d2430" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Lined essay page (left side) -->
+                  <g transform="translate(415, 214) rotate(-9)">
+                    <path d="M -20,-26 L 11,-26 L 20,-17 L 20,26 L -20,26 Z" fill="#fffdf9"/>
+                    <path d="M 11,-26 L 11,-17 L 20,-17" fill="#e9e2d5"/>
+                    <g stroke="#6f6c66" stroke-width="1.1">
+                      <line x1="-13" y1="-15" x2="5" y2="-15"/>
+                      <line x1="-13" y1="-8" x2="13" y2="-8"/>
+                      <line x1="-13" y1="-1" x2="13" y2="-1"/>
+                      <line x1="-13" y1="6" x2="13" y2="6"/>
+                      <line x1="-13" y1="13" x2="10" y2="13"/>
+                      <line x1="-13" y1="19" x2="4" y2="19"/>
+                    </g>
+                  </g>
+
+                  <!-- UP maroon detector pennant flag (upper right) -->
+                  <g transform="translate(454, 189)">
+                    <line x1="0" y1="0" x2="0" y2="30" stroke="#1d2430" stroke-width="1.6"/>
+                    <path d="M 0,1 C 10,-2 20,2 30,0 L 23,7.5 L 30,15 C 20,17 10,12 0,15 Z" fill="#7b1113"/>
+                  </g>
+
+                  <!-- Folded dossier with terracotta padlock (lower right) -->
+                  <g transform="translate(468, 223) rotate(14)">
+                    <rect x="-20" y="-17" width="40" height="33" rx="2.5" fill="#f3ece0"/>
+                    <path d="M -20,-15 L 0,2 L 20,-15" fill="none" stroke="#857e73" stroke-width="1.2"/>
+                    <line x1="-20" y1="16" x2="-6" y2="1" stroke="#b5ada0" stroke-width="1"/>
+                    <line x1="20" y1="16" x2="6" y2="1" stroke="#b5ada0" stroke-width="1"/>
+                    <!-- Padlock -->
+                    <path d="M -5,-2 L -5,-7 A 5,5 0 0 1 5,-7 L 5,-2" fill="none" stroke="#1d2430" stroke-width="1.8"/>
+                    <rect x="-8" y="-2" width="16" height="13" rx="2" fill="#b86a3f"/>
+                    <circle cx="0" cy="3.8" r="1.4" fill="#1d2430" stroke="none"/>
+                    <line x1="0" y1="4.8" x2="0" y2="7.8" stroke="#1d2430" stroke-width="1.4"/>
+                  </g>
+
+                  <!-- Magnifying glass (foreground center) -->
+                  <g transform="translate(441, 199) rotate(24)">
+                    <rect x="-3.5" y="18" width="7" height="27" rx="3" fill="#b86a3f"/>
+                    <rect x="-4.5" y="15" width="9" height="4.5" rx="1" fill="#505866"/>
+                    <circle cx="0" cy="0" r="16.5" fill="#505866"/>
+                    <circle cx="0" cy="0" r="12.8" fill="url(#scale-lens-grad)"/>
+                    <path d="M -7,-6 A 9,9 0 0 1 4,-8" fill="none" stroke="#fffdf9" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Front suspension cords -->
+                <line x1="444" y1="122" x2="386" y2="239" stroke="#1d2430" stroke-width="1.45" stroke-linecap="round"/>
+                <line x1="444" y1="122" x2="502" y2="239" stroke="#1d2430" stroke-width="1.45" stroke-linecap="round"/>
+
+                <!-- Right balance pan saucer -->
+                <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round">
+                  <path d="M 383,239 C 388,256 418,261 444,261 C 470,261 500,256 505,239 Z" fill="url(#scale-pan-grad)"/>
+                  <ellipse cx="444" cy="239" rx="61" ry="5.5" fill="#f3ede2"/>
+                  <path d="M 393,244 C 410,253 478,253 495,244" fill="none" stroke="#fffdf9" stroke-width="1" opacity="0.65"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Central fulcrum hub & maroon pivot pin (sits cleanly in front of the beam) -->
+            <g stroke="#1d2430" stroke-width="1.75" stroke-linejoin="round">
+              <rect x="270" y="103" width="20" height="23" rx="3.5" fill="url(#scale-pillar-grad)"/>
+              <circle cx="280" cy="116" r="5" fill="#7b1113"/>
+              <circle cx="278.5" cy="114.5" r="1.2" fill="#f4e7e4" stroke="none"/>
+            </g>
+          </svg>
+        </figure>
       </div>
     </section>
 
-    <!-- Video -->
-    <section id="video" class="mx-auto max-w-[1440px] px-4 pb-4 sm:px-8" aria-labelledby="video-heading">
+    <!-- Video: hidden until youtubeId is set in data/site.json -->
+    <section id="video" hidden class="mx-auto max-w-[1440px] px-4 pb-4 sm:px-8" aria-labelledby="video-heading">
       <div class="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div>
           <h2 id="video-heading" class="font-serif text-[28px] leading-tight">Watch the presentation</h2>
@@ -93,6 +335,18 @@
         <a href="model.html" class="rounded-2xl border border-ink/10 bg-sheet p-6 transition-colors hover:bg-sheet-2"><p class="text-[12px] text-ink-3">Page 3</p><p class="mt-1 font-serif text-[22px]">How the model works</p><p class="mt-2 text-[14px] text-ink-2">Every rule, its evidence, its weight and its assumption</p></a>
         <a href="references.html" class="rounded-2xl border border-ink/10 bg-sheet p-6 transition-colors hover:bg-sheet-2"><p class="text-[12px] text-ink-3">Page 4</p><p class="mt-1 font-serif text-[22px]">References, AI use and contributions</p><p class="mt-2 text-[14px] text-ink-2">Sources, how we used AI, and who did what</p></a>
       </div>
+
+      <!-- Group: name and members -->
+      <aside class="mt-14 rounded-2xl border border-ink/10 bg-sheet p-6 sm:p-8" aria-labelledby="group-heading">
+        <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
+          <div>
+            <p id="course" class="text-[12px] text-ink-3">IS 201 Computer Ethics</p>
+            <h2 id="group-heading" class="mt-1.5 font-serif text-[28px] leading-tight">Ctrl+Alt+Ethics</h2>
+            <p class="mt-2 text-[13px] text-ink-3">Project team · <a href="references.html" class="underline decoration-ink/30 underline-offset-3 hover:text-ink">Who did what</a></p>
+          </div>
+          <ul id="members" class="grid gap-x-8 divide-y divide-ink/10 text-[15px] sm:grid-cols-2 sm:divide-y-0 sm:gap-y-2.5 lg:grid-cols-3"></ul>
+        </div>
+      </aside>
     </section>
   </main>
 

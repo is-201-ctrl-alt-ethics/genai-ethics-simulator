@@ -60,6 +60,13 @@
           "Writing the automated checks and tests for the model",
           "Drafting the plan and the model design notes for the group to review"
         ]
+      },
+      {
+        "name": "Gemini 4 Neon (Google), through Antigravity",
+        "tasks": [
+          "Suggesting and generating visual concepts for the homepage hero illustration",
+          "Drafting the interactive SVG policy balance illustration, its seesaw animation, and the updated homepage layout"
+        ]
       }
     ],
     "verification": [

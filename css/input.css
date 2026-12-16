@@ -72,4 +72,22 @@
 /* The references entry named by the address bar (js/references-page.js: highlightHash). */
 @layer components {
   .is-target { background-color: var(--color-maroon-tint); }
+
+  /* Interactive editorial balance scale on Home (index.html + js/home.js).
+     --tilt drives the beam rotation around the central pivot; pans counter-rotate
+     around their hook pins so hanging trays stay upright with a subtle pendulum sway. */
+  .policy-scale {
+    --tilt: -6deg;
+    --sway: 0deg;
+  }
+  .policy-scale-beam {
+    transform-origin: 280px 116px;
+    transform: rotate(var(--tilt));
+  }
+  .policy-scale-pan {
+    transform: rotate(calc(var(--tilt) * -1 + var(--sway)));
+  }
+  .policy-scale-pan-left { transform-origin: 116px 116px; }
+  .policy-scale-pan-right { transform-origin: 444px 116px; }
+  .policy-scale-hit { cursor: pointer; }
 }

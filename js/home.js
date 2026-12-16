@@ -14,16 +14,112 @@ const STAKEHOLDERS = [
 
 function buildMembers() {
   const { site } = S;
-  document.getElementById('members').replaceChildren(...site.members.map((m) => el('li', { class: 'flex flex-wrap items-baseline justify-between gap-x-3 py-2.5' },
+  document.getElementById('members').replaceChildren(...site.members.map((m) => el('li', { class: 'flex flex-wrap items-baseline justify-between gap-x-3 py-2 sm:border-b sm:border-ink/10 sm:py-2.5' },
     m.fullName
       ? el('span', {}, m.fullName)
       : el('span', {}, el('span', { class: 'text-ink-3' }, 'First name to add '), m.surname),
     !m.confirmed ? el('span', { class: 'rounded-full border border-ink/15 px-2 py-0.5 text-[11px] text-ink-3' }, 'to confirm') : '')));
 }
 
+function setupPolicyScale() {
+  const svg = document.getElementById('policy-scale');
+  if (!svg) return;
+
+  const pans = [...svg.querySelectorAll('[data-side]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const AMP = 8.5; // gentle seesaw amplitude in degrees
+  const PIN_DEG = 9.5; // tilt angle when hovering or holding a side
+  const PERIOD = 7.4; // seconds per full left-right cycle
+
+  // Start at -6deg (matches initial CSS --tilt) so first frame never jumps.
+  let angle = -6;
+  let velocity = 0;
+  let phase = Math.asin(-6 / AMP);
+  let paused = reduceMotion.matches;
+  let pinned = null; // 'left' | 'right' | null
+  let hovered = null; // 'left' | 'right' | null
+  let rafId = 0;
+  let lastTs = 0;
+
+  const render = (deg, sway) => {
+    svg.style.setProperty('--tilt', `${deg.toFixed(3)}deg`);
+    svg.style.setProperty('--sway', `${sway.toFixed(3)}deg`);
+  };
+
+  const kick = () => {
+    if (!rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const tick = (ts) => {
+    rafId = 0;
+    const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.05) : 0.016;
+    lastTs = ts;
+
+    const activeSide = pinned || hovered;
+    let target = angle;
+    if (activeSide === 'left') target = -PIN_DEG;
+    else if (activeSide === 'right') target = PIN_DEG;
+    else if (!paused) {
+      phase += (dt * Math.PI * 2) / PERIOD;
+      target = Math.sin(phase) * AMP;
+    }
+
+    // Soft mechanical spring toward the target angle; hanging trays lag slightly.
+    const stiffness = activeSide ? 36 : 18;
+    const damping = activeSide ? 8.5 : 7.5;
+    const accel = (target - angle) * stiffness - velocity * damping;
+    velocity += accel * dt;
+    angle += velocity * dt;
+
+    const sway = Math.max(-3.2, Math.min(3.2, -velocity * 0.14));
+    render(angle, sway);
+
+    const moving = !paused && !activeSide;
+    const settling = Math.abs(target - angle) > 0.02 || Math.abs(velocity) > 0.02;
+    if (moving || settling) rafId = requestAnimationFrame(tick);
+    else render(target, 0);
+  };
+
+  const toggleSide = (side) => {
+    pinned = pinned === side ? null : side;
+    if (!pinned && !paused) phase = Math.asin(Math.max(-1, Math.min(1, angle / AMP)));
+    kick();
+  };
+
+  for (const p of pans) {
+    p.addEventListener('click', () => toggleSide(p.dataset.side));
+    p.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      hovered = p.dataset.side;
+      kick();
+    });
+    p.addEventListener('pointerleave', () => {
+      if (!hovered) return;
+      hovered = null;
+      if (!paused) phase = Math.asin(Math.max(-1, Math.min(1, angle / AMP)));
+      kick();
+    });
+  }
+
+  reduceMotion.addEventListener('change', (e) => {
+    if (e.matches) {
+      paused = true;
+      pinned = null;
+    }
+  });
+
+  render(angle, 0);
+  if (!paused) kick();
+}
+
 function buildVideo() {
   const slot = document.getElementById('video-slot');
   const id = S.site.youtubeId;
+  document.getElementById('video').hidden = !id;
   if (id) {
     slot.replaceChildren(el('iframe', {
       class: 'aspect-video w-full', src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`,
@@ -46,6 +142,7 @@ function buildStakeholders() {
 }
 
 (async function main() {
+  setupPolicyScale();
   if (!(await loadData())) return;
   buildMembers();
   buildVideo();
