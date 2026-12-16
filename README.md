@@ -17,7 +17,7 @@ An interactive, rule-based simulator for **Scenario 4: Generative AI in Universi
 contributions. The header, footer and shared helpers come from `js/common.js`. Group, members, the AI-use declaration and the
 model-wide limitations are in `data/site.json`; set `youtubeId` there once the video is uploaded.
 
-## Draft model
+## Model
 
 The simulator runs from one data file: `data/model.json` (variables, indicators, rules, interactions) with
 citations in `data/references.json`. The reasoning behind each value is in

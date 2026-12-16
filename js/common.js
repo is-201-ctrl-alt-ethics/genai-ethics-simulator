@@ -215,8 +215,7 @@ function buildShell() {
       PAGES.map((p) => el('a', { href: p.href, class: NAV_LINK, 'aria-current': p.page === current ? 'page' : null },
         p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label)),
       // Slides under the current page's link; moved with transform only
-      el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left rounded-[1px] bg-maroon opacity-0 transition-[transform,opacity] duration-300 ease-out-soft', 'aria-hidden': 'true' })),
-    el('span', { class: 'hidden text-[12px] text-ink-3 lg:inline' }, 'Draft model, 4 Dec 2026')));
+      el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left rounded-[1px] bg-maroon opacity-0 transition-[transform,opacity] duration-300 ease-out-soft', 'aria-hidden': 'true' }))));
 
   const footer = document.getElementById('site-footer');
   footer.className = 'border-t border-ink/10';

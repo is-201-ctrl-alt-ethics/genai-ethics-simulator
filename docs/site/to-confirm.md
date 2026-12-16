@@ -54,7 +54,7 @@ with. Ethical reasoning is 30% of the grade.
 - [ ] Open the live link in a fresh browser (and on a phone) and click through all four pages and the video
 - [ ] Pushed: nothing has been pushed from this working copy yet (commits are local on `main`)
 - [ ] README "Live site" URL matches the real Pages address
-- [ ] Header label "Draft model, 4 Dec 2026" (`js/common.js`) and `meta.status: "draft"` in `data/model.json` updated to the final version/date
+- [x] Header label "Draft model, 4 Dec 2026" removed (`js/common.js`) and `meta.status` in `data/model.json` set to "final" after the co-members' review
 - [ ] Link submitted to the course site
 
 ## 6. Content still open from the research reviews

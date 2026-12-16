@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "GenAI Ethics Simulator model",
-    "status": "draft",
+    "status": "final",
     "version": "2026-12-04",
-    "note": "All values are hypothetical. Draft for group review; see docs/model/model-design-draft.md.",
+    "note": "All values are hypothetical. See https://github.com/is-201-ctrl-alt-ethics/genai-ethics-simulator/blob/main/docs/model/model-design-draft.md",
     "base": 50,
     "min": 0,
     "max": 100,
