@@ -10,8 +10,10 @@
       "fullName": "Baysac, Bianca Caitlin A.",
       "confirmed": true,
       "contributions": [
+        "Foundational concept and structure for the policy model",
         "Research note on GenAI policy in universities: policies, laws and documented cases",
-        "Source corrections applied on 4 Dec 2026 after each citation was checked against the original"
+        "Source corrections applied on 4 Dec 2026 after each citation was checked against the original",
+        "Review of the resulting model"
       ]
     },
     {
@@ -19,7 +21,9 @@
       "fullName": "Nierras, Kyle Anthony F.",
       "confirmed": true,
       "contributions": [
-        "Review of related literature on AI detection, academic integrity and fairness"
+        "Review of related literature on AI detection, academic integrity and fairness",
+        "Website design critique and review to ensure a clean, authentic layout free of generic AI filler",
+        "Review of the resulting model"
       ]
     },
     {
@@ -28,8 +32,10 @@
       "confirmed": true,
       "contributions": [
         "Research on learning outcomes and senior high school policy",
-        "Model design draft, the data-driven model file, the simulator and the website",
-        "Source verification against primary texts"
+        "Operationalized the model alongside the group's research sources, building the data-driven model file, the simulator and the website",
+        "Source verification against primary texts",
+        "Editing of the video presentation",
+        "Review of the resulting model"
       ]
     },
     {
@@ -37,7 +43,8 @@
       "fullName": "Ramos, Ma Rowena L.",
       "confirmed": true,
       "contributions": [
-        "Review of related literature on student data privacy and vendor terms"
+        "Review of related literature on student data privacy and vendor terms",
+        "Review of the resulting model"
       ]
     },
     {
@@ -45,7 +52,9 @@
       "fullName": "Susada, Romel A.",
       "confirmed": true,
       "contributions": [
-        "Review of related literature on the sustainability of generative AI use"
+        "Review of related literature on the sustainability of generative AI use",
+        "Initial draft script for the video presentation",
+        "Review of the resulting model"
       ]
     }
   ],
@@ -53,8 +62,9 @@
     "status": "Draft declaration, written from the repository's history. Each member confirms or adds their own AI use before submission.",
     "tools": [
       {
-        "name": "Claude (Anthropic), through Claude Code",
+        "name": "Claude (Anthropic), including Claude Opus 5.5 through Claude Code",
         "tasks": [
+          "Used by Nierras, Pastoril, and Susada for research, literature review, and drafting support",
           "Checking each cited source against its original text and flagging claims the source did not support",
           "Drafting and revising the model data file, the site code and the page text",
           "Writing the automated checks and tests for the model",
@@ -62,10 +72,19 @@
         ]
       },
       {
-        "name": "Gemini 4 Neon (Google), through Antigravity",
+        "name": "Gemini (Google), including Gemini 4 Neon through Antigravity",
         "tasks": [
+          "Used by Baysac for research and drafting support on university GenAI policy",
           "Suggesting and generating visual concepts for the homepage hero illustration",
-          "Drafting the interactive SVG policy balance illustration, its seesaw animation, and the updated homepage layout"
+          "Drafting the interactive SVG policy balance illustration, its seesaw animation, and the updated homepage layout",
+          "Building the automated video editing and assembly pipeline in video-studio/ using Remotion, Playwright screen captures, and FFmpeg compositing",
+          "Writing scripts for Whisper transcription with synced .srt subtitles, audio cleanup and -16 LUFS normalization, and callout/spotlight overlays"
+        ]
+      },
+      {
+        "name": "GPT-6 (OpenAI)",
+        "tasks": [
+          "Primarily used by Ramos for literature search and background research on student data privacy and vendor terms"
         ]
       }
     ],
