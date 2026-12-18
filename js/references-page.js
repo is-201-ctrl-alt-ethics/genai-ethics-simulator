@@ -16,13 +16,10 @@ function buildReferences() {
         el('span', { class: 'text-ink-3' }, `${l.label}: `),
         el('a', { href: l.url, rel: 'noopener', class: 'break-all text-maroon underline decoration-maroon/30 underline-offset-2' }, l.url))))) : '',
     el('p', { class: 'mt-0.5 text-[12px] text-ink-3' }, `Backs: ${r.backs}`))));
-  highlightHash();
-  addEventListener('hashchange', highlightHash);
 }
 
-// Mark the entry named by the address bar (#ref-<id>). The browser's own :target rule cannot do this, because the list is
-// built by script after the page loads. Runs once the list exists and on every hash change.
-function highlightHash() {
+// Mark the entry named by the address bar (#ref-<id>) and scroll any section hash into view once the dynamic lists exist.
+function highlightHash(instant = false) {
   for (const old of document.querySelectorAll('[data-target]')) {
     old.classList.remove('is-target');
     old.removeAttribute('data-target');
@@ -30,12 +27,14 @@ function highlightHash() {
   }
   let id = '';
   try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
-  const node = id.startsWith('ref-') ? document.getElementById(id) : null;
-  if (!node) return;
-  node.classList.add('is-target');
-  node.dataset.target = '';
-  node.setAttribute('aria-current', 'location');
-  node.scrollIntoView(); // the browser could not scroll to it before the list existed
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  if (id.startsWith('ref-')) {
+    target.classList.add('is-target');
+    target.dataset.target = '';
+    target.setAttribute('aria-current', 'location');
+  }
+  target.scrollIntoView({ behavior: instant ? 'instant' : 'smooth' });
 }
 
 function buildAiUse() {
@@ -68,4 +67,6 @@ function buildContributions() {
   buildReferences();
   buildAiUse();
   buildContributions();
+  highlightHash(true);
+  addEventListener('hashchange', () => highlightHash(false));
 })();
