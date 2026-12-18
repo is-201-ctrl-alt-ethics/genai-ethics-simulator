@@ -79,7 +79,7 @@
         ]
       },
       {
-        "name": "GPT-6 (OpenAI)",
+        "name": "ChatGPT (OpenAI), including GPT-6",
         "tasks": [
           "Literature search and background research on student data privacy and vendor terms"
         ]
