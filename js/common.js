@@ -39,13 +39,29 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // Loaded data, shared by the page scripts.
 const S = { model: null, refs: null, refIndex: null, ind: null, site: null };
 
+function loadDataBundle() {
+  if (window.__SITE_DATA__) return Promise.resolve(window.__SITE_DATA__);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'data/bundle.js';
+    script.onload = () => (window.__SITE_DATA__ ? resolve(window.__SITE_DATA__) : reject(new Error('data/bundle.js did not initialize')));
+    script.onerror = () => reject(new Error('Could not load data/bundle.js'));
+    document.head.append(script);
+  });
+}
+
 async function loadData(statusEl) {
   try {
-    const urls = ['data/model.json', 'data/references.json', 'data/site.json'];
-    const [model, refData, site] = await Promise.all(urls.map((u) => fetch(u).then((r) => {
-      if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
-      return r.json();
-    })));
+    let model, refData, site;
+    if (location.protocol === 'file:') {
+      ({ model, refData, site } = await loadDataBundle());
+    } else {
+      const urls = ['data/model.json', 'data/references.json', 'data/site.json'];
+      [model, refData, site] = await Promise.all(urls.map((u) => fetch(u).then((r) => {
+        if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
+        return r.json();
+      })));
+    }
     S.model = model;
     S.refs = refData.references;
     S.site = site;

@@ -3,6 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { generateBundle } = require('./build-data');
 
 const root = path.join(__dirname, '..');
 const model = JSON.parse(fs.readFileSync(path.join(root, 'data/model.json'), 'utf8'));
@@ -109,6 +110,12 @@ for (const k of ['leftOut', 'simplifications', 'missingPerspectives', 'hypotheti
 // Several variables per indicator
 for (const [ind, vars] of Object.entries(touched)) {
   if (vars.size < 2) fail(`Indicator ${ind} is moved by ${vars.size} variable(s); needs several`);
+}
+
+// Keep file:// fallback bundle in sync with data/*.json
+const bundlePath = path.join(root, 'data/bundle.js');
+if (!fs.existsSync(bundlePath) || fs.readFileSync(bundlePath, 'utf8').replace(/\r\n/g, '\n') !== generateBundle(root)) {
+  fail('data/bundle.js is out of sync with data/*.json; run "npm run build:data"');
 }
 
 if (errors.length) {

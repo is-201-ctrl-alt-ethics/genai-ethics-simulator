@@ -149,11 +149,24 @@ function buildVideo() {
   if (!id || !dialog || !openBtn || !slot) return;
 
   const encodedId = encodeURIComponent(id);
+  const watchUrl = `https://youtu.be/${encodedId}`;
   const embedSrc = `https://www.youtube-nocookie.com/embed/${encodedId}?autoplay=1&rel=0`;
-  if (externalLink) externalLink.href = `https://youtu.be/${encodedId}`;
+  if (externalLink) externalLink.href = watchUrl;
 
   const unmountPlayer = () => slot.replaceChildren();
   const mountPlayer = () => {
+    if (location.protocol === 'file:') {
+      slot.replaceChildren(el('div', { class: 'flex h-full w-full flex-col items-center justify-center gap-4 bg-[#141922] p-6 text-center text-paper' },
+        el('p', { class: 'max-w-md font-serif text-[22px] leading-snug text-sheet' }, 'YouTube embeds require a web server'),
+        el('p', { class: 'max-w-md text-[14px] text-paper/75' }, 'Because this page was opened directly from disk (file://), YouTube blocks inline playback. Watch the presentation directly on YouTube, or serve the folder locally.'),
+        el('a', {
+          href: watchUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          class: 'inline-flex h-11 items-center gap-2 rounded-[10px] bg-maroon px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#661012]',
+        }, 'Watch on YouTube ↗')));
+      return;
+    }
     slot.replaceChildren(el('iframe', {
       class: 'block h-full w-full border-0',
       src: embedSrc,
