@@ -41,27 +41,25 @@ function presetName(d) {
 // ---------- decisions ----------
 function buildControls() {
   const form = document.getElementById('controls');
-  for (const v of S.model.variables) {
-    form.append(el('fieldset', {},
-      el('legend', { class: 'text-[15px] font-medium' }, v.name),
-      el('p', { class: 'mb-3 text-[13px] text-ink-3' }, v.description),
-      el('div', { class: 'grid gap-1.5' }, v.options.map((o) => el('label', {
-        class: 'opt group grid cursor-pointer grid-cols-[16px_1fr] items-start gap-2.5 rounded-[10px] border border-ink/10 bg-sheet px-3 py-2.5 text-[14px] transition-colors hover:bg-sheet-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-maroon',
-      },
-        el('input', { type: 'radio', name: v.id, value: o.id, class: 'peer sr-only', onchange: () => { decisions[v.id] = o.id; render(); } }),
-        el('span', { class: 'mt-[3px] size-4 rounded-full border-[1.5px] border-ink/25 transition-[border-width,border-color] peer-checked:border-[5px] peer-checked:border-maroon', 'aria-hidden': 'true' }),
-        el('span', {}, o.label))))));
-  }
+  form.replaceChildren(...S.model.variables.map((v) => el('fieldset', {},
+    el('legend', { class: 'text-[15px] font-medium' }, v.name),
+    el('p', { class: 'mb-3 text-[13px] text-ink-3' }, v.description),
+    el('div', { class: 'grid gap-1.5' }, v.options.map((o) => el('label', {
+      class: 'opt group grid cursor-pointer grid-cols-[16px_1fr] items-start gap-2.5 rounded-[10px] border border-ink/10 bg-sheet px-3 py-2.5 text-[14px] transition-colors hover:bg-sheet-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-maroon',
+    },
+      el('input', { type: 'radio', name: v.id, value: o.id, class: 'peer sr-only', onchange: () => { decisions[v.id] = o.id; render(); } }),
+      el('span', { class: 'mt-[3px] size-4 rounded-full border-[1.5px] border-ink/25 transition-[border-width,border-color] peer-checked:border-[5px] peer-checked:border-maroon', 'aria-hidden': 'true' }),
+      el('span', {}, o.label)))))));
 
   const presets = document.getElementById('presets');
-  presets.append(el('span', { class: 'mr-1 text-[13px] text-ink-3' }, 'Start from'));
-  for (const name of Object.keys(PRESETS)) {
-    presets.append(el('button', { type: 'button', 'data-preset': name,
+  presets.replaceChildren(
+    el('span', { class: 'mr-1 text-[13px] text-ink-3' }, 'Start from'),
+    ...Object.keys(PRESETS).map((name) => el('button', { type: 'button', 'data-preset': name,
       class: 'preset inline-flex h-9 items-center rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2 aria-pressed:border-maroon aria-pressed:bg-maroon-tint aria-pressed:text-maroon',
-      onclick: () => applyPreset(name) }, name));
-  }
-  presets.append(el('button', { type: 'button', class: 'inline-flex h-9 items-center rounded-lg px-3 text-[14px] text-ink-2 transition-colors hover:text-ink',
-    onclick: () => { decisions = Engine.defaultDecisions(S.model); render(); } }, 'Reset'));
+      onclick: () => applyPreset(name) }, name)),
+    el('button', { type: 'button', class: 'inline-flex h-9 items-center rounded-lg px-3 text-[14px] text-ink-2 transition-colors hover:text-ink',
+      onclick: () => { decisions = Engine.defaultDecisions(S.model); render(); } }, 'Reset'),
+  );
 
   document.getElementById('pin').addEventListener('click', () => {
     if (pinned) pinned = null;
@@ -217,4 +215,5 @@ function buildTradeoffs() {
   buildEffectKeys();
   buildTradeoffs();
   render();
+  revealLoaded();
 })();

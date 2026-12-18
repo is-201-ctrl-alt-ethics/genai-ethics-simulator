@@ -98,4 +98,5 @@ function buildLimits() {
   buildRules();
   buildInteractions();
   buildLimits();
+  revealLoaded();
 })();

@@ -12,6 +12,7 @@
 </head>
 <body data-page="simulator">
   <header id="site-header"></header>
+  <p id="loading-status" class="sr-only" role="status"></p>
 
   <main id="top">
     <!-- Simulator console -->
@@ -22,7 +23,13 @@
             <h1 class="font-serif text-[32px] leading-tight">Simulator</h1>
             <p class="mt-1 text-[14px] text-ink-2">Choose a policy<span class="hidden lg:inline"> on the left</span>. Scores start at 50; the bars show how far each one moves</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2" id="presets" aria-label="Start from a sample policy"></div>
+          <div class="skeleton flex flex-wrap items-center gap-2" id="presets" aria-label="Start from a sample policy" aria-busy="true" inert aria-hidden="true">
+            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Cautious ban</button>
+            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Open adoption</button>
+            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Guided integration</button>
+            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Middle path</button>
+            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Reset</button>
+          </div>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
@@ -32,7 +39,12 @@
               <p class="font-medium">Decisions</p>
               <button type="button" id="close-sheet" class="inline-flex h-9 items-center rounded-lg border border-ink/15 px-3 text-[14px]">Done</button>
             </div>
-            <form id="controls" class="space-y-6"></form>
+            <form id="controls" class="skeleton space-y-6" aria-busy="true" inert aria-hidden="true">
+              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+            </form>
           </div>
 
           <div class="min-w-0 space-y-6">
@@ -50,7 +62,16 @@
                   </button>
                 </div>
               </div>
-              <div id="dashboard" class="mt-2" aria-live="polite"></div>
+              <div id="dashboard" class="skeleton mt-2" aria-live="polite" aria-busy="true" inert aria-hidden="true">
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 border-b border-ink/10 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+                <div class="grid items-center gap-3 py-3 sm:grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px]"><div><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[12px]" data-lines="short"></p></div><div class="skel-block h-3 rounded-full"></div><p class="text-[16px]" data-lines="short"></p></div>
+              </div>
               <div class="mt-3 hidden grid-cols-[minmax(120px,220px)_minmax(0,1fr)_96px] gap-4 text-[12px] text-ink-3 tabular-nums sm:grid" aria-hidden="true">
                 <span></span>
                 <div class="relative h-4"><span class="absolute left-0">0</span><span class="absolute left-1/2 -translate-x-1/2">50</span><span class="absolute right-0">100</span></div>
@@ -69,8 +90,12 @@
                 <h2 class="font-serif text-[24px] leading-tight">Who gains, who loses</h2>
                 <p class="mt-0.5 text-[13px] text-ink-3">Updates with every decision. Each line follows from the rule for that option</p>
               </div>
-              <p id="tradeoff-line" class="border-b border-ink/10 py-4 text-[15px]" aria-live="polite"></p>
-              <ul id="explain" class="divide-y divide-ink/10"></ul>
+              <p id="tradeoff-line" class="skeleton border-b border-ink/10 py-4 text-[15px]" aria-live="polite" aria-busy="true" inert aria-hidden="true"><span class="skel-block block h-4 w-3/4 rounded"></span></p>
+              <ul id="explain" class="skeleton divide-y divide-ink/10" aria-busy="true" inert aria-hidden="true">
+                <li class="py-3"><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[14px]" data-lines="2"></p></li>
+                <li class="py-3"><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[14px]" data-lines="2"></p></li>
+                <li class="py-3"><p class="text-[14px]" data-lines="1"></p><p class="mt-1 text-[14px]" data-lines="2"></p></li>
+              </ul>
               <div id="explain-inter" class="hidden border-t border-ink/10 pt-4">
                 <h3 class="text-[14px] font-medium">Where decisions combine</h3>
                 <ul id="explain-inter-list" class="mt-2 space-y-2 text-[14px] text-ink-2"></ul>
@@ -84,7 +109,12 @@
                 <p id="fired-count" class="text-[12px] text-ink-3 tabular-nums"></p>
               </div>
               <div data-effect-key class="border-b border-ink/10 py-3"></div>
-              <ol id="fired" class="divide-y divide-ink/10"></ol>
+              <ol id="fired" class="skeleton divide-y divide-ink/10" aria-busy="true" inert aria-hidden="true">
+                <li class="grid gap-3 py-3 sm:grid-cols-[200px_1fr]"><p class="text-[14px]" data-lines="1"></p><p class="text-[14px]" data-lines="2"></p></li>
+                <li class="grid gap-3 py-3 sm:grid-cols-[200px_1fr]"><p class="text-[14px]" data-lines="1"></p><p class="text-[14px]" data-lines="2"></p></li>
+                <li class="grid gap-3 py-3 sm:grid-cols-[200px_1fr]"><p class="text-[14px]" data-lines="1"></p><p class="text-[14px]" data-lines="2"></p></li>
+                <li class="grid gap-3 py-3 sm:grid-cols-[200px_1fr]"><p class="text-[14px]" data-lines="1"></p><p class="text-[14px]" data-lines="2"></p></li>
+              </ol>
               <p class="mt-4 text-[13px] text-ink-3">Every rule, with its weight and assumption, is on the <a href="model.html" class="underline decoration-ink/20 underline-offset-2 hover:decoration-ink/60">How the model works</a> page. All values are hypothetical</p>
             </div>
           </div>
@@ -100,7 +130,12 @@
         <h2 class="font-serif text-[32px] leading-tight">Four tensions to try</h2>
         <p class="mt-2 text-[15px] text-ink-2">Each opens a sample policy above so you can see it happen. The analysis names who bears the cost and which ethical lens fits</p>
       </div>
-      <div id="tradeoff-list" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+      <div id="tradeoff-list" class="skeleton mt-8 grid gap-5 md:grid-cols-2" aria-busy="true" inert aria-hidden="true">
+        <article class="rounded-2xl border border-ink/10 bg-sheet p-6"><p class="text-[12px]" data-lines="short"></p><h3 class="mt-2 font-serif text-[24px]"></h3><p class="mt-3 text-[15px]" data-lines="3"></p></article>
+        <article class="rounded-2xl border border-ink/10 bg-sheet p-6"><p class="text-[12px]" data-lines="short"></p><h3 class="mt-2 font-serif text-[24px]"></h3><p class="mt-3 text-[15px]" data-lines="3"></p></article>
+        <article class="rounded-2xl border border-ink/10 bg-sheet p-6"><p class="text-[12px]" data-lines="short"></p><h3 class="mt-2 font-serif text-[24px]"></h3><p class="mt-3 text-[15px]" data-lines="3"></p></article>
+        <article class="rounded-2xl border border-ink/10 bg-sheet p-6"><p class="text-[12px]" data-lines="short"></p><h3 class="mt-2 font-serif text-[24px]"></h3><p class="mt-3 text-[15px]" data-lines="3"></p></article>
+      </div>
     </section>
   </main>
 

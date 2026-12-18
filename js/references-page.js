@@ -67,6 +67,7 @@ function buildContributions() {
   buildReferences();
   buildAiUse();
   buildContributions();
+  revealLoaded();
   highlightHash(true);
   addEventListener('hashchange', () => highlightHash(false));
 })();

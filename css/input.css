@@ -162,4 +162,187 @@
       backdrop-filter: blur(0px);
     }
   }
+
+  /* Skeleton loading placeholders (js/common.js: loadData, revealLoaded).
+     One aria-busy="true" hook styles real semantic elements in place using surface-derived
+     oklab tones, shape() text bars with solid-bar fallback, and a synchronized shimmer. */
+  .skeleton[aria-busy="true"] {
+    --skeleton-tone: color-mix(in oklab, var(--color-sheet) 88%, var(--color-ink));
+    --skeleton-highlight: color-mix(in oklab, var(--color-sheet) 96%, var(--color-ink));
+  }
+
+  .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+    --bar-height: 1.25cap;
+    --bar-radius: calc(var(--bar-height) / 4);
+    --bar-gap: calc(1lh - var(--bar-height));
+    --y0: calc(var(--bar-gap) / 2);
+    --y1: calc(1lh + var(--bar-gap) / 2);
+    --y2: calc(2lh + var(--bar-gap) / 2);
+    display: block;
+    min-block-size: calc(var(--lines, 1) * 1lh);
+    line-clamp: var(--lines, 1);
+    overflow: hidden;
+    user-select: none;
+    color: transparent;
+    text-decoration: none;
+    background-color: var(--skeleton-tone);
+    clip-path: var(--bars);
+  }
+  .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th) a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Explicit shape() subpaths (avoiding CSS @function so Chrome, Edge, Firefox, and Safari all render bars). */
+  .skeleton[aria-busy="true"] :is(h2, h3, legend, th),
+  .skeleton[aria-busy="true"] p[data-lines="1"] {
+    --lines: 1;
+    --bars: shape(
+      from var(--bar-radius) var(--y0),
+      hline to calc(62% - var(--bar-radius)),
+      arc to 62% calc(var(--y0) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(62% - var(--bar-radius)) calc(var(--y0) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y0) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y0) of var(--bar-radius) var(--bar-radius) cw,
+      close
+    );
+  }
+
+  .skeleton[aria-busy="true"] p[data-lines="short"],
+  .skeleton[aria-busy="true"] a:where(:not(:is(p, li, h1, h2, h3) a)) {
+    --lines: 1;
+    --bars: shape(
+      from var(--bar-radius) var(--y0),
+      hline to calc(38% - var(--bar-radius)),
+      arc to 38% calc(var(--y0) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(38% - var(--bar-radius)) calc(var(--y0) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y0) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y0) of var(--bar-radius) var(--bar-radius) cw,
+      close
+    );
+  }
+
+  .skeleton[aria-busy="true"] p:not([data-lines]),
+  .skeleton[aria-busy="true"] p[data-lines="2"] {
+    --lines: 2;
+    --bars: shape(
+      from var(--bar-radius) var(--y0),
+      hline to calc(96% - var(--bar-radius)),
+      arc to 96% calc(var(--y0) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(96% - var(--bar-radius)) calc(var(--y0) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y0) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y0) of var(--bar-radius) var(--bar-radius) cw,
+      close,
+      move to var(--bar-radius) var(--y1),
+      hline to calc(72% - var(--bar-radius)),
+      arc to 72% calc(var(--y1) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y1) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(72% - var(--bar-radius)) calc(var(--y1) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y1) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y1) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y1) of var(--bar-radius) var(--bar-radius) cw,
+      close
+    );
+  }
+
+  .skeleton[aria-busy="true"] p[data-lines="3"] {
+    --lines: 3;
+    --bars: shape(
+      from var(--bar-radius) var(--y0),
+      hline to calc(100% - var(--bar-radius)),
+      arc to 100% calc(var(--y0) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(100% - var(--bar-radius)) calc(var(--y0) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y0) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y0) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y0) of var(--bar-radius) var(--bar-radius) cw,
+      close,
+      move to var(--bar-radius) var(--y1),
+      hline to calc(92% - var(--bar-radius)),
+      arc to 92% calc(var(--y1) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y1) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(92% - var(--bar-radius)) calc(var(--y1) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y1) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y1) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y1) of var(--bar-radius) var(--bar-radius) cw,
+      close,
+      move to var(--bar-radius) var(--y2),
+      hline to calc(66% - var(--bar-radius)),
+      arc to 66% calc(var(--y2) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y2) + var(--bar-height) - var(--bar-radius)),
+      arc to calc(66% - var(--bar-radius)) calc(var(--y2) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+      hline to var(--bar-radius),
+      arc to 0 calc(var(--y2) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+      vline to calc(var(--y2) + var(--bar-radius)),
+      arc to var(--bar-radius) var(--y2) of var(--bar-radius) var(--bar-radius) cw,
+      close
+    );
+  }
+
+  /* Controls, option boxes, and bar tracks keep their natural geometry and take the skeleton fill. */
+  .skeleton[aria-busy="true"] :is(button, input, .skel-block) {
+    color: transparent;
+    border-color: transparent;
+    caret-color: transparent;
+    background-image: none;
+    user-select: none;
+    background-color: var(--skeleton-tone);
+  }
+  .skeleton[aria-busy="true"] button > * {
+    visibility: hidden;
+  }
+
+  @supports not (clip-path: shape(from 0 0, close)) {
+    .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+      border-radius: var(--bar-radius);
+    }
+  }
+  @supports not (line-clamp: 1) {
+    .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+      max-block-size: calc(var(--lines, 1) * 1lh);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes skel-shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+    .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th, button, input, .skel-block, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+      background-image: linear-gradient(110deg, transparent 25%, var(--skeleton-highlight) 50%, transparent 75%);
+      background-size: 200% 100%;
+      background-attachment: fixed;
+      animation: skel-shimmer 1.8s linear infinite;
+    }
+
+    @keyframes skel-reveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+    .skeleton-revealed {
+      animation: skel-reveal 280ms var(--ease-out-soft) both;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .skeleton[aria-busy="true"] {
+      --skeleton-tone: GrayText;
+      --skeleton-highlight: GrayText;
+    }
+    .skeleton[aria-busy="true"] :is(p, h2, h3, legend, th, a, button, input, .skel-block) {
+      forced-color-adjust: none;
+    }
+  }
 }

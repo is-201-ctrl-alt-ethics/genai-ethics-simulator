@@ -39,6 +39,34 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // Loaded data, shared by the page scripts.
 const S = { model: null, refs: null, refIndex: null, ind: null, site: null };
 
+let loadingTimer = 0;
+let lastLoadingMessage = '';
+
+function startLoadingStatus(message = 'Loading page data…') {
+  const status = document.getElementById('loading-status');
+  if (!status) return;
+  clearTimeout(loadingTimer);
+  // Delay announcement slightly so instant loads don't interrupt screen readers.
+  loadingTimer = setTimeout(() => {
+    let text = message;
+    if (text === lastLoadingMessage) text += '\u00A0';
+    lastLoadingMessage = text;
+    status.textContent = text;
+  }, 120);
+}
+
+function revealLoaded() {
+  clearTimeout(loadingTimer);
+  const status = document.getElementById('loading-status');
+  if (status) status.textContent = '';
+  for (const node of document.querySelectorAll('.skeleton[aria-busy="true"]')) {
+    node.removeAttribute('aria-busy');
+    node.removeAttribute('inert');
+    node.removeAttribute('aria-hidden');
+    node.classList.add('skeleton-revealed');
+  }
+}
+
 function loadDataBundle() {
   if (window.__SITE_DATA__) return Promise.resolve(window.__SITE_DATA__);
   return new Promise((resolve, reject) => {
@@ -51,6 +79,7 @@ function loadDataBundle() {
 }
 
 async function loadData(statusEl) {
+  startLoadingStatus();
   try {
     let model, refData, site;
     if (location.protocol === 'file:') {
@@ -69,6 +98,7 @@ async function loadData(statusEl) {
     S.ind = Object.fromEntries(model.indicators.map((i) => [i.id, i]));
     return true;
   } catch (err) {
+    revealLoaded();
     (statusEl || document.querySelector('main')).prepend(el('p', { class: 'mx-auto max-w-[1440px] px-4 py-6 text-[14px] text-loss-ink sm:px-8' },
       `Could not load the data (${err.message}). Open the page through a server, for example "python -m http.server", not as a file.`));
     return false;
