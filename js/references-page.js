@@ -47,9 +47,6 @@ function buildAiUse() {
       el('span', { class: 'mt-[9px] size-1 rounded-full bg-ink-3', 'aria-hidden': 'true' }), el('span', {}, x)))))));
   document.getElementById('ai-verify').replaceChildren(...ai.verification.map((x) => el('li', { class: 'grid grid-cols-[10px_1fr] gap-2' },
     el('span', { class: 'mt-[9px] size-1 rounded-full bg-ink-3', 'aria-hidden': 'true' }), el('span', {}, x))));
-  const confirmEl = document.getElementById('ai-confirm');
-  confirmEl.hidden = !ai.toConfirm;
-  confirmEl.textContent = ai.toConfirm ? `To confirm: ${ai.toConfirm}` : '';
 }
 
 function buildContributions() {
