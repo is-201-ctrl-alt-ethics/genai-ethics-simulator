@@ -90,4 +90,76 @@
   .policy-scale-pan-left { transform-origin: 116px 116px; }
   .policy-scale-pan-right { transform-origin: 444px 116px; }
   .policy-scale-hit { cursor: pointer; }
+
+  /* Centered presentation video modal (index.html + js/home.js).
+     Uses native <dialog> top-layer rendering, CSS scroll containment, and
+     @starting-style + allow-discrete transitions. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .video-modal {
+    margin: auto;
+    padding: 0;
+    width: min(92vw, 1240px, calc((88dvh - 56px) * 16 / 9));
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgb(255 253 249 / 0.14);
+    background: #141922;
+    color: var(--color-paper);
+    box-shadow: 0 28px 80px rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease-out-soft);
+    transition-behavior: allow-discrete;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .video-modal {
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+  .video-modal[open]:where(:not([data-closing])) {
+    opacity: 1;
+  }
+  @starting-style {
+    .video-modal[open]:where(:not([data-closing])) {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .video-modal[open]:where(:not([data-closing])) {
+      transform: none;
+    }
+    @starting-style {
+      .video-modal[open]:where(:not([data-closing])) {
+        transform: scale(0.96) translateY(8px);
+      }
+    }
+  }
+
+  .video-modal::backdrop {
+    background-color: rgb(20 25 34 / 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease-out-soft);
+    transition-behavior: allow-discrete;
+  }
+  .video-modal[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(20 25 34 / 0.78);
+    backdrop-filter: blur(6px);
+  }
+  @starting-style {
+    .video-modal[open]:where(:not([data-closing]))::backdrop {
+      background-color: rgb(20 25 34 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
 }

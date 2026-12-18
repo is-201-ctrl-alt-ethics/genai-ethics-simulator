@@ -116,21 +116,102 @@ function setupPolicyScale() {
   if (!paused) kick();
 }
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
 function buildVideo() {
+  const section = document.getElementById('video');
+  const dialog = document.getElementById('video-dialog');
+  const openBtn = document.getElementById('video-open');
+  const closeBtn = document.getElementById('video-close');
+  const externalLink = document.getElementById('video-external');
   const slot = document.getElementById('video-slot');
   const id = S.site.youtubeId;
-  document.getElementById('video').hidden = !id;
-  if (id) {
+
+  section.hidden = !id;
+  if (!id || !dialog || !openBtn || !slot) return;
+
+  const encodedId = encodeURIComponent(id);
+  const embedSrc = `https://www.youtube-nocookie.com/embed/${encodedId}?autoplay=1&rel=0`;
+  if (externalLink) externalLink.href = `https://youtu.be/${encodedId}`;
+
+  const unmountPlayer = () => slot.replaceChildren();
+  const mountPlayer = () => {
     slot.replaceChildren(el('iframe', {
-      class: 'aspect-video w-full', src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`,
-      title: 'Ctrl+Alt+Ethics: GenAI Ethics Simulator presentation and demo', loading: 'lazy',
-      allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share', allowfullscreen: true,
+      class: 'block h-full w-full border-0',
+      src: embedSrc,
+      title: 'Ctrl+Alt+Ethics: GenAI Ethics Simulator presentation and demo',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      allowfullscreen: true,
       referrerpolicy: 'strict-origin-when-cross-origin',
     }));
-  } else {
-    slot.replaceChildren(el('div', { class: 'flex aspect-video flex-col items-center justify-center gap-2 p-6 text-center' },
-      el('p', { class: 'font-serif text-[22px]' }, 'Video coming soon'),
-      el('p', { class: 'max-w-md text-[14px] text-ink-3' }, S.site.videoNote)));
+  };
+
+  async function closeVideo() {
+    if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+    unmountPlayer();
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 600)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
+  }
+
+  openBtn.addEventListener('click', () => {
+    dialog.removeAttribute('data-closing');
+    mountPlayer();
+    dialog.showModal();
+  });
+
+  closeBtn?.addEventListener('click', () => closeVideo());
+
+  dialog.addEventListener('cancel', (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      closeVideo();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    dialog.removeAttribute('data-closing');
+    dialog.returnValue = '';
+    unmountPlayer();
+  });
+
+  // Fallback light-dismiss for browsers without native <dialog closedby="any"> (e.g., Safari).
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) closeVideo(); });
   }
 }
 

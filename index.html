@@ -281,15 +281,25 @@
       </div>
     </section>
 
-    <!-- Video: hidden until youtubeId is set in data/site.json -->
-    <section id="video" hidden class="mx-auto max-w-[1440px] px-4 pb-4 sm:px-8" aria-labelledby="video-heading">
-      <div class="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <div>
-          <h2 id="video-heading" class="font-serif text-[28px] leading-tight">Watch the presentation</h2>
-          <p class="mt-2 text-[14px] text-ink-2">The scenario and why it matters, a walkthrough of the model, a demo of contrasting decisions, then what the model shows and what it cannot capture. Every member speaks.</p>
-          <p class="mt-3 text-[13px] text-ink-3">10 to 12 minutes</p>
+    <!-- Video: compact strip that opens the centered presentation lightbox; hidden until youtubeId is set in data/site.json -->
+    <section id="video" hidden class="mx-auto max-w-[1440px] px-4 pt-2 sm:px-8" aria-labelledby="video-heading">
+      <div class="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-sheet px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="flex items-start gap-3.5 sm:items-center">
+          <span class="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-maroon-tint text-maroon sm:mt-0" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8a.6.6 0 0 1 .9-.52l7 4.2a.6.6 0 0 1 0 1.04l-7 4.2a.6.6 0 0 1-.9-.52V1.8Z"/></svg>
+          </span>
+          <div>
+            <h2 id="video-heading" class="font-serif text-[20px] leading-snug text-ink">
+              Watch the presentation
+              <span class="ml-1 font-sans text-[13px] font-normal text-ink-3">· 12 min</span>
+            </h2>
+            <p class="mt-0.5 text-[13.5px] text-ink-2">Scenario overview, model walkthrough, live simulator demo, and limitations — every member speaks.</p>
+          </div>
         </div>
-        <div id="video-slot" class="overflow-hidden rounded-2xl border border-ink/10 bg-sheet"></div>
+        <button id="video-open" type="button" class="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-ink/15 bg-paper px-4 text-[14px] font-medium text-ink transition-colors hover:bg-sheet-2">
+          <svg class="text-maroon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.8a.6.6 0 0 1 .9-.52l7 4.2a.6.6 0 0 1 0 1.04l-7 4.2a.6.6 0 0 1-.9-.52V1.8Z"/></svg>
+          <span>Play video</span>
+        </button>
       </div>
     </section>
 
@@ -351,6 +361,24 @@
   </main>
 
   <footer id="site-footer"></footer>
+
+  <!-- Centered presentation lightbox: mounts youtube-nocookie iframe only while open -->
+  <dialog id="video-dialog" class="video-modal" closedby="any" aria-labelledby="video-modal-title">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1b212c] px-4 py-3 text-sheet">
+      <div class="flex min-w-0 items-baseline gap-2.5">
+        <h1 id="video-modal-title" class="truncate font-serif text-[17px] leading-tight text-sheet">GenAI Ethics Simulator · Presentation</h1>
+        <span class="hidden shrink-0 text-[12px] text-paper/55 sm:inline">Ctrl+Alt+Ethics · 12 min</span>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <a id="video-external" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-md px-2 py-1 text-[12.5px] text-paper/75 transition-colors hover:bg-white/10 hover:text-sheet sm:inline-flex">Open on YouTube ↗</a>
+        <button id="video-close" type="button" autofocus aria-label="Close presentation video" class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 text-[13px] font-medium text-sheet transition-colors hover:bg-white/20">
+          <span>Close</span>
+          <span class="hidden text-[11px] font-normal text-paper/60 sm:inline" aria-hidden="true">Esc</span>
+        </button>
+      </div>
+    </div>
+    <div id="video-slot" class="aspect-video w-full bg-black"></div>
+  </dialog>
 
   <script src="js/common.js"></script>
   <script src="js/home.js"></script>
