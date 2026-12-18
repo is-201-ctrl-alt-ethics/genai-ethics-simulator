@@ -269,7 +269,7 @@ function buildShell() {
   footer.className = 'border-t border-ink/10';
   footer.replaceChildren(el('div', { class: 'mx-auto flex max-w-[1440px] flex-wrap justify-between gap-2 px-4 py-6 pb-24 text-[13px] text-ink-3 sm:px-8 lg:pb-6' },
     el('span', {},
-      'Ctrl+Alt+Ethics · IS 201 Computer Ethics · 2026 · ',
+      'Ctrl+Alt+Ethics · IS 201, UP Open University · 2026 · ',
       el('a', {
         href: REPO_URL,
         target: '_blank',

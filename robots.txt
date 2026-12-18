@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://is-201-ctrl-alt-ethics.github.io/genai-ethics-simulator/sitemap.xml
