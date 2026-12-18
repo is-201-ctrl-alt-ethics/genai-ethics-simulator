@@ -2,6 +2,8 @@
 // Styling is Tailwind (css/input.css -> css/site.css); keep class names as full strings so the Tailwind CLI finds them.
 'use strict';
 
+const REPO_URL = 'https://github.com/is-201-ctrl-alt-ethics/genai-ethics-simulator';
+
 const PAGES = [
   { href: 'index.html', label: 'Home', page: 'home' },
   { href: 'simulator.html', label: 'Simulator', page: 'simulator' },
@@ -266,7 +268,14 @@ function buildShell() {
   const footer = document.getElementById('site-footer');
   footer.className = 'border-t border-ink/10';
   footer.replaceChildren(el('div', { class: 'mx-auto flex max-w-[1440px] flex-wrap justify-between gap-2 px-4 py-6 pb-24 text-[13px] text-ink-3 sm:px-8 lg:pb-6' },
-    el('span', {}, 'Ctrl+Alt+Ethics · IS 201 Computer Ethics · 2026'),
+    el('span', {},
+      'Ctrl+Alt+Ethics · IS 201 Computer Ethics · 2026 · ',
+      el('a', {
+        href: REPO_URL,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        class: 'underline decoration-ink/25 underline-offset-3 transition-colors hover:text-ink',
+      }, 'GitHub ↗')),
     el('span', {}, 'Hypothetical model for teaching. Not a prediction of real outcomes')));
 
   setupNavIndicator();

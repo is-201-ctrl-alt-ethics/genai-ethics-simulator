@@ -59,7 +59,17 @@ function buildContributions() {
         ''),
       el('td', { class: 'border-b border-ink/10 px-4 py-3 align-top text-ink-2' },
         el('ul', { class: 'space-y-1' }, m.contributions.map((c) => el('li', {}, c))))))));
-  document.getElementById('build-note').textContent = S.site.buildNote;
+  const repoUrl = S.site.repoUrl || REPO_URL;
+  document.getElementById('build-note').replaceChildren(
+    S.site.buildNote,
+    ' ',
+    el('a', {
+      href: repoUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      class: 'whitespace-nowrap text-maroon underline decoration-maroon/30 underline-offset-2 transition-colors hover:decoration-maroon',
+    }, 'View source on GitHub ↗'),
+  );
 }
 
 (async function main() {
