@@ -36,6 +36,24 @@
   }
 }
 
+/* Cross-document view transitions for smooth, flash-free navigation between the 4 HTML pages. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  #site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(site-header) {
+    z-index: 50;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: var(--ease-out-soft);
+  }
+}
+
 /* Tooltips (js/common.js: tipped, setupTips). Text with a hint gets a faded dotted underline; one shared bubble shows it. */
 @layer components {
   .tip {

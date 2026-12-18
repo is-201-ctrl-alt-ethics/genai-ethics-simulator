@@ -282,10 +282,10 @@ function setupNavIndicator() {
     bar.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
     bar.style.opacity = '1';
   };
-  let from = -1;
-  try { from = Number(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', String(idx)); } catch (_) { /* storage blocked: no slide */ }
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = () => {
+  const run = () => {
+    let from = -1;
+    try { from = Number(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', String(idx)); } catch (_) { /* storage blocked: no slide */ }
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const first = from >= 0 && from !== idx && !reduce ? links[from] : links[idx];
     bar.style.transition = 'none';
     place(first);
@@ -293,12 +293,40 @@ function setupNavIndicator() {
     bar.style.transition = '';
     if (first !== links[idx]) requestAnimationFrame(() => place(links[idx]));
   };
-  start();
+  // Defer sessionStorage + slide animation until a prerendered page is actually activated.
+  if (document.prerendering) {
+    bar.style.transition = 'none';
+    place(links[idx]);
+    document.addEventListener('prerenderingchange', run, { once: true });
+  } else {
+    run();
+  }
   // Fonts change link widths once loaded; re-measure without animating.
   const resettle = () => { bar.style.transition = 'none'; place(links[idx]); void bar.offsetWidth; bar.style.transition = ''; };
   if (document.fonts) document.fonts.ready.then(resettle);
   window.addEventListener('resize', resettle);
 }
 
+// Prefetch eagerly and prerender on hover/pointerdown for near-instant navigation between the 4 static HTML pages.
+function setupSpeculationRules() {
+  if (location.protocol === 'file:') return;
+  if (!HTMLScriptElement.supports?.('speculationrules')) return;
+  const pageMatch = {
+    and: [
+      { href_matches: '/*' },
+      { selector_matches: 'a[href$=".html"], a[href*=".html#"]' },
+    ],
+  };
+  const rules = {
+    prefetch: [{ tag: 'site-prefetch', where: pageMatch, eagerness: 'eager' }],
+    prerender: [{ tag: 'site-prerender', where: pageMatch, eagerness: 'moderate' }],
+  };
+  const script = document.createElement('script');
+  script.type = 'speculationrules';
+  script.textContent = JSON.stringify(rules);
+  document.head.append(script);
+}
+
 document.addEventListener('DOMContentLoaded', buildShell);
 document.addEventListener('DOMContentLoaded', setupTips);
+document.addEventListener('DOMContentLoaded', setupSpeculationRules);
