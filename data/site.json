@@ -12,7 +12,6 @@
       "contributions": [
         "Foundational concept and structure for the policy model",
         "Research note on GenAI policy in universities: policies, laws and documented cases",
-        "Source corrections applied on 4 Dec 2026 after each citation was checked against the original",
         "Review of the resulting model"
       ]
     },
@@ -44,6 +43,7 @@
       "confirmed": true,
       "contributions": [
         "Review of related literature on student data privacy and vendor terms",
+        "Mapping of Philippine data privacy rules (RA 10173, NPC Advisory 2024-04) and the EU AI Act to the model's data governance options",
         "Review of the resulting model"
       ]
     },
@@ -59,32 +59,29 @@
     }
   ],
   "aiUse": {
-    "status": "Draft declaration, written from the repository's history. Each member confirms or adds their own AI use before submission.",
+    "status": "AI tools used by the group during research, source verification, site development, and video production, confirmed by all members.",
     "tools": [
       {
         "name": "Claude (Anthropic), including Claude Opus 5.5 through Claude Code",
         "tasks": [
-          "Used by Nierras, Pastoril, and Susada for research, literature review, and drafting support",
-          "Checking each cited source against its original text and flagging claims the source did not support",
-          "Drafting and revising the model data file, the site code and the page text",
-          "Writing the automated checks and tests for the model",
-          "Drafting the plan and the model design notes for the group to review"
+          "Literature review, research synthesis, and drafting support",
+          "Checking cited sources against their original texts and flagging unsupported claims",
+          "Drafting and revising the model data file, site code, automated checks, tests, and page text",
+          "Drafting the project plan and model design notes for group review"
         ]
       },
       {
         "name": "Gemini (Google), including Gemini 4 Neon through Antigravity",
         "tasks": [
-          "Used by Baysac for research and drafting support on university GenAI policy",
-          "Suggesting and generating visual concepts for the homepage hero illustration",
-          "Drafting the interactive SVG policy balance illustration, its seesaw animation, and the updated homepage layout",
-          "Building the automated video editing and assembly pipeline in video-studio/ using Remotion, Playwright screen captures, and FFmpeg compositing",
-          "Writing scripts for Whisper transcription with synced .srt subtitles, audio cleanup and -16 LUFS normalization, and callout/spotlight overlays"
+          "Research and drafting support on university GenAI policy",
+          "Visual concept exploration and drafting of the interactive homepage policy balance illustration and layout",
+          "Video presentation assembly, screen capture, audio cleanup, and subtitle syncing"
         ]
       },
       {
         "name": "GPT-6 (OpenAI)",
         "tasks": [
-          "Primarily used by Ramos for literature search and background research on student data privacy and vendor terms"
+          "Literature search and background research on student data privacy and vendor terms"
         ]
       }
     ],
@@ -93,8 +90,7 @@
       "A script checks the model against the brief's minimums and the evidence-tier caps on every commit, and unit tests cover the scoring engine.",
       "The group owns the rule values and their reasons; an AI draft counts only once a member has checked it. No AI-generated ethical judgment stands in for the rule-based model: every score comes from a rule shown on the How the Model Works page.",
       "Values without a source are labelled as assumptions (Tier 3) and the rules page says so."
-    ],
-    "toConfirm": "Whether any member used another AI tool for their own research notes. Add it here."
+    ]
   },
   "buildNote": "The site is plain HTML, CSS and JavaScript and runs from GitHub Pages. Its styles are written with Tailwind, a tool that compiles a stylesheet before publishing; the compiled css/site.css is committed to the repository, so loading the site needs no build step and no framework.",
   "limitations": {
@@ -127,5 +123,5 @@
       "Scores rank trade-offs. They do not predict what would happen at any real university"
     ]
   },
-  "contributionsNote": "Draft from the repository's records. Each member confirms their own row before submission."
+  "contributionsNote": "Confirmed contributions of each member of Ctrl+Alt+Ethics."
 }
