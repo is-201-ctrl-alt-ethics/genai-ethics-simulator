@@ -340,6 +340,51 @@ function buildShell() {
     el('span', {}, 'Hypothetical model for teaching. Not a prediction of real outcomes')));
 
   setupNavIndicator();
+  setupBackToTop();
+}
+
+function setupBackToTop() {
+  if (document.getElementById('back-to-top')) return;
+  const btn = el('button', {
+    id: 'back-to-top',
+    type: 'button',
+    class: 'back-to-top',
+    'aria-label': 'Back to top',
+    title: 'Back to top',
+  });
+  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  btn.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+    const topTarget = document.getElementById('top');
+    if (topTarget) {
+      if (!topTarget.hasAttribute('tabindex')) topTarget.setAttribute('tabindex', '-1');
+      topTarget.focus({ preventScroll: true });
+    }
+  });
+  // If the button hides while focused (e.g. user scrolled to top via Home/PageUp), move focus cleanly to main.
+  btn.addEventListener('focusout', (e) => {
+    if (!e.relatedTarget && window.scrollY <= 2) {
+      const topTarget = document.getElementById('top');
+      if (topTarget) {
+        if (!topTarget.hasAttribute('tabindex')) topTarget.setAttribute('tabindex', '-1');
+        topTarget.focus({ preventScroll: true });
+      }
+    }
+  });
+  document.body.append(btn);
+
+  // Progressive fallback for browsers without CSS container scroll-state queries (Safari, Firefox).
+  if (!CSS.supports('container-type', 'scroll-state')) {
+    const sentinel = el('div', {
+      'aria-hidden': 'true',
+      class: 'pointer-events-none absolute top-0 left-0 h-2 w-px',
+    });
+    document.body.prepend(sentinel);
+    new IntersectionObserver(([entry]) => {
+      document.documentElement.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }).observe(sentinel);
+  }
 }
 
 // The bar glides from the previous page's link to this page's link.

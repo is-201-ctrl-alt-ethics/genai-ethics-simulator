@@ -28,9 +28,16 @@
 }
 
 @layer base {
-  html { background-color: var(--color-paper); scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    container-type: scroll-state;
+    container-name: page-scroll;
+  }
   body { @apply bg-paper text-ink font-sans antialiased; font-size: 15px; line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 2px; border-radius: 4px; }
+  main[tabindex="-1"]:focus { outline: none; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   }
@@ -119,6 +126,64 @@
     width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg);
   }
   .tip-bubble.is-below::after { bottom: auto; top: -4px; }
+
+  /* Floating circular Back-to-top button (js/common.js: setupBackToTop).
+     Hidden at scroll top, revealed smoothly via CSS scroll-state queries with an
+     IntersectionObserver top-sentinel fallback for Safari/Firefox. */
+  .back-to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1.25rem;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(29 36 48 / 0.14);
+    background-color: var(--color-sheet);
+    color: var(--color-ink);
+    box-shadow: 0 4px 16px rgb(29 36 48 / 0.12);
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      visibility 220ms,
+      opacity 220ms var(--ease-out-soft),
+      transform 220ms var(--ease-out-soft),
+      bottom 220ms var(--ease-out-soft),
+      background-color 150ms,
+      border-color 150ms;
+  }
+  .back-to-top:hover {
+    background-color: var(--color-sheet-2);
+    border-color: rgb(29 36 48 / 0.24);
+  }
+  @media (min-width: 1024px) {
+    .back-to-top {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    body.has-open-sheet .back-to-top {
+      bottom: 4.75rem;
+    }
+  }
+  html.is-scrolled .back-to-top {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  @container page-scroll scroll-state(scrollable: top) {
+    .back-to-top {
+      visibility: visible;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
 }
 
 /* The references entry named by the address bar (js/references-page.js: highlightHash). */

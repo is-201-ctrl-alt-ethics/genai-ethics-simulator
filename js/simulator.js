@@ -45,7 +45,7 @@ function buildControls() {
     el('legend', { class: 'text-[15px] font-medium' }, v.name),
     el('p', { class: 'mb-3 text-[13px] text-ink-3' }, v.description),
     el('div', { class: 'grid gap-1.5' }, v.options.map((o) => el('label', {
-      class: 'opt group grid cursor-pointer grid-cols-[16px_1fr] items-start gap-2.5 rounded-[10px] border border-ink/10 bg-sheet px-3 py-2.5 text-[14px] transition-colors hover:bg-sheet-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-maroon',
+      class: 'opt group relative grid cursor-pointer grid-cols-[16px_1fr] items-start gap-2.5 rounded-[10px] border border-ink/10 bg-sheet px-3 py-2.5 text-[14px] transition-colors hover:bg-sheet-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-maroon',
     },
       el('input', { type: 'radio', name: v.id, value: o.id, class: 'peer sr-only', onchange: () => { decisions[v.id] = o.id; render(); } }),
       el('span', { class: 'mt-[3px] size-4 rounded-full border-[1.5px] border-ink/25 transition-[border-width,border-color] peer-checked:border-[5px] peer-checked:border-maroon', 'aria-hidden': 'true' }),
@@ -114,6 +114,7 @@ function setupMobileSheet() {
   new IntersectionObserver(([entry]) => {
     openBtn.classList.toggle('opacity-0', !entry.isIntersecting);
     openBtn.classList.toggle('pointer-events-none', !entry.isIntersecting);
+    document.body.classList.toggle('has-open-sheet', entry.isIntersecting);
   }, { rootMargin: '-30% 0px -30% 0px' }).observe(document.getElementById('simulator'));
 
   // Fallback for browsers without CSS scroll-driven header elevation: observe a 1px top sentinel.
