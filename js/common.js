@@ -40,9 +40,37 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Loaded data, shared by the page scripts.
 const S = { model: null, refs: null, refIndex: null, ind: null, site: null };
+const DATA_CACHE_KEY = 'genai-ethics-data:v1';
 
 let loadingTimer = 0;
 let lastLoadingMessage = '';
+let loadStartedAt = 0;
+let loadedFromCache = false;
+
+function hydrateData(model, refData, site) {
+  S.model = model;
+  S.refs = refData.references;
+  S.site = site;
+  S.refIndex = Object.fromEntries(S.refs.map((r) => [r.id, r]));
+  S.ind = Object.fromEntries(model.indicators.map((i) => [i.id, i]));
+}
+
+function readCachedData() {
+  try {
+    const raw = sessionStorage.getItem(DATA_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.model && parsed?.refData && parsed?.site ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeCachedData(model, refData, site) {
+  try {
+    sessionStorage.setItem(DATA_CACHE_KEY, JSON.stringify({ model, refData, site }));
+  } catch (_) { /* storage unavailable or full */ }
+}
 
 function startLoadingStatus(message = 'Loading page data…') {
   const status = document.getElementById('loading-status');
@@ -57,15 +85,22 @@ function startLoadingStatus(message = 'Loading page data…') {
   }, 120);
 }
 
+function shouldAnimateReveal() {
+  return !loadedFromCache && !document.prerendering && (performance.now() - loadStartedAt) >= 80;
+}
+
 function revealLoaded() {
   clearTimeout(loadingTimer);
   const status = document.getElementById('loading-status');
   if (status) status.textContent = '';
+  // Only animate skeleton -> content fade if skeletons were actually visible long enough to perceive.
+  // Skipping the opacity-0 dip on cached/instant navigations prevents double-fading during view transitions.
+  const animateReveal = shouldAnimateReveal();
   for (const node of document.querySelectorAll('.skeleton[aria-busy="true"]')) {
     node.removeAttribute('aria-busy');
     node.removeAttribute('inert');
     node.removeAttribute('aria-hidden');
-    node.classList.add('skeleton-revealed');
+    if (animateReveal) node.classList.add('skeleton-revealed');
   }
 }
 
@@ -81,8 +116,19 @@ function loadDataBundle() {
 }
 
 async function loadData(statusEl) {
-  startLoadingStatus();
+  loadStartedAt = performance.now();
+  loadedFromCache = false;
   try {
+    const navType = performance.getEntriesByType?.('navigation')?.[0]?.type;
+    if (location.protocol !== 'file:' && navType !== 'reload') {
+      const cached = readCachedData();
+      if (cached) {
+        loadedFromCache = true;
+        hydrateData(cached.model, cached.refData, cached.site);
+        return true;
+      }
+    }
+    startLoadingStatus();
     let model, refData, site;
     if (location.protocol === 'file:') {
       ({ model, refData, site } = await loadDataBundle());
@@ -92,12 +138,9 @@ async function loadData(statusEl) {
         if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
         return r.json();
       })));
+      writeCachedData(model, refData, site);
     }
-    S.model = model;
-    S.refs = refData.references;
-    S.site = site;
-    S.refIndex = Object.fromEntries(S.refs.map((r) => [r.id, r]));
-    S.ind = Object.fromEntries(model.indicators.map((i) => [i.id, i]));
+    hydrateData(model, refData, site);
     return true;
   } catch (err) {
     revealLoaded();
@@ -105,6 +148,24 @@ async function loadData(statusEl) {
       `Could not load the data (${err.message}). Open the page through a server, for example "python -m http.server", not as a file.`));
     return false;
   }
+}
+
+// Run onReady synchronously when sessionStorage already has the site data so
+// cross-document view transitions snapshot the real DOM instead of skeletons.
+function bootPage(statusEl, onReady) {
+  loadStartedAt = performance.now();
+  loadedFromCache = false;
+  const navType = performance.getEntriesByType?.('navigation')?.[0]?.type;
+  if (location.protocol !== 'file:' && navType !== 'reload') {
+    const cached = readCachedData();
+    if (cached) {
+      loadedFromCache = true;
+      hydrateData(cached.model, cached.refData, cached.site);
+      onReady();
+      return;
+    }
+  }
+  loadData(statusEl).then((ok) => { if (ok) onReady(); });
 }
 
 // ---------- tooltips ----------
@@ -262,8 +323,8 @@ function buildShell() {
     el('nav', { id: 'section-nav', class: 'relative flex h-10 items-center gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full', 'aria-label': 'Pages' },
       PAGES.map((p) => el('a', { href: p.href, class: NAV_LINK, 'aria-current': p.page === current ? 'page' : null },
         p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label)),
-      // Slides under the current page's link; moved with transform only
-      el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left rounded-[1px] bg-maroon opacity-0 transition-[transform,opacity] duration-300 ease-out-soft', 'aria-hidden': 'true' }))));
+      // Slides under the current page's link; morphs natively via View Transitions where supported
+      el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute -bottom-px left-0 h-0.5 rounded-[1px] bg-maroon opacity-0 transition-[left,width,opacity] duration-300 ease-out-soft', 'aria-hidden': 'true' }))));
 
   const footer = document.getElementById('site-footer');
   footer.className = 'border-t border-ink/10';
@@ -281,19 +342,27 @@ function buildShell() {
   setupNavIndicator();
 }
 
-// The bar slides from the previous page's link to this page's link.
+// The bar glides from the previous page's link to this page's link.
+// Browsers with Cross-Document View Transitions morph #nav-indicator natively; others use sessionStorage.
 function setupNavIndicator() {
   const nav = document.getElementById('section-nav');
   const bar = document.getElementById('nav-indicator');
   const links = [...nav.querySelectorAll('a')];
   const idx = PAGES.findIndex((p) => p.page === document.body.dataset.page);
   const place = (link) => {
-    bar.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+    bar.style.left = `${link.offsetLeft}px`;
+    bar.style.width = `${link.offsetWidth}px`;
     bar.style.opacity = '1';
   };
+  const nativeVT = 'onpagereveal' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const run = () => {
     let from = -1;
-    try { from = Number(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', String(idx)); } catch (_) { /* storage blocked: no slide */ }
+    try { from = Number(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', String(idx)); } catch (_) { /* storage blocked */ }
+    if (nativeVT) {
+      bar.style.transition = 'none';
+      place(links[idx]);
+      return;
+    }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const first = from >= 0 && from !== idx && !reduce ? links[from] : links[idx];
     bar.style.transition = 'none';
@@ -302,7 +371,7 @@ function setupNavIndicator() {
     bar.style.transition = '';
     if (first !== links[idx]) requestAnimationFrame(() => place(links[idx]));
   };
-  // Defer sessionStorage + slide animation until a prerendered page is actually activated.
+  // Defer sessionStorage + fallback slide until a prerendered page is actually activated.
   if (document.prerendering) {
     bar.style.transition = 'none';
     place(links[idx]);
@@ -336,6 +405,14 @@ function setupSpeculationRules() {
   document.head.append(script);
 }
 
-document.addEventListener('DOMContentLoaded', buildShell);
-document.addEventListener('DOMContentLoaded', setupTips);
-document.addEventListener('DOMContentLoaded', setupSpeculationRules);
+// Build header/footer synchronously when scripts run at the end of <body> so the
+// first paint and cross-document view-transition snapshot never capture an empty shell.
+if (document.getElementById('site-header')) {
+  buildShell();
+  setupTips();
+  setupSpeculationRules();
+} else {
+  document.addEventListener('DOMContentLoaded', buildShell);
+  document.addEventListener('DOMContentLoaded', setupTips);
+  document.addEventListener('DOMContentLoaded', setupSpeculationRules);
+}

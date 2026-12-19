@@ -28,7 +28,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { background-color: var(--color-paper); scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { @apply bg-paper text-ink font-sans antialiased; font-size: 15px; line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 2px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) {
@@ -36,22 +36,56 @@
   }
 }
 
-/* Cross-document view transitions for smooth, flash-free navigation between the 4 HTML pages. */
+/* Cross-document view transitions for smooth, flicker-free navigation between the 4 HTML pages.
+   The header stays stationary, the active nav underline glides natively via view-transition-name,
+   and the new page dissolves cleanly over the old page with no white flash or blend bump. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
+  ::view-transition {
+    background-color: var(--color-paper);
+  }
   #site-header {
     view-transition-name: site-header;
   }
+  #nav-indicator {
+    view-transition-name: nav-indicator;
+  }
   ::view-transition-group(site-header) {
     z-index: 50;
+    animation: none;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 180ms;
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+  ::view-transition-group(nav-indicator) {
+    z-index: 60;
+    animation-duration: 220ms;
     animation-timing-function: var(--ease-out-soft);
   }
+  ::view-transition-old(nav-indicator) {
+    display: none;
+  }
+  ::view-transition-new(nav-indicator) {
+    animation: none;
+    height: 100%;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: vt-fade-in 180ms var(--ease-out-soft) both;
+  }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Tooltips (js/common.js: tipped, setupTips). Text with a hint gets a faded dotted underline; one shared bubble shows it. */
@@ -111,23 +145,34 @@
 
   /* Mobile decisions bottom sheet (simulator.html + js/simulator.js).
      Header stays sticky above #sheet-body, sits flush at scrollTop = 0, and
-     elevates with a subtle shadow as the user scrolls down through the options. */
-  html.sheet-open {
-    overflow: hidden;
+     elevates via a compositor-only ::after opacity layer as the user scrolls down. */
+  @media (max-width: 1023.98px) {
+    .decisions-sheet {
+      contain: layout style;
+      will-change: transform;
+    }
   }
   .sheet-header {
     touch-action: none;
     cursor: grab;
-    box-shadow: 0 0 0 0 rgb(29 36 48 / 0);
-    border-bottom: 1px solid transparent;
-    transition: box-shadow 180ms var(--ease-out-soft), border-color 180ms var(--ease-out-soft);
   }
   .sheet-header:active {
     cursor: grabbing;
   }
-  .decisions-sheet.is-scrolled .sheet-header {
-    box-shadow: 0 6px 16px -4px rgb(29 36 48 / 0.12);
-    border-bottom-color: rgb(29 36 48 / 0.08);
+  .sheet-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -12px;
+    height: 12px;
+    pointer-events: none;
+    border-top: 1px solid rgb(29 36 48 / 0.08);
+    background: linear-gradient(to bottom, rgb(29 36 48 / 0.10), transparent);
+    opacity: 0;
+    transition: opacity 180ms var(--ease-out-soft);
+  }
+  .decisions-sheet.is-scrolled .sheet-header::after {
+    opacity: 1;
   }
   @supports (animation-timeline: scroll()) and (timeline-scope: --sheet-scroll) {
     @media (max-width: 1023.98px) {
@@ -137,7 +182,7 @@
       .sheet-body {
         scroll-timeline: --sheet-scroll y;
       }
-      .sheet-header {
+      .sheet-header::after {
         transition: none;
         animation: sheet-header-elevate linear both;
         animation-timeline: --sheet-scroll;
@@ -146,14 +191,8 @@
     }
   }
   @keyframes sheet-header-elevate {
-    from {
-      box-shadow: 0 0 0 0 rgb(29 36 48 / 0);
-      border-bottom-color: transparent;
-    }
-    to {
-      box-shadow: 0 6px 16px -4px rgb(29 36 48 / 0.12);
-      border-bottom-color: rgb(29 36 48 / 0.08);
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   /* Responsive "Who did what" contributions table (references.html + js/references-page.js).
@@ -257,20 +296,17 @@
 
   .video-modal::backdrop {
     background-color: rgb(20 25 34 / 0);
-    backdrop-filter: blur(0px);
-    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-property: background-color, display, overlay;
     transition-duration: 240ms;
     transition-timing-function: var(--ease-out-soft);
     transition-behavior: allow-discrete;
   }
   .video-modal[open]:where(:not([data-closing]))::backdrop {
-    background-color: rgb(20 25 34 / 0.78);
-    backdrop-filter: blur(6px);
+    background-color: rgb(20 25 34 / 0.82);
   }
   @starting-style {
     .video-modal[open]:where(:not([data-closing]))::backdrop {
       background-color: rgb(20 25 34 / 0);
-      backdrop-filter: blur(0px);
     }
   }
 

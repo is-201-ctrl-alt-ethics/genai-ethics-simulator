@@ -74,12 +74,11 @@ function buildContributions() {
   );
 }
 
-(async function main() {
-  if (!(await loadData(document.getElementById('refs')))) return;
+bootPage(document.getElementById('refs'), () => {
   buildReferences();
   buildAiUse();
   buildContributions();
   revealLoaded();
   highlightHash(true);
   addEventListener('hashchange', () => highlightHash(false));
-})();
+});

@@ -159,7 +159,7 @@ function buildVideo() {
   const id = S.site.youtubeId;
 
   section.hidden = !id;
-  if (id) section.classList.add('skeleton-revealed');
+  if (id && shouldAnimateReveal()) section.classList.add('skeleton-revealed');
   if (!id || !dialog || !openBtn || !slot) return;
 
   const encodedId = encodeURIComponent(id);
@@ -249,11 +249,10 @@ function buildStakeholders() {
     el('p', { class: 'mt-3 text-[12px] text-ink-3' }, s.inds.map((i) => S.ind[i].name).join(' · ')))));
 }
 
-(async function main() {
-  setupPolicyScale();
-  if (!(await loadData())) return;
+setupPolicyScale();
+bootPage(null, () => {
   buildMembers();
   buildVideo();
   buildStakeholders();
   revealLoaded();
-})();
+});

@@ -86,7 +86,6 @@ function setupMobileSheet() {
     sheet.classList.remove('translate-y-full');
     backdrop.classList.remove('opacity-0', 'pointer-events-none');
     backdrop.classList.add('opacity-100');
-    document.documentElement.classList.add('sheet-open');
     openBtn.setAttribute('aria-expanded', 'true');
   };
 
@@ -96,7 +95,6 @@ function setupMobileSheet() {
     sheet.classList.add('translate-y-full');
     backdrop.classList.add('opacity-0', 'pointer-events-none');
     backdrop.classList.remove('opacity-100');
-    document.documentElement.classList.remove('sheet-open');
     openBtn.setAttribute('aria-expanded', 'false');
     if (sheet.contains(document.activeElement)) openBtn.focus({ preventScroll: true });
   };
@@ -104,6 +102,7 @@ function setupMobileSheet() {
   openBtn.addEventListener('click', openSheet);
   closeBtn.addEventListener('click', closeSheet);
   backdrop.addEventListener('click', closeSheet);
+  backdrop.addEventListener('wheel', (e) => { if (isOpen) e.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) closeSheet();
   });
@@ -129,6 +128,7 @@ function setupMobileSheet() {
   // Swipe / drag downward on the header grabber (or from top of body) to dismiss smoothly.
   let dragStartY = 0;
   let dragDy = 0;
+  let sheetHeight = 1;
   let lastY = 0;
   let lastT = 0;
   let velocity = 0;
@@ -138,6 +138,7 @@ function setupMobileSheet() {
     dragging = true;
     dragStartY = clientY;
     dragDy = 0;
+    sheetHeight = Math.max(sheet.offsetHeight, 1);
     lastY = clientY;
     lastT = performance.now();
     velocity = 0;
@@ -154,21 +155,21 @@ function setupMobileSheet() {
       lastT = now;
     }
     dragDy = Math.max(0, clientY - dragStartY);
-    sheet.style.transform = `translateY(${dragDy}px)`;
-    const ratio = Math.max(0, 1 - dragDy / Math.max(sheet.offsetHeight, 1));
-    backdrop.style.opacity = ratio.toFixed(3);
+    sheet.style.transform = `translate3d(0, ${dragDy}px, 0)`;
+    backdrop.style.opacity = Math.max(0, 1 - dragDy / sheetHeight).toFixed(3);
   };
 
   const endDrag = () => {
     if (!dragging) return;
     dragging = false;
-    const dismiss = dragDy > Math.min(120, sheet.offsetHeight * 0.28) || (velocity > 0.6 && dragDy > 36);
+    const dismiss = dragDy > Math.min(120, sheetHeight * 0.28) || (velocity > 0.6 && dragDy > 36);
     sheet.style.transition = '';
     backdrop.style.transition = '';
-    void sheet.offsetHeight;
-    sheet.style.transform = '';
-    backdrop.style.opacity = '';
-    if (dismiss) closeSheet();
+    requestAnimationFrame(() => {
+      sheet.style.transform = '';
+      backdrop.style.opacity = '';
+      if (dismiss) closeSheet();
+    });
   };
 
   // Pointer drag anywhere on the mobile sheet header (except the Done button).
@@ -350,8 +351,7 @@ function buildTradeoffs() {
         onclick: () => applyPreset(t.preset) }, `See it: ${t.preset}`)))));
 }
 
-(async function main() {
-  if (!(await loadData(document.getElementById('dashboard')))) return;
+bootPage(document.getElementById('dashboard'), () => {
   decisions = Engine.defaultDecisions(S.model);
   buildControls();
   buildDashboard();
@@ -359,4 +359,4 @@ function buildTradeoffs() {
   buildTradeoffs();
   render();
   revealLoaded();
-})();
+});

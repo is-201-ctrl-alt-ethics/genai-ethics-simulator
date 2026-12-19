@@ -91,12 +91,11 @@ function buildLimits() {
       el('span', { class: 'mt-[9px] size-1 rounded-full bg-ink-3', 'aria-hidden': 'true' }), el('span', {}, t)))))));
 }
 
-(async function main() {
-  if (!(await loadData(document.getElementById('rules')))) return;
+bootPage(document.getElementById('rules'), () => {
   buildTiers();
   buildEffectKeys();
   buildRules();
   buildInteractions();
   buildLimits();
   revealLoaded();
-})();
+});
