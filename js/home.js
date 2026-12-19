@@ -159,7 +159,6 @@ function buildVideo() {
   const id = S.site.youtubeId;
 
   section.hidden = !id;
-  if (id && shouldAnimateReveal()) section.classList.add('skeleton-revealed');
   if (!id || !dialog || !openBtn || !slot) return;
 
   const encodedId = encodeURIComponent(id);

@@ -53,6 +53,7 @@
     background-color: var(--color-paper);
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
+    scrollbar-gutter: stable;
     container-type: scroll-state;
     container-name: page-scroll;
   }
@@ -105,11 +106,18 @@
     animation: none;
     height: 100%;
   }
+  ::view-transition-group(root) {
+    animation: none;
+  }
   ::view-transition-old(root) {
     animation: none;
+    height: auto;
+    width: 100%;
     mix-blend-mode: normal;
   }
   ::view-transition-new(root) {
+    height: auto;
+    width: 100%;
     mix-blend-mode: normal;
     animation: vt-fade-in 180ms var(--ease-out-soft) both;
   }
