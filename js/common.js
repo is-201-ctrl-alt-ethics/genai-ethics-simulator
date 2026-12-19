@@ -310,7 +310,7 @@ function conceptChips(ids) {
 }
 
 // ---------- header and footer ----------
-const NAV_LINK = 'whitespace-nowrap transition-colors hover:text-ink aria-[current=page]:text-ink';
+const NAV_LINK = 'relative inline-flex h-full items-center whitespace-nowrap transition-colors hover:text-ink aria-[current=page]:text-ink';
 
 function buildShell() {
   const current = document.body.dataset.page;
@@ -322,9 +322,8 @@ function buildShell() {
       el('span', { class: 'hidden text-[12px] text-ink-3 sm:inline' }, 'Ctrl+Alt+Ethics · IS 201')),
     el('nav', { id: 'section-nav', class: 'relative flex h-10 items-center gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full', 'aria-label': 'Pages' },
       PAGES.map((p) => el('a', { href: p.href, class: NAV_LINK, 'aria-current': p.page === current ? 'page' : null },
-        p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label)),
-      // Slides under the current page's link; morphs natively via View Transitions where supported
-      el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute -bottom-px left-0 h-0.5 rounded-[1px] bg-maroon opacity-0 transition-[left,width,opacity] duration-300 ease-out-soft', 'aria-hidden': 'true' }))));
+        p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label,
+        p.page === current ? el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-[1px] bg-maroon', 'aria-hidden': 'true' }) : null)))));
 
   const footer = document.getElementById('site-footer');
   footer.className = 'border-t border-ink/10';
@@ -339,7 +338,6 @@ function buildShell() {
       }, 'GitHub ↗')),
     el('span', {}, 'Hypothetical model for teaching. Not a prediction of real outcomes')));
 
-  setupNavIndicator();
   setupBackToTop();
 }
 
@@ -385,49 +383,6 @@ function setupBackToTop() {
       document.documentElement.classList.toggle('is-scrolled', !entry.isIntersecting);
     }).observe(sentinel);
   }
-}
-
-// The bar glides from the previous page's link to this page's link.
-// Browsers with Cross-Document View Transitions morph #nav-indicator natively; others use sessionStorage.
-function setupNavIndicator() {
-  const nav = document.getElementById('section-nav');
-  const bar = document.getElementById('nav-indicator');
-  const links = [...nav.querySelectorAll('a')];
-  const idx = PAGES.findIndex((p) => p.page === document.body.dataset.page);
-  const place = (link) => {
-    bar.style.left = `${link.offsetLeft}px`;
-    bar.style.width = `${link.offsetWidth}px`;
-    bar.style.opacity = '1';
-  };
-  const nativeVT = 'onpagereveal' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const run = () => {
-    let from = -1;
-    try { from = Number(sessionStorage.getItem('navFrom') ?? -1); sessionStorage.setItem('navFrom', String(idx)); } catch (_) { /* storage blocked */ }
-    if (nativeVT) {
-      bar.style.transition = 'none';
-      place(links[idx]);
-      return;
-    }
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const first = from >= 0 && from !== idx && !reduce ? links[from] : links[idx];
-    bar.style.transition = 'none';
-    place(first);
-    void bar.offsetWidth; // commit the starting position before animating
-    bar.style.transition = '';
-    if (first !== links[idx]) requestAnimationFrame(() => place(links[idx]));
-  };
-  // Defer sessionStorage + fallback slide until a prerendered page is actually activated.
-  if (document.prerendering) {
-    bar.style.transition = 'none';
-    place(links[idx]);
-    document.addEventListener('prerenderingchange', run, { once: true });
-  } else {
-    run();
-  }
-  // Fonts change link widths once loaded; re-measure without animating.
-  const resettle = () => { bar.style.transition = 'none'; place(links[idx]); void bar.offsetWidth; bar.style.transition = ''; };
-  if (document.fonts) document.fonts.ready.then(resettle);
-  window.addEventListener('resize', resettle);
 }
 
 // Prefetch eagerly and prerender on hover/pointerdown for near-instant navigation between the 4 static HTML pages.

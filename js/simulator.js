@@ -345,7 +345,7 @@ function buildTradeoffs() {
     el('h3', { class: 'mt-2 font-serif text-[24px] leading-tight' }, t.title),
     el('p', { class: 'mt-3 text-[15px] text-ink-2' }, t.body),
     el('div', { class: 'mt-4 rounded-xl bg-sheet-2 px-4 py-3 text-[14px]' },
-      el('p', { class: 'text-[12px] text-ink-3' }, `Lens: ${t.lens}`),
+      el('p', { class: 'text-[12px] font-medium text-ink-2' }, `Lens: ${t.lens}`),
       el('p', { class: 'mt-1 text-ink-2' }, t.analysis)),
     el('div', { class: 'mt-auto pt-5' },
       el('a', { href: '#simulator', class: 'inline-flex h-10 w-full items-center justify-center rounded-lg border border-ink/15 px-3 text-[14px] transition-colors hover:bg-sheet-2 sm:h-9 sm:w-auto',
