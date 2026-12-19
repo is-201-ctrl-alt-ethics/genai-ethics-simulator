@@ -27,6 +27,7 @@ function setupPolicyScale() {
 
   const pans = [...svg.querySelectorAll('[data-side]')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visibleMq = window.matchMedia('(min-width: 1024px)');
 
   const AMP = 8.5; // gentle seesaw amplitude in degrees
   const PIN_DEG = 9.5; // tilt angle when hovering or holding a side
@@ -36,7 +37,7 @@ function setupPolicyScale() {
   let angle = -6;
   let velocity = 0;
   let phase = Math.asin(-6 / AMP);
-  let paused = reduceMotion.matches;
+  let paused = reduceMotion.matches || !visibleMq.matches;
   let pinned = null; // 'left' | 'right' | null
   let hovered = null; // 'left' | 'right' | null
   let rafId = 0;
@@ -105,12 +106,24 @@ function setupPolicyScale() {
     });
   }
 
-  reduceMotion.addEventListener('change', (e) => {
-    if (e.matches) {
-      paused = true;
+  const syncPaused = () => {
+    const shouldPause = reduceMotion.matches || !visibleMq.matches;
+    paused = shouldPause;
+    if (shouldPause) {
       pinned = null;
+      hovered = null;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else {
+      phase = Math.asin(Math.max(-1, Math.min(1, angle / AMP)));
+      kick();
     }
-  });
+  };
+
+  reduceMotion.addEventListener('change', syncPaused);
+  visibleMq.addEventListener('change', syncPaused);
 
   render(angle, 0);
   if (!paused) kick();
