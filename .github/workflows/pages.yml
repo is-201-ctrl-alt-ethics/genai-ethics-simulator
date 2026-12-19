@@ -1,0 +1,56 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify model and tests
+        run: |
+          node tools/check-model.js
+          node --test tests/*.test.js
+      - name: Assemble static site and minify JS/JSON for Pages
+        run: |
+          mkdir -p _site/css _site/data _site/js _site/assets
+          cp index.html simulator.html model.html references.html robots.txt sitemap.xml .nojekyll _site/
+          cp css/site.css _site/css/
+          cp -r assets/. _site/assets/
+          cp data/bundle.js _site/data/
+          node -e "
+            const fs = require('fs');
+            for (const f of ['model.json', 'references.json', 'site.json']) {
+              const raw = fs.readFileSync('data/' + f, 'utf8');
+              fs.writeFileSync('_site/data/' + f, JSON.stringify(JSON.parse(raw)));
+            }
+          "
+          npx --yes esbuild js/*.js --minify --outdir=_site/js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
