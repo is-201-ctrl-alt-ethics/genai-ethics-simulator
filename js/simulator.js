@@ -53,12 +53,12 @@ function buildControls() {
 
   const presets = document.getElementById('presets');
   presets.replaceChildren(
-    el('span', { class: 'mr-1 text-[13px] text-ink-3' }, 'Start from'),
-    ...Object.keys(PRESETS).map((name) => el('button', { type: 'button', 'data-preset': name,
-      class: 'preset inline-flex h-9 items-center rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2 aria-pressed:border-maroon aria-pressed:bg-maroon-tint aria-pressed:text-maroon',
-      onclick: () => applyPreset(name) }, name)),
-    el('button', { type: 'button', class: 'inline-flex h-9 items-center rounded-lg px-3 text-[14px] text-ink-2 transition-colors hover:text-ink',
+    el('span', { class: 'flex items-center text-[13px] text-ink-3 sm:mr-1' }, 'Start from'),
+    el('button', { type: 'button', class: 'inline-flex h-8 items-center justify-self-end rounded-lg px-2 text-[13px] text-ink-2 transition-colors hover:text-ink sm:order-last sm:h-9 sm:px-3 sm:text-[14px]',
       onclick: () => { decisions = Engine.defaultDecisions(S.model); render(); } }, 'Reset'),
+    ...Object.keys(PRESETS).map((name) => el('button', { type: 'button', 'data-preset': name,
+      class: 'preset inline-flex h-10 items-center justify-center rounded-lg border border-ink/15 bg-sheet px-3 text-[13.5px] transition-colors hover:bg-sheet-2 aria-pressed:border-maroon aria-pressed:bg-maroon-tint aria-pressed:text-maroon sm:h-9 sm:text-[14px]',
+      onclick: () => applyPreset(name) }, name)),
   );
 
   document.getElementById('pin').addEventListener('click', () => {
@@ -346,8 +346,8 @@ function buildTradeoffs() {
     el('div', { class: 'mt-4 rounded-xl bg-sheet-2 px-4 py-3 text-[14px]' },
       el('p', { class: 'text-[12px] text-ink-3' }, `Lens: ${t.lens}`),
       el('p', { class: 'mt-1 text-ink-2' }, t.analysis)),
-    el('div', { class: 'mt-5 pt-1' },
-      el('a', { href: '#simulator', class: 'inline-flex h-9 items-center rounded-lg border border-ink/15 px-3 text-[14px] transition-colors hover:bg-sheet-2',
+    el('div', { class: 'mt-auto pt-5' },
+      el('a', { href: '#simulator', class: 'inline-flex h-10 w-full items-center justify-center rounded-lg border border-ink/15 px-3 text-[14px] transition-colors hover:bg-sheet-2 sm:h-9 sm:w-auto',
         onclick: () => applyPreset(t.preset) }, `See it: ${t.preset}`)))));
 }
 

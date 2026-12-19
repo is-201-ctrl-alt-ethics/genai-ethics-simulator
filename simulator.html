@@ -39,12 +39,12 @@
             <h1 class="font-serif text-[32px] leading-tight">Simulator</h1>
             <p class="mt-1 text-[14px] text-ink-2">Choose a policy<span class="hidden lg:inline"> on the left</span>. Scores start at 50; the bars show how far each one moves</p>
           </div>
-          <div class="skeleton flex flex-wrap items-center gap-2" id="presets" aria-label="Start from a sample policy" aria-busy="true" inert aria-hidden="true">
-            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Cautious ban</button>
-            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Open adoption</button>
-            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Guided integration</button>
-            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Middle path</button>
-            <button type="button" class="inline-flex h-8 items-center rounded-lg border border-ink/15 px-3 text-[13px]">Reset</button>
+          <div class="skeleton grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center" id="presets" aria-label="Start from a sample policy" aria-busy="true" inert aria-hidden="true">
+            <button type="button" class="inline-flex h-10 items-center justify-center rounded-lg border border-ink/15 px-3 text-[13px] sm:h-9">Cautious ban</button>
+            <button type="button" class="inline-flex h-10 items-center justify-center rounded-lg border border-ink/15 px-3 text-[13px] sm:h-9">Open adoption</button>
+            <button type="button" class="inline-flex h-10 items-center justify-center rounded-lg border border-ink/15 px-3 text-[13px] sm:h-9">Guided integration</button>
+            <button type="button" class="inline-flex h-10 items-center justify-center rounded-lg border border-ink/15 px-3 text-[13px] sm:h-9">Middle path</button>
+            <button type="button" class="hidden h-9 items-center rounded-lg border border-ink/15 px-3 text-[13px] sm:inline-flex">Reset</button>
           </div>
         </div>
 
@@ -74,13 +74,13 @@
           <div class="min-w-0 space-y-6">
             <!-- Dashboard: the one rich moment -->
             <div class="rounded-2xl border border-ink/10 bg-sheet p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
+              <div class="flex flex-col gap-3 border-b border-ink/10 pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div>
                   <h2 class="font-serif text-[24px] leading-tight">Where this policy lands</h2>
                   <p id="policy-name" class="mt-0.5 text-[13px] text-ink-3">Custom policy</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" id="pin" class="inline-flex h-9 items-center gap-2 rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2" aria-pressed="false">
+                  <button type="button" id="pin" class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2 sm:h-9 sm:w-auto" aria-pressed="false">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
                     <span id="pin-label">Pin for comparison</span>
                   </button>
