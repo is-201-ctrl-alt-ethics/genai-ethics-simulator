@@ -109,6 +109,99 @@
   .policy-scale-pan-right { transform-origin: 444px 116px; }
   .policy-scale-hit { cursor: pointer; }
 
+  /* Mobile decisions bottom sheet (simulator.html + js/simulator.js).
+     Header stays sticky above #sheet-body, sits flush at scrollTop = 0, and
+     elevates with a subtle shadow as the user scrolls down through the options. */
+  html.sheet-open {
+    overflow: hidden;
+  }
+  .sheet-header {
+    touch-action: none;
+    cursor: grab;
+    box-shadow: 0 0 0 0 rgb(29 36 48 / 0);
+    border-bottom: 1px solid transparent;
+    transition: box-shadow 180ms var(--ease-out-soft), border-color 180ms var(--ease-out-soft);
+  }
+  .sheet-header:active {
+    cursor: grabbing;
+  }
+  .decisions-sheet.is-scrolled .sheet-header {
+    box-shadow: 0 6px 16px -4px rgb(29 36 48 / 0.12);
+    border-bottom-color: rgb(29 36 48 / 0.08);
+  }
+  @supports (animation-timeline: scroll()) and (timeline-scope: --sheet-scroll) {
+    @media (max-width: 1023.98px) {
+      .decisions-sheet {
+        timeline-scope: --sheet-scroll;
+      }
+      .sheet-body {
+        scroll-timeline: --sheet-scroll y;
+      }
+      .sheet-header {
+        transition: none;
+        animation: sheet-header-elevate linear both;
+        animation-timeline: --sheet-scroll;
+        animation-range: 0 18px;
+      }
+    }
+  }
+  @keyframes sheet-header-elevate {
+    from {
+      box-shadow: 0 0 0 0 rgb(29 36 48 / 0);
+      border-bottom-color: transparent;
+    }
+    to {
+      box-shadow: 0 6px 16px -4px rgb(29 36 48 / 0.12);
+      border-bottom-color: rgb(29 36 48 / 0.08);
+    }
+  }
+
+  /* Responsive "Who did what" contributions table (references.html + js/references-page.js).
+     Uses a container query to stack each member above their full-width contributions on narrow screens. */
+  .contrib-table-wrap {
+    container-type: inline-size;
+    container-name: contrib-table;
+  }
+  .contrib-table tbody :is(th, td) {
+    border-bottom: 1px solid rgb(29 36 48 / 0.1);
+    padding: 0.75rem 1rem;
+  }
+  .contrib-table tbody th {
+    width: 240px;
+  }
+  .contrib-table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  @container contrib-table (width < 560px) {
+    .contrib-table,
+    .contrib-table tbody,
+    .contrib-table tr,
+    .contrib-table th,
+    .contrib-table td {
+      display: block;
+      width: auto;
+    }
+    .contrib-table thead {
+      display: none;
+    }
+    .contrib-table tbody tr {
+      border-bottom: 1px solid rgb(29 36 48 / 0.1);
+      padding: 1rem 1.125rem;
+    }
+    .contrib-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .contrib-table tbody th {
+      border-bottom: 0;
+      padding: 0 0 0.5rem;
+      font-size: 15px;
+    }
+    .contrib-table tbody td {
+      border-bottom: 0;
+      padding: 0;
+    }
+  }
+
   /* Centered presentation video modal (index.html + js/home.js).
      Uses native <dialog> top-layer rendering, CSS scroll containment, and
      @starting-style + allow-discrete transitions. */

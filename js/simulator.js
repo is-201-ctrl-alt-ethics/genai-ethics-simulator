@@ -67,15 +67,158 @@ function buildControls() {
     render();
   });
 
+  setupMobileSheet();
+}
+
+function setupMobileSheet() {
   const sheet = document.getElementById('decisions-sheet');
+  const backdrop = document.getElementById('sheet-backdrop');
+  const header = document.getElementById('sheet-header');
+  const body = document.getElementById('sheet-body');
   const openBtn = document.getElementById('open-sheet');
-  openBtn.addEventListener('click', () => sheet.classList.remove('translate-y-full'));
+  const closeBtn = document.getElementById('close-sheet');
+  const desktopMq = window.matchMedia('(min-width: 1024px)');
+  let isOpen = false;
+
+  const openSheet = () => {
+    if (desktopMq.matches || isOpen) return;
+    isOpen = true;
+    sheet.classList.remove('translate-y-full');
+    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+    backdrop.classList.add('opacity-100');
+    document.documentElement.classList.add('sheet-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+  };
+
+  const closeSheet = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    sheet.classList.add('translate-y-full');
+    backdrop.classList.add('opacity-0', 'pointer-events-none');
+    backdrop.classList.remove('opacity-100');
+    document.documentElement.classList.remove('sheet-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    if (sheet.contains(document.activeElement)) openBtn.focus({ preventScroll: true });
+  };
+
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeSheet();
+  });
+  desktopMq.addEventListener('change', (e) => {
+    if (e.matches && isOpen) closeSheet();
+  });
+
   // On phones, offer the decisions button only while the simulator is on screen.
   new IntersectionObserver(([entry]) => {
     openBtn.classList.toggle('opacity-0', !entry.isIntersecting);
     openBtn.classList.toggle('pointer-events-none', !entry.isIntersecting);
   }, { rootMargin: '-30% 0px -30% 0px' }).observe(document.getElementById('simulator'));
-  document.getElementById('close-sheet').addEventListener('click', () => sheet.classList.add('translate-y-full'));
+
+  // Fallback for browsers without CSS scroll-driven header elevation: observe a 1px top sentinel.
+  if (!CSS.supports('(animation-timeline: scroll()) and (timeline-scope: --sheet-scroll)')) {
+    const sentinel = el('div', { 'aria-hidden': 'true', class: 'h-px w-full -mb-px pointer-events-none' });
+    body.prepend(sentinel);
+    new IntersectionObserver(([entry]) => {
+      sheet.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }, { root: body, threshold: 1 }).observe(sentinel);
+  }
+
+  // Swipe / drag downward on the header grabber (or from top of body) to dismiss smoothly.
+  let dragStartY = 0;
+  let dragDy = 0;
+  let lastY = 0;
+  let lastT = 0;
+  let velocity = 0;
+  let dragging = false;
+
+  const beginDrag = (clientY) => {
+    dragging = true;
+    dragStartY = clientY;
+    dragDy = 0;
+    lastY = clientY;
+    lastT = performance.now();
+    velocity = 0;
+    sheet.style.transition = 'none';
+    backdrop.style.transition = 'none';
+  };
+
+  const moveDrag = (clientY) => {
+    const now = performance.now();
+    const dt = now - lastT;
+    if (dt >= 4) {
+      velocity = velocity * 0.55 + ((clientY - lastY) / dt) * 0.45;
+      lastY = clientY;
+      lastT = now;
+    }
+    dragDy = Math.max(0, clientY - dragStartY);
+    sheet.style.transform = `translateY(${dragDy}px)`;
+    const ratio = Math.max(0, 1 - dragDy / Math.max(sheet.offsetHeight, 1));
+    backdrop.style.opacity = ratio.toFixed(3);
+  };
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    const dismiss = dragDy > Math.min(120, sheet.offsetHeight * 0.28) || (velocity > 0.6 && dragDy > 36);
+    sheet.style.transition = '';
+    backdrop.style.transition = '';
+    void sheet.offsetHeight;
+    sheet.style.transform = '';
+    backdrop.style.opacity = '';
+    if (dismiss) closeSheet();
+  };
+
+  // Pointer drag anywhere on the mobile sheet header (except the Done button).
+  header.addEventListener('pointerdown', (e) => {
+    if (desktopMq.matches || !isOpen || e.button !== 0 || e.target.closest('button')) return;
+    header.setPointerCapture(e.pointerId);
+    beginDrag(e.clientY);
+  });
+  header.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    moveDrag(e.clientY);
+  });
+  header.addEventListener('pointerup', endDrag);
+  header.addEventListener('pointercancel', endDrag);
+
+  // Pull down from the very top of #sheet-body on touch devices to dismiss seamlessly.
+  let bodyTouchStartY = 0;
+  let bodyTracking = false;
+  body.addEventListener('touchstart', (e) => {
+    if (desktopMq.matches || !isOpen || e.touches.length !== 1 || body.scrollTop > 0) {
+      bodyTracking = false;
+      return;
+    }
+    bodyTracking = true;
+    bodyTouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  body.addEventListener('touchmove', (e) => {
+    if (!bodyTracking || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    if (!dragging) {
+      if (y - bodyTouchStartY > 6 && body.scrollTop <= 0) {
+        beginDrag(y);
+      } else if (y - bodyTouchStartY < -4) {
+        bodyTracking = false;
+        return;
+      } else {
+        return;
+      }
+    }
+    e.preventDefault();
+    moveDrag(y);
+  }, { passive: false });
+  body.addEventListener('touchend', () => {
+    bodyTracking = false;
+    endDrag();
+  });
+  body.addEventListener('touchcancel', () => {
+    bodyTracking = false;
+    endDrag();
+  });
 }
 
 function applyPreset(name) {

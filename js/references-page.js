@@ -54,11 +54,13 @@ function buildContributions() {
   document.getElementById('contrib-table').replaceChildren(
     el('thead', {}, el('tr', {}, th('Member'), th('Contributions'))),
     el('tbody', {}, S.site.members.map((m) => el('tr', {},
-      el('th', { scope: 'row', class: 'min-w-[200px] border-b border-ink/10 px-4 py-3 text-left align-top font-medium' },
+      el('th', { scope: 'row', class: 'contrib-member text-left align-top font-medium text-ink' },
         m.fullName || el('span', {}, el('span', { class: 'font-normal text-ink-3' }, 'First name to add '), m.surname),
         ''),
-      el('td', { class: 'border-b border-ink/10 px-4 py-3 align-top text-ink-2' },
-        el('ul', { class: 'space-y-1' }, m.contributions.map((c) => el('li', {}, c))))))));
+      el('td', { class: 'contrib-items align-top text-ink-2' },
+        el('ul', { class: 'space-y-1.5' }, m.contributions.map((c) => el('li', { class: 'grid grid-cols-[10px_1fr] gap-2' },
+          el('span', { class: 'mt-[9px] size-1 rounded-full bg-ink-3/80', 'aria-hidden': 'true' }),
+          el('span', {}, c)))))))));
   const repoUrl = S.site.repoUrl || REPO_URL;
   document.getElementById('build-note').replaceChildren(
     S.site.buildNote,

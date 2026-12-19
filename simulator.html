@@ -48,18 +48,26 @@
         </div>
 
         <div class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
-          <!-- Decisions: sticky panel on desktop, bottom sheet on mobile -->
-          <div id="decisions-sheet" class="fixed inset-x-0 bottom-0 z-40 max-h-[80vh] translate-y-full overflow-y-auto rounded-t-2xl border border-ink/10 bg-sheet p-4 shadow-[0_-8px_24px_rgba(35,31,26,0.12)] transition-transform duration-300 ease-out-soft lg:sticky lg:top-[72px] lg:z-auto lg:max-h-[calc(100vh-88px)] lg:translate-y-0 lg:rounded-2xl lg:p-5 lg:shadow-none" aria-label="Policy decisions">
-            <div class="mb-4 flex items-center justify-between lg:hidden">
-              <p class="font-medium">Decisions</p>
-              <button type="button" id="close-sheet" class="inline-flex h-9 items-center rounded-lg border border-ink/15 px-3 text-[14px]">Done</button>
+          <!-- Mobile backdrop for the decisions bottom sheet -->
+          <div id="sheet-backdrop" class="pointer-events-none fixed inset-0 z-40 bg-ink/30 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 ease-out-soft lg:hidden" aria-hidden="true"></div>
+
+          <!-- Decisions: sticky panel on desktop, swipeable bottom sheet on mobile -->
+          <div id="decisions-sheet" class="decisions-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[82svh] translate-y-full flex-col overflow-hidden rounded-t-2xl border border-ink/10 bg-sheet shadow-[0_-10px_30px_rgba(29,36,48,0.16)] transition-transform duration-300 ease-out-soft lg:sticky lg:top-[72px] lg:z-auto lg:block lg:max-h-[calc(100vh-88px)] lg:translate-y-0 lg:overflow-y-auto lg:rounded-2xl lg:p-5 lg:shadow-none" aria-label="Policy decisions">
+            <div id="sheet-header" class="sheet-header relative z-10 flex-none select-none bg-sheet px-4 pt-2.5 pb-3 lg:hidden">
+              <div class="mx-auto mb-2.5 h-1.5 w-10 rounded-full bg-ink/20" aria-hidden="true"></div>
+              <div class="flex items-center justify-between">
+                <p class="font-medium">Decisions</p>
+                <button type="button" id="close-sheet" class="inline-flex h-9 items-center rounded-lg border border-ink/15 bg-sheet px-3 text-[14px] transition-colors hover:bg-sheet-2">Done</button>
+              </div>
             </div>
-            <form id="controls" class="skeleton space-y-6" aria-busy="true" inert aria-hidden="true">
-              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
-              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
-              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
-              <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
-            </form>
+            <div id="sheet-body" class="sheet-body min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pt-1 pb-6 lg:overflow-visible lg:p-0">
+              <form id="controls" class="skeleton space-y-6" aria-busy="true" inert aria-hidden="true">
+                <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+                <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+                <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+                <fieldset class="space-y-2"><legend class="w-full text-[14px] font-medium"></legend><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div><div class="skel-block h-10 rounded-[10px]"></div></fieldset>
+              </form>
+            </div>
           </div>
 
           <div class="min-w-0 space-y-6">
@@ -136,7 +144,7 @@
         </div>
       </div>
       <!-- Mobile: open the decisions sheet -->
-      <button type="button" id="open-sheet" class="pointer-events-none fixed inset-x-4 bottom-4 z-30 inline-flex h-12 items-center justify-center rounded-xl bg-ink text-[15px] font-medium text-paper opacity-0 shadow-[0_4px_16px_rgba(35,31,26,0.2)] transition-opacity duration-200 lg:hidden">Edit decisions</button>
+      <button type="button" id="open-sheet" aria-expanded="false" aria-controls="decisions-sheet" class="pointer-events-none fixed inset-x-4 bottom-4 z-30 inline-flex h-12 items-center justify-center rounded-xl bg-ink text-[15px] font-medium text-paper opacity-0 shadow-[0_4px_16px_rgba(35,31,26,0.2)] transition-opacity duration-200 lg:hidden">Edit decisions</button>
     </section>
 
     <!-- Trade-offs -->
