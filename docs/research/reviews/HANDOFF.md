@@ -5,7 +5,7 @@ Last updated: 2026-12-04. Read this first, then the finished review(s) in this f
 ## Goal
 
 Members compiled evidence notes for PLAN.md / `docs/plan/plan.tex` Section 5 ("Evidence to find and verify").
-They sit in `95-intake/`. The job is to:
+They sit in `docs/research/intake/`. The job is to:
 
 1. **Verify every citation** against the source itself.
 2. **Curate:** cite primary sources (the law, policy, paper, or institution's own notice). Keep a secondary
@@ -23,11 +23,11 @@ They sit in `95-intake/`. The job is to:
 | `Sustainability of Generative AI Use_Susada, Romel.docx.md` | Energy, water | `susada-sustainability.md` | **Done; note corrected in place** (open items in its Section 5) |
 | (no intake note; gap search) | Learning outcomes | `learning-outcomes.md` | **Done** (open items in its Section 5) |
 
-`95-intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
+`docs/research/intake/` also holds verbatim Markdown transcriptions of P4 (`GenAI in Higher Education - Ateneo de Manila.md`)
 and P2 (`UP PRINCIPLES FOR RESPONSIBLE ARTIFICIAL INTELLIGENCE_1383.md`). **PDFs are not committed** (every `*.pdf` in the repo
 is git-ignored); keep source PDFs locally and commit a transcription with `source_url` in its front block.
 Work is committed directly on `main` (no branches or PRs). The raw intake notes are committed unedited (`cf0555c`);
-corrections are made in place so `git diff cf0555c -- 95-intake/` shows every change.
+corrections are made in place so `git diff -M cf0555c -- 95-intake/ docs/research/intake/` shows every change.
 
 ## Team rules decided so far
 
@@ -66,7 +66,7 @@ corrections are made in place so `git diff cf0555c -- 95-intake/` shows every ch
   2(B)(2)(a) human intervention + right to contest, 2(C) bias monitoring.
 - **Liang et al. 2023**: 61.22% avg FPR; 19.78% all seven; 97.80% at least one; 91 TOEFL / 88 US essays;
   Turnitin not tested.
-- **UP Principles** (BOR 1383rd mtg, 24 Aug 2023): 15 principles; verbatim transcription in `95-intake/`. President-appointed
+- **UP Principles** (BOR 1383rd mtg, 24 Aug 2023): 15 principles; verbatim transcription in `docs/research/intake/`. President-appointed
   AIAC/AIAB, no faculty/student seats; P10 sustainability, P13 AI literacy, P14 admin use.
 - **UNESCO 2023** (Miao & Holmes): printed page = PDF page - 3; consult teachers/learners (4.2, p. 25).
 - **Vanderbilt** (16 Aug 2023), **HEPI 2025** (all figures), **Russell Group** (3 July 2023, five principles),

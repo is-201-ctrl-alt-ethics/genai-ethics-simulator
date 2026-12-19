@@ -1,6 +1,6 @@
 # Source review: "AI Detection, Academic Integrity, and Fairness" (Nierras)
 
-Reviewed note: `95-intake/RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md`
+Reviewed note: `docs/research/intake/RRL - AI Detection, Academic Integrity and Fairness_Nierras.docx.md`
 Review date: 2026-12-04. Checked against primary sources where they could be reached.
 
 **Status: fixes applied.** Sections 1-3 record what was wrong in the *raw* note (commit `cf0555c`); it was

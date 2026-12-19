@@ -82,7 +82,7 @@ Bocconi study; a Cebu quasi-experiment and a Grade 12 TVL study seen only in sea
 
 - Draft interaction #4 ("redesigned assessment raises *learning* more when students and faculty are trained")
   is **not supported** as written: no study tests that pair, and training alone did not move learning (M4, M5).
-- No member note cited any of these studies, so there is nothing to correct in `95-intake/`.
+- No member note cited any of these studies, so there is nothing to correct in `docs/research/intake/`.
 
 ## 4. What this changes for the model
 

@@ -1,6 +1,6 @@
 # Source review: "Sustainability of Generative AI Use" (Susada)
 
-Reviewed note: `95-intake/Sustainability of Generative AI Use_Susada, Romel.docx.md`
+Reviewed note: `docs/research/intake/Sustainability of Generative AI Use_Susada, Romel.docx.md`
 Review date: 2026-12-04. Checked against primary sources where they could be reached.
 
 **Status: fixes applied.** Sections 1-3 record what was wrong in the *raw* note (commit `cf0555c`); it was

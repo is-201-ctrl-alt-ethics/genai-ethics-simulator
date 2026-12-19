@@ -13,8 +13,8 @@ docs/plan/plan.pdf
 *.[pP][dD][fF]
 
 # Saved web pages used as local source copies (third-party content; keep local)
-95-intake/*.html
-95-intake/*_files/
+docs/research/intake/*.html
+docs/research/intake/*_files/
 
 # LaTeX build output (docs/model)
 docs/model/build.out

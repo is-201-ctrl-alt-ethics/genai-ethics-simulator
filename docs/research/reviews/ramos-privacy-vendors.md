@@ -1,6 +1,6 @@
 # Source review: "Student Data Privacy and Vendor Terms" (Ramos)
 
-Reviewed note: `95-intake/Student Data Privacy and Vendor Terms_Ramos.md`
+Reviewed note: `docs/research/intake/Student Data Privacy and Vendor Terms_Ramos.md`
 Review date: 2026-12-04. Checked against primary sources where they could be reached.
 
 **Status: fixes applied.** Sections 1-3 record what was wrong in the *raw* note (commit `cf0555c`); it was

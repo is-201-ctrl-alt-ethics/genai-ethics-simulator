@@ -99,7 +99,7 @@ The table below shows how the reviewed evidence supports the IF–THEN–BECAUSE
 
 Association for Computing Machinery. (2018). *ACM code of ethics and professional conduct*. https\://www\.acm.org/code-of-ethics
 
-Ateneo de Manila University. (2025). *Guidelines on the responsible use of GenAI in higher education*. https\://www\.ateneo.edu/document/memorandum/2025/01/13/genai-policy-higher-education-he-memoy303 (verbatim transcription in `95-intake/GenAI in Higher Education - Ateneo de Manila.md`)
+Ateneo de Manila University. (2025). *Guidelines on the responsible use of GenAI in higher education*. https\://www\.ateneo.edu/document/memorandum/2025/01/13/genai-policy-higher-education-he-memoy303 (verbatim transcription in `docs/research/intake/GenAI in Higher Education - Ateneo de Manila.md`)
 
 Commission on Higher Education. (2026). *CHED Memorandum Order No. 21, s. 2026: Policies, standards and guidelines for the framework on AI in higher education*. https\://cms-cdn.e.gov.ph/CHED/pdf/2026-CMO-21\_Framework-on-AI-in-Higher-Education.pdf
 
