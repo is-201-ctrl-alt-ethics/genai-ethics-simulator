@@ -25,6 +25,9 @@
   <link rel="preload" as="fetch" href="data/model.json" crossorigin>
   <link rel="preload" as="fetch" href="data/references.json" crossorigin>
   <link rel="preload" as="fetch" href="data/site.json" crossorigin>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f3ed">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/site.css">
   <link rel="expect" blocking="render" href="#page-ready">
 </head>
@@ -41,7 +44,7 @@
           <h1 class="max-w-[18ch] font-serif text-[40px] leading-[1.06] tracking-[-0.02em] sm:text-[56px]">Set a university's GenAI policy and see who gains and who pays</h1>
           <p class="mt-5 max-w-xl text-[18px] leading-[28px] text-ink-2">Nine decisions about teaching, assessment and administration move eight consequences, from equity of access to faculty workload. Every choice has a cost, and every rule shows the evidence behind it.</p>
           <div class="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-            <a href="simulator.html" class="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-maroon px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#661012] sm:w-auto">Open the simulator</a>
+            <a href="simulator.html" class="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-maroon-fill px-5 text-[15px] font-medium text-white transition-colors hover:bg-maroon-fill-hover sm:w-auto">Open the simulator</a>
             <a href="model.html" class="inline-flex h-11 w-full items-center justify-center rounded-[10px] border border-ink/15 bg-sheet px-5 text-[15px] text-ink transition-colors hover:bg-sheet-2 sm:w-auto">How the model works</a>
           </div>
         </div>
@@ -401,16 +404,16 @@
 
   <!-- Centered presentation lightbox: mounts youtube-nocookie iframe only while open -->
   <dialog id="video-dialog" class="video-modal" closedby="any" aria-labelledby="video-modal-title">
-    <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1b212c] px-4 py-3 text-sheet">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1b212c] px-4 py-3 text-night-ink">
       <div class="flex min-w-0 items-baseline gap-2.5">
-        <h1 id="video-modal-title" class="truncate font-serif text-[17px] leading-tight text-sheet">GenAI Ethics Simulator · Presentation</h1>
-        <span class="hidden shrink-0 text-[12px] text-paper/55 sm:inline">Ctrl+Alt+Ethics · 12 min</span>
+        <h1 id="video-modal-title" class="truncate font-serif text-[17px] leading-tight text-night-ink">GenAI Ethics Simulator · Presentation</h1>
+        <span class="hidden shrink-0 text-[12px] text-night-ink/55 sm:inline">Ctrl+Alt+Ethics · 12 min</span>
       </div>
       <div class="flex shrink-0 items-center gap-2">
-        <a id="video-external" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-md px-2 py-1 text-[12.5px] text-paper/75 transition-colors hover:bg-white/10 hover:text-sheet sm:inline-flex">Open on YouTube ↗</a>
-        <button id="video-close" type="button" autofocus aria-label="Close presentation video" class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 text-[13px] font-medium text-sheet transition-colors hover:bg-white/20">
+        <a id="video-external" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-md px-2 py-1 text-[12.5px] text-night-ink/75 transition-colors hover:bg-white/10 hover:text-night-ink sm:inline-flex">Open on YouTube ↗</a>
+        <button id="video-close" type="button" autofocus aria-label="Close presentation video" class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 text-[13px] font-medium text-night-ink transition-colors hover:bg-white/20">
           <span>Close</span>
-          <span class="hidden text-[11px] font-normal text-paper/60 sm:inline" aria-hidden="true">Esc</span>
+          <span class="hidden text-[11px] font-normal text-night-ink/60 sm:inline" aria-hidden="true">Esc</span>
         </button>
       </div>
     </div>

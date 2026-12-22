@@ -48,7 +48,7 @@ function buildControls() {
       class: 'opt group relative grid cursor-pointer grid-cols-[16px_1fr] items-start gap-2.5 rounded-[10px] border border-ink/10 bg-sheet px-3 py-2.5 text-[14px] transition-colors hover:bg-sheet-2 has-[:checked]:border-maroon has-[:checked]:bg-maroon-tint has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-maroon',
     },
       el('input', { type: 'radio', name: v.id, value: o.id, class: 'peer sr-only', onchange: () => { decisions[v.id] = o.id; render(); } }),
-      el('span', { class: 'mt-[3px] size-4 rounded-full border-[1.5px] border-ink/25 transition-[border-width,border-color] peer-checked:border-[5px] peer-checked:border-maroon', 'aria-hidden': 'true' }),
+      el('span', { class: 'mt-[3px] size-4 rounded-full border-[1.5px] border-ink-3/80 transition-[border-width,border-color] peer-checked:border-[5px] peer-checked:border-maroon', 'aria-hidden': 'true' }),
       el('span', {}, o.label)))))));
 
   const presets = document.getElementById('presets');

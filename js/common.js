@@ -312,18 +312,44 @@ function conceptChips(ids) {
 // ---------- header and footer ----------
 const NAV_LINK = 'relative inline-flex h-full items-center whitespace-nowrap transition-colors hover:text-ink aria-[current=page]:text-ink';
 
+// Theme choices for the header control (js/theme.js applies them). Icon paths on a 24px grid.
+const THEMES = [
+  { id: 'auto', label: 'Match device theme', icon: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>' },
+  { id: 'light', label: 'Light theme', icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>' },
+  { id: 'dark', label: 'Dark theme', icon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>' },
+];
+
+function themeSwitch() {
+  return el('div', { class: 'theme-switch ml-auto flex shrink-0 gap-0.5 rounded-[10px] border border-ink/15 p-0.5 md:order-last md:ml-0', role: 'group', 'aria-label': 'Colour theme' },
+    THEMES.map((t) => {
+      const btn = el('button', {
+        type: 'button',
+        class: 'grid h-7 w-7 cursor-pointer place-items-center rounded-[7px] text-ink-3 transition-colors hover:text-ink aria-pressed:bg-sheet-2 aria-pressed:text-ink',
+        'data-theme-choice': t.id,
+        'aria-label': t.label,
+        'aria-pressed': 'false',
+        title: t.label,
+        onclick: () => window.siteTheme.set(t.id),
+      });
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.icon}</svg>`;
+      return btn;
+    }));
+}
+
 function buildShell() {
   const current = document.body.dataset.page;
   const header = document.getElementById('site-header');
   header.className = 'sticky top-0 z-30 border-b border-ink/10 bg-paper/95 backdrop-blur-sm';
-  header.replaceChildren(el('div', { class: 'mx-auto flex max-w-[1440px] flex-col px-4 sm:px-8 md:h-14 md:flex-row md:items-center md:gap-6' },
-    el('a', { href: 'index.html', class: 'flex h-12 items-baseline gap-2 pt-3.5 md:h-auto md:pt-0' },
-      el('span', { class: 'font-serif text-[18px] leading-none' }, 'GenAI Ethics Simulator'),
-      el('span', { class: 'hidden text-[12px] text-ink-3 sm:inline' }, 'Ctrl+Alt+Ethics · IS 201')),
-    el('nav', { id: 'section-nav', class: 'relative flex h-10 items-center gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full', 'aria-label': 'Pages' },
+  header.replaceChildren(el('div', { class: 'mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-3 px-4 sm:px-8 md:h-14 md:flex-nowrap md:gap-6' },
+    el('a', { href: 'index.html', class: 'flex h-12 min-w-0 items-baseline gap-2 pt-3.5 md:h-auto md:pt-0' },
+      el('span', { class: 'font-serif text-[16px] leading-none min-[380px]:text-[18px]' }, 'GenAI Ethics Simulator'),
+      el('span', { class: 'hidden text-[12px] text-ink-3 sm:inline md:hidden lg:inline' }, 'Ctrl+Alt+Ethics · IS 201')),
+    el('nav', { id: 'section-nav', class: 'relative order-last flex h-10 w-full items-center gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full md:order-none md:w-auto', 'aria-label': 'Pages' },
       PAGES.map((p) => el('a', { href: p.href, class: NAV_LINK, 'aria-current': p.page === current ? 'page' : null },
         p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label,
-        p.page === current ? el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-[1px] bg-maroon', 'aria-hidden': 'true' }) : null)))));
+        p.page === current ? el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-[1px] bg-maroon', 'aria-hidden': 'true' }) : null))),
+    themeSwitch()));
+  window.siteTheme.apply();
 
   const footer = document.getElementById('site-footer');
   footer.className = 'border-t border-ink/10';

@@ -43,6 +43,7 @@ The site is four static HTML pages served directly from GitHub Pages with no run
 
 - **Zero-build static deployment:** Plain HTML, CSS, and vanilla ES modules (`js/*.js`). Tailwind CSS v4 is compiled ahead of time from `css/input.css` into the committed `css/site.css`.
 - **Works over both HTTP and `file://`:** Opening `index.html` directly from disk automatically falls back to `data/bundle.js` (and offers a direct YouTube link in place of the iframe), so cloned copies work even without a local server.
+- **Light and dark themes:** The header switch offers Auto (follows the device, live), Light and Dark, and remembers the choice (`js/theme.js`; dark colour tokens in `css/input.css`).
 - **Smooth navigation & loading states:** Uses Cross-Document View Transitions, Speculation Rules prefetch/prerender (over HTTP/HTTPS), and surface-matched skeleton placeholders.
 
 ---

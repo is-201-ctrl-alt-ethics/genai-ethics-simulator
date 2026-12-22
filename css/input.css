@@ -36,6 +36,12 @@
   --color-ink-3: #605d58;
   --color-maroon: #7b1113;
   --color-maroon-tint: #f4e7e4;
+  /* maroon is for text, lines and focus; maroon-fill sits behind white text */
+  --color-maroon-fill: #7b1113;
+  --color-maroon-fill-hover: #661012;
+  --color-scrim: #1d2430;
+  /* Text on surfaces that stay dark in both themes (the video player) */
+  --color-night-ink: #fffdf9;
   /* Gains and losses: moss and clay, kept apart from the maroon accent */
   --color-gain: #4d7a55;
   --color-gain-ink: #3d6545;
@@ -65,6 +71,46 @@
   @media (min-width: 768px) { #site-header { min-height: 57px; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  }
+}
+
+/* Dark theme: js/theme.js puts data-theme on <html> (from the header choice, or the device when set to Auto).
+   Same memo, at night: warm near-black surfaces, and lighter maroon, moss and clay so they read as text. */
+@layer base {
+  :root { color-scheme: light; }
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-paper: #151412;
+      --color-sheet: #1e1d1a;
+      --color-sheet-2: #2a2824;
+      --color-ink: #ece8e0;
+      --color-ink-2: #c4bfb5;
+      --color-ink-3: #a39e94;
+      --color-maroon: #ee948b;
+      --color-maroon-tint: #3b2321;
+      --color-maroon-fill: #a42b2d;
+      --color-maroon-fill-hover: #b63436;
+      --color-scrim: #000000;
+      --color-gain: #78a882;
+      --color-gain-ink: #93c79c;
+      --color-loss: #cf8a5f;
+      --color-loss-ink: #e6a57c;
+    }
+
+    /* Home balance scale: the stone arch and the lines that sit against the page go dark;
+       the objects in the pans stay lit, with their ink outlines. */
+    [data-theme="dark"] #policy-scale {
+      > ellipse { fill: #000; }
+      > g[fill="#f0e4de"] {
+        fill: #25221f; stroke: #5b524d;
+        [fill="#f6f3ed"] { fill: var(--color-paper); }
+        [fill="#efe3dc"] { fill: #2f2a27; }
+        [stroke="#d4c5be"], [stroke="#d5c6be"], [stroke="#c7b6ae"], [stroke="#d7c9c2"] { stroke: #4d4541; }
+      }
+      line[stroke="#1d2430"], path[fill="none"][d^="M 116,113"], path[fill="none"][d^="M 444,113"] { stroke: #b9b2a6; }
+      rect[fill="#434b59"] { fill: #6a7382; }
+    }
   }
 }
 
@@ -173,7 +219,7 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 9999px;
-    border: 1px solid rgb(29 36 48 / 0.14);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
     background-color: var(--color-sheet);
     color: var(--color-ink);
     box-shadow: 0 4px 16px rgb(29 36 48 / 0.12);
@@ -191,7 +237,7 @@
   }
   .back-to-top:hover {
     background-color: var(--color-sheet-2);
-    border-color: rgb(29 36 48 / 0.24);
+    border-color: color-mix(in srgb, var(--color-ink) 24%, transparent);
   }
   @media (min-width: 1024px) {
     .back-to-top {
@@ -263,7 +309,7 @@
     bottom: -12px;
     height: 12px;
     pointer-events: none;
-    border-top: 1px solid rgb(29 36 48 / 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
     background: linear-gradient(to bottom, rgb(29 36 48 / 0.10), transparent);
     opacity: 0;
     transition: opacity 180ms var(--ease-out-soft);
@@ -299,7 +345,7 @@
     container-name: contrib-table;
   }
   .contrib-table tbody :is(th, td) {
-    border-bottom: 1px solid rgb(29 36 48 / 0.1);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
     padding: 0.75rem 1rem;
   }
   .contrib-table tbody th {
@@ -321,7 +367,7 @@
       display: none;
     }
     .contrib-table tbody tr {
-      border-bottom: 1px solid rgb(29 36 48 / 0.1);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
       padding: 1rem 1.125rem;
     }
     .contrib-table tbody tr:last-child {
@@ -359,7 +405,7 @@
     border-radius: 16px;
     border: 1px solid rgb(255 253 249 / 0.14);
     background: #141922;
-    color: var(--color-paper);
+    color: var(--color-night-ink);
     box-shadow: 0 28px 80px rgb(0 0 0 / 0.55);
     opacity: 0;
     transition-property: opacity, transform, display, overlay;

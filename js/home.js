@@ -169,14 +169,14 @@ function buildVideo() {
   const unmountPlayer = () => slot.replaceChildren();
   const mountPlayer = () => {
     if (location.protocol === 'file:') {
-      slot.replaceChildren(el('div', { class: 'flex h-full w-full flex-col items-center justify-center gap-4 bg-[#141922] p-6 text-center text-paper' },
-        el('p', { class: 'max-w-md font-serif text-[22px] leading-snug text-sheet' }, 'YouTube embeds require a web server'),
-        el('p', { class: 'max-w-md text-[14px] text-paper/75' }, 'Because this page was opened directly from disk (file://), YouTube blocks inline playback. Watch the presentation directly on YouTube, or serve the folder locally.'),
+      slot.replaceChildren(el('div', { class: 'flex h-full w-full flex-col items-center justify-center gap-4 bg-[#141922] p-6 text-center text-night-ink' },
+        el('p', { class: 'max-w-md font-serif text-[22px] leading-snug text-night-ink' }, 'YouTube embeds require a web server'),
+        el('p', { class: 'max-w-md text-[14px] text-night-ink/75' }, 'Because this page was opened directly from disk (file://), YouTube blocks inline playback. Watch the presentation directly on YouTube, or serve the folder locally.'),
         el('a', {
           href: watchUrl,
           target: '_blank',
           rel: 'noopener noreferrer',
-          class: 'inline-flex h-11 items-center gap-2 rounded-[10px] bg-maroon px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#661012]',
+          class: 'inline-flex h-11 items-center gap-2 rounded-[10px] bg-maroon-fill px-5 text-[15px] font-medium text-white transition-colors hover:bg-maroon-fill-hover',
         }, 'Watch on YouTube ↗')));
       return;
     }
@@ -188,6 +188,25 @@ function buildVideo() {
       allowfullscreen: true,
       referrerpolicy: 'strict-origin-when-cross-origin',
     }));
+  };
+
+  // The presentation is mostly white, so in dark theme ask before putting it on screen.
+  // One "Proceed" covers the rest of the browser session (per tab).
+  const BRIGHT_OK_KEY = 'genai-ethics-bright-video-ok';
+  let brightOk = false;
+  try { brightOk = sessionStorage.getItem(BRIGHT_OK_KEY) === '1'; } catch (_) { /* storage unavailable */ }
+  const acceptBright = () => {
+    brightOk = true;
+    try { sessionStorage.setItem(BRIGHT_OK_KEY, '1'); } catch (_) { /* remembered until the page is left */ }
+  };
+  const warnBright = () => {
+    const button = (label, cls, onclick) => el('button', { type: 'button', class: `inline-flex h-10 cursor-pointer items-center justify-center rounded-[10px] px-5 text-[14px] font-medium transition-colors ${cls}`, onclick }, label);
+    slot.replaceChildren(el('div', { class: 'flex h-full w-full flex-col items-center justify-center gap-2 bg-[#141922] px-4 text-center text-night-ink sm:gap-4' },
+      el('p', { class: 'font-serif text-[18px] leading-snug sm:text-[22px]' }, 'This video is bright'),
+      el('p', { class: 'max-w-md text-[13px] text-night-ink/75 sm:text-[14px]' }, 'Its slides have light backgrounds. Would you like to proceed?'),
+      el('div', { class: 'mt-1 flex gap-2.5' },
+        button('Proceed', 'bg-maroon-fill text-white hover:bg-maroon-fill-hover', () => { acceptBright(); mountPlayer(); closeBtn?.focus(); }),
+        button('Cancel', 'border border-white/15 bg-white/10 text-night-ink hover:bg-white/20', () => closeVideo()))));
   };
 
   async function closeVideo() {
@@ -210,7 +229,8 @@ function buildVideo() {
 
   openBtn.addEventListener('click', () => {
     dialog.removeAttribute('data-closing');
-    mountPlayer();
+    if (document.documentElement.dataset.theme === 'dark' && !brightOk) warnBright();
+    else mountPlayer();
     dialog.showModal();
   });
 
