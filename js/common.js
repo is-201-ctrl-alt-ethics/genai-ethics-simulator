@@ -344,7 +344,7 @@ function buildShell() {
     el('a', { href: 'index.html', class: 'flex h-12 min-w-0 items-baseline gap-2 pt-3.5 md:h-auto md:pt-0' },
       el('span', { class: 'font-serif text-[16px] leading-none min-[380px]:text-[18px]' }, 'GenAI Ethics Simulator'),
       el('span', { class: 'hidden text-[12px] text-ink-3 sm:inline md:hidden lg:inline' }, 'Ctrl+Alt+Ethics · IS 201')),
-    el('nav', { id: 'section-nav', class: 'relative order-last flex h-10 w-full items-center gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full md:order-none md:w-auto', 'aria-label': 'Pages' },
+    el('nav', { id: 'section-nav', class: 'relative order-last flex h-10 w-full items-center gap-4 min-[380px]:gap-6 text-[14px] text-ink-2 md:ml-auto md:h-full md:order-none md:w-auto', 'aria-label': 'Pages' },
       PAGES.map((p) => el('a', { href: p.href, class: NAV_LINK, 'aria-current': p.page === current ? 'page' : null },
         p.short ? [el('span', { class: 'md:hidden' }, p.short), el('span', { class: 'hidden md:inline' }, p.label)] : p.label,
         p.page === current ? el('span', { id: 'nav-indicator', class: 'pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-[1px] bg-maroon', 'aria-hidden': 'true' }) : null))),
